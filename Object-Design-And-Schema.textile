@@ -2,10 +2,11 @@ These are the primary classes and SQL tables used by TouchDB. I'm describing the
 
 h2. Database
 
-The heart of TouchDB is the *Database* class.&nbsp;On -disk- flash, it consists of a SQLite database file (and in the future, an associated directory containing attachments). In memory it has:
+The heart of TouchDB is the *Database* class. On -disk- flash, it consists of a SQLite database file (and in the future, an associated directory containing attachments). In memory it has:
 
-* a database connection handle&nbsp;
-* a dictionary mapping view names to function pointers
+* a database connection handle
+* a set of View objects representing rows in the Views table
+* a set of Replicator objects representing active replication tasks
 
 h3. Table: "docs"
 
@@ -46,7 +47,8 @@ Each row in this table is a view definition.
 | name | text | Name of view (unique) |
 | version | text | Version ID of view definition function; must be changed if the function's semantics change |
 | lastsequence | integer | The last sequence number in "docs" that has been indexed by this view (foreign key) |
-Note that, unlike CouchDB, view definitions are not stored in the database as source code. They are native functions, represented by function pointers or their equivalent. The client must register each function with its named view when the database is opened.
+
+Unlike in CouchDB, view definitions are not stored in the database as source code. They are native functions, represented by function pointers or their equivalent. The client must register each function with its named view when the database is opened.
 
 h3. Table: "maps"
 
@@ -79,7 +81,7 @@ The *Server* object is fairly simple. It's generally a singleton created at app 
 
 h2. Replicator
 
-*Replicator*&nbsp;is an abstract class representing an active replication. Its concrete subclasses are&nbsp;*Pusher*&nbsp;and *Puller*. Its properties are:
+*Replicator* is an abstract class representing an active replication. Its concrete subclasses are *Pusher* and *Puller*. Its properties are:
 * the local database object
 * the remote database URL
 * a flag indicating whether the replication is continuous
