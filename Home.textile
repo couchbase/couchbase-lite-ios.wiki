@@ -1,3 +1,5 @@
 "Why TouchDB?":wiki/Why-TouchDB%3F
 
 "Object Design And Schema":wiki/Object-Design-And-Schema
+
+"Replication Algorithm":wiki/Replication-Algorithm
