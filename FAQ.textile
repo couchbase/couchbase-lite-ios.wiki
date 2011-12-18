@@ -1,9 +1,9 @@
 h2. Contents
 
-* "Performance & Size":#performance
-* "Compatibility":#compatibility
-* "Implementation & Design":#implementation
-* "Choices, Choices":#choices
+* "Performance & Size":#wiki-performance
+* "Compatibility":#wiki-compatibility
+* "Implementation & Design":#wiki-implementation
+* "Choices, Choices":#wiki-choices
 
 
 <a id="performance"/>
