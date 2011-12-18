@@ -1,4 +1,13 @@
-h2. Performance
+h2. Contents
+
+* "Performance & Size":#performance
+* "Compatibility":#compatibility
+* "Implementation & Design":#implementation
+* "Choices, Choices":#choices
+
+
+<a id="performance"/>
+h2. Performance & Size
 
 h4. Q: How big is TouchDB?
 
@@ -26,6 +35,7 @@ I've heard that Android has a 2GB file size limit; but this should be less of a 
 
 
 
+<a id="compatibility"/>
 h2. Compatibility
 
 h4. Q: Is TouchDB compatible with CouchDB?
@@ -70,6 +80,7 @@ A: CouchApps running in "PhoneGap":http://phonegap.com/ are definitely an intere
 
 
 
+<a id="implementation"/>
 h2. Implementation & Design
 
 h4. Q: Why not work on optimizing CouchDB, instead of starting a new implementation?
@@ -98,6 +109,7 @@ A: No, it lets SQLite take care of file storage and indexing. TouchDB database f
 
 
 
+<a id="choices"/>
 h2. Choices, Choices
 
 h4. Q: Why would I use this instead of CouchDB?
