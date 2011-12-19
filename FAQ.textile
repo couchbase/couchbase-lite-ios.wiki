@@ -108,6 +108,10 @@ A: No, it lets SQLite take care of file storage and indexing. TouchDB database f
 
 h2(#wiki-choices). Choices, Choices
 
+h4. Q: What does this mean for Couchbase Mobile?
+
+A: _[Jens puts on his Couchbase hat]_ We don't know yet. TouchDB was definitely created with the intention of replacing CouchDB as the engine inside Couchbase Mobile, to achieve some important order-of-magnitude improvements in size and startup time. As of this writing (Dec 2011) it's still an investigation, pre-alpha, so it's too early to say. The good news is that a switch should have minimal impact on apps that use Couchbase Mobile, because the higher-level APIs they use will remain the same.
+
 h4. Q: Why would I use this instead of CouchDB?
 
 A: Because it's a lot smaller, starts up a lot more quickly, and is easily embeddable into an app. Those are important factors for mobile app developers (and some desktop app developers too.) If you're working on server-side software they probably don't matter to you, or at least don't outweigh the drawbacks.
