@@ -1,11 +1,10 @@
-
 by Jens Alfke
 
 h2. Introduction
 
 TouchDB's replication protocol is compatible with CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
 
-These notes were derived from reading the "API documentation":http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference on the CouchDB wiki and from conversation with engineers who've worked on CouchDB's replicator (Damien Katz and Filipe Manana). But they haven't been reviewed yet by experts, so don't take them as gospel.
+These notes were derived from reading the "API documentation":http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference on the CouchDB wiki and from conversation with engineers who've worked on CouchDB's replicator (Damien Katz and Filipe Manana). But don't take them as gospel.
 
 h2. Protocol? What Protocol?
 
@@ -24,22 +23,20 @@ h3. Steps
 These steps are not strictly sequential: rather, each operates on the output of the last, and many output a sequence of items.
 
 # Get a unique identifier from the source database (which may just be its URL).
-# Use this identifier as a key into a special document of the target database, to look up a stored value: the _last source sequence ID_ that was read and processed by the previous replication.
-# Fetch the source database's "@_changes@":http://wiki.apache.org/couchdb/HTTP_database_API#Changes feed, starting just past the last source sequence ID (if any). In continuous replication you should use the "@?feed=longpoll@" or "@?feed=continuous@" mode and leave the algorithm running indefinitely to process changes as they occur.
+# Use this identifier as a key into a special (_local, non-replicated) document of the target database, to look up a stored value: the _last source sequence ID_ (also called a "checkpoint") that was read and processed by the previous replication. (It's OK if this value is missing for some reason; it's just an optimization.)
+# Fetch the source database's "@_changes@":http://wiki.apache.org/couchdb/HTTP_database_API#Changes feed, starting just past the last source sequence ID (if any). In continuous replication you should use the "@?feed=longpoll@" or "@?feed=continuous@" mode and leave the algorithm running indefinitely to process changes as they occur. Filtered replication will specify the name of a filter function in this URL request.
 # Collect a group of document/revision ID pairs from the @_changes@ feed and send them to the target database's "@_revs_diff@":http://wiki.apache.org/couchdb/HttpPostRevsDiff. The result will contain the subset of those revisions that are _not_ in the target database.
 # @GET@ each such revision from the source database. Use the "@?revs=true@":http://wiki.apache.org/couchdb/HTTP_Document_API#Special_Fields URL parameter to include its list of parent revisions. (TBD: Also need to get contents of attachments that are not already stored at the target.)
 # Collect a group of revisions fetched by the previous step, and store them into the target database using the "@_bulk_docs@":http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API API, with the "@new_edits:false@":http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API#Posting_Existing_Revisions JSON property to preserve their revision IDs.
-# After a group of revisions is stored, update the last source sequence ID value in the target database.
+# After a group of revisions is stored, save a checkpoint: update the _last source sequence ID_ value in the target database. It should be the latest sequence ID for which its revision and all prior to it have been added to the target. (Even if some revisions are rejected by a target validation handler, they still count as 'added' for this purpose.)
 
 h3. Notes
 
 — The replication algorithm does not have to run on either the source's or target's server. It could be run from anywhere with read access to the source and write access to the target. However, it's nearly always run by either the source or target server. Replication run by the source is commonly called a "push", and by the target is called a "pull". An implementation run by the source or target server may optimize by using lower-level APIs to operate on the local database; for example, it might listen for internal change notifications rather than reading the @_changes@ feed.
 
-— Replication does _not_ transfer obsolete revisions of documents, only the current ones. This derives from the behavior of the @_changes@ feed, which only lists current revisions. Replication does transfer the revision _history_ of each document, which is just the list of IDs of prior revisions; this is to make it possible for applications to identify common ancestors when merging conflicting revisions.
+— Replication does _not_ transfer obsolete revisions of documents, only the current ones. This derives from the behavior of the @_changes@ feed, which only lists current revisions. Replication does transfer the revision _history_ of each document, which is just the list of IDs of prior revisions; this is to make it possible for the database to identify common ancestors and merge revision histories into a tree.
 
-— Sequence IDs are usually but _not necessarily_ numeric. (Currently the only exception I know of is BigCouch.) Non-numeric sequence IDs are not ordered, i.e. they can only be compared for equality. This makes it more difficult to keep track of the order of revisions: instead of just tagging each one with its sequence and comparing those values, you have to keep an ordered collection of sequence IDs as they appeared in the @_changes@ feed and compare their indices in that.
-
-— I'm not clear on the details of the final step (updating the _last source sequence ID_ value). It needs to be resilient to failures in prior steps: not all new revisions may have made it into the target database. Ideally the next replication will retry fetching the failed revisions. This implies that the sequence ID stored should be the one immediate before the first failed revision. Is this correct?
+— Sequence IDs are usually but _not necessarily_ numeric. (Currently the only exception I know of is BigCouch.) Non-numeric sequence IDs are not intrinsically ordered, i.e. they are opaque strings that can only be compared for equality. To compare their ordering (when checkpointing) you have to keep an ordered list of sequence IDs as they appeared in the @_changes@ feed and compare their indices in that.
 
 h3. Performance
 
