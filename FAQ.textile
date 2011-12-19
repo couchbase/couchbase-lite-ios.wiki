@@ -1,9 +1,36 @@
 h2. Contents
 
+* What Is This?
 * Performance & Size
 * Compatibility
 * Implementation & Design
 * Choices, Choices
+
+
+h2(#wtf). What Is This?
+
+h4. Q: What is TouchDB?
+
+A: To quote from the "Why TouchDB?":wiki/Why-TouchDB%3F document: "TouchDB is a lightweight "CouchDB":http://couchdb.apache.org -compatible database engine suitable for embedding into mobile apps. Think of it this way: If CouchDB is MySQL, then TouchDB is SQLite." For more details, read that page.
+
+h4. Q: What does it run on?
+
+A: Currently, iOS 5+ and Mac OS X 10.7+. It is likely to be ported to Java/Android, and other ports are certainly possible. 
+
+h4. Q: Can I use it yet?
+
+A: Sure, if you understand that it's currently (Dec. 2011) pre-alpha, i.e. incomplete, buggy, under-documented. By using it at this point you'll probably be helping development of TouchDB as much as developing your app :)
+
+h4. Q: What's the license?
+
+A: TouchDB itself is released under the "Apache License 2.0":http://www.apache.org/licenses/LICENSE-2.0.html (the same as CouchDB and Couchbase Mobile.)
+
+Two libraries that TouchDB uses ("FMDB":https://github.com/ccgus/fmdb and "MYUtilities":https://bitbucket.org/snej/myutilities/overview) have MIT and BSD licenses, respectively. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
+
+h4. Q: Who's behind this?
+
+A: "Couchbase":http://couchbase.com. The coding so far is by Jens Alfke ("snej":https://github.com/snej), who is hoping to get contributions from other people soon :)
+
 
 
 h2(#wiki-performance). Performance & Size
