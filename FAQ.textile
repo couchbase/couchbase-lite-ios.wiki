@@ -11,7 +11,7 @@ h2(#wtf). What Is This?
 
 h4. Q: What is TouchDB?
 
-A: To quote from the "Why TouchDB?":wiki/Why-TouchDB%3F document: "TouchDB is a lightweight "CouchDB":http://couchdb.apache.org -compatible database engine suitable for embedding into mobile apps. Think of it this way: If CouchDB is MySQL, then TouchDB is SQLite." For more details, read that page.
+A: To quote from the "Why TouchDB?":Why-TouchDB%3F document: "TouchDB is a lightweight "CouchDB":http://couchdb.apache.org -compatible database engine suitable for embedding into mobile apps. Think of it this way: If CouchDB is MySQL, then TouchDB is SQLite." For more details, read that page.
 
 h4. Q: What does it run on?
 
