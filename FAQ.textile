@@ -57,7 +57,7 @@ h4. Q: How much data can it handle?
 
 A: There aren't any hard limits in TouchDB itself, nor to my knowledge in SQLite. The most likely practical limit is the available disk/flash storage on the device, and of course app responsiveness as query times increase (see above).
 
-I've heard that Android has a 2GB file size limit; but this should be less of a problem for TouchDB than CouchDB, because the database file doesn't grow as fast (it doesn't need explicit compaction) and because we're not going to store attachments in the database file.
+I've heard that Android has a 2GB file size limit; but this should be less of a problem for TouchDB than CouchDB, because the database file doesn't grow as fast (it doesn't need explicit compaction) and because it doesn't store attachments inside the database file.
 
 
 
@@ -71,13 +71,11 @@ h4. Q: OK, can it replicate with CouchDB servers?
 
 A: Yes, its replication protocol will be entirely compatible. That's a very important goal. Apps using TouchDB will be able to sync with servers running Apache CouchDB or BigCouch or Couchbase Server, and with hosting services like Cloudant and IrisCouch.
 
-(I'm using the future tense because, as of 18 Dec. 2011, not everything required for 100% compatibility has been implemented yet. Attachments and filtered replication are still TBD. And it hasn't been tested with any particularly large or complex databases. But replication does work to and from CouchDB and IrisCouch.)
+(I'm using the future tense because, as of 18 Dec. 2011, not everything required for 100% compatibility has been implemented yet. Attachment replication and filtered replication are still TBD. And it hasn't been tested with any particularly large or complex databases. But replication does work to and from CouchDB and IrisCouch.)
 
 h4. Q: Does it still have documents, revisions, attachments just like CouchDB?
 
 A: Yes, the fundamental data model is also compatible. That's pretty much required for replication compatibility, anyway.
-
-(As of 18 Dec. 2011, attachments aren't supported yet. But they will be soon.)
 
 At this point I don't plan on supporting design documents, or list and show functions. They don't make a lot of sense for mobile apps. (TouchDB _does_ support map and validation functions, and will support reduce and filters, but they're not stored in the database, because they're native function pointers not JavaScript code.)
 
