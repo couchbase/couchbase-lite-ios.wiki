@@ -29,6 +29,8 @@ Each row in this table is a revision of a document. It's equivalent to CouchDB's
 | deleted | boolean | Does this revision represent a deletion? |
 | json | blob | Document contents in UTF-8 encoded JSON |
 
+Note: To save space, the JSON does not include the `_id`, `_rev` or `_attachments` properties; those are added when the JSON is returned from the API.
+
 h3. Table: "attachments"
 
 Tracks attachments of revisions and their keys in the content-addressable attachment store. (A revision's JSON also contains this data, but this table makes it more efficient to search and update for purposes of garbage-collecting the attachment store.)
@@ -37,6 +39,8 @@ Tracks attachments of revisions and their keys in the content-addressable attach
 | sequence | integer | Revision that owns this attachment (foreign key) |
 | filename | text | Filename of the attachment |
 | key | blob | Contents' key in attachment store (SHA-1 digest of contents) |
+| type | text | MIME type |
+| length | integer | Content length in bytes |
 
 h3. Table: "views"
 
