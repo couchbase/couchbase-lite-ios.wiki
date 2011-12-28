@@ -1,4 +1,4 @@
-Once you've built TouchDB into your app, how do you, y'know, _use_ it?
+Once you've [built TouchDB](Building-TouchDB) into your app, how do you, y'know, _use_ it?
 
 ## tl;dr: The Short Answer ##
 
