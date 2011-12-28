@@ -1,0 +1,22 @@
+## Building The Framework ##
+
+ 1. Use Git to clone the TouchDB repository to your local disk. For example: "`git clone git://github.com/couchbaselabs/TouchDB-iOS.git`"
+ 2. In that directory run "`git submodule init`" and then "`git submodule update`". This will clone the [FMDB][FMDB] library (an Objective-C wrapper for sqlite) into vendor/FMDB.
+ 3. Open TouchDB.xcodeproj, and build the "Mac Framework" and/or "iOS Framework" schemes. (Or to build an optimized but less-debuggable version, use the Xcode "Archive" command instead of "Build".)
+ 4. You should now have a "TouchDB.framework" in your build output directory.
+
+In the future you can update to the latest TouchDB by running "`git pull`" in the TouchDB directory, then building the project again.
+
+## Linking It Into Your App ##
+
+ 1. Drag TouchDB.framework into the file list of your app's project window.
+ 2. In the window that appears, make sure the checkbox next to your app's target is checked.
+ 3. For iOS, you're done. But if this is a _Mac OS_ target, you'll need to make sure the framework is copied into your app's bundle:
+  1. Go to the "Build Phases" tab of your app target's settings.
+  2. Press the "Add Build Phase" button at the bottom of the window and create a new "Copy Files" phase.
+  3. Set the phase's destination to "Frameworks".
+  4. Press the "+" button below the phases' file list and select TouchDB.framework to add it.
+
+### Next: [Using TouchDB](Using-TouchDB)
+
+[FMDB]: https://github.com/ccgus/fmdb
