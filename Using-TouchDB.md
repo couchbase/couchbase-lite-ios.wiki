@@ -7,7 +7,16 @@ Once you've [built TouchDB](Building-TouchDB) into your app, how do you, y'know,
 2. [Follow the instructions][CCREADME] to build it and link it into your app.
 3.  At launch time instantiate a [CouchTouchDBServer][TDBSERVER] object, then use it to create databases and documents. (The iOS and Mac demo apps in the TouchDB project show how to do this.)
 
-In other words, once you've got it set up, you can ignore TouchDB itself and use CouchCocoa as though you were talking to a CouchDB server.
+Here's an example of what you'd put in your `applicationDidFinishLaunching` method:
+
+    CouchTouchDBServer* server = [CouchTouchDBServer sharedInstance];
+    if (server.error) [self failed: server.error];
+    self.database = [server databaseNamed: @"grocery-sync"];
+    NSError* error;
+    if (![self.database ensureCreated: &error]) {
+        [self failed: error];
+
+From here on you can ignore TouchDB itself and use CouchCocoa as though you were talking to a CouchDB server.
 
 ## The Full Answer ##
 
