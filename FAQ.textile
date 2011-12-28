@@ -129,6 +129,12 @@ h4. Q: Does it use the same B-tree structures or file format as CouchDB?
 
 A: No, it lets SQLite take care of file storage and indexing. TouchDB database files are regular SQLite databases. There's documentation on the schema, if you're curious.
 
+h4. Q: Why SQLite instead of a B-tree engine like Berkeley DB or Kyoto Cabinet?
+
+A: Largely because SQLite is already available as a shared library on every platform we're interested in; this keeps our code size down and simplifies the build process.
+
+Additionally, both Berkeley and Kyoto have GPL-like licenses that are less friendly to commercial developers (especially iOS developers) and incompatible with the Apache license of TouchDB itself.
+
 
 
 h2(#wiki-choices). Choices, Choices
