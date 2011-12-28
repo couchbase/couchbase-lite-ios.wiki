@@ -1,13 +1,15 @@
 h2. Theory
 
-"Why TouchDB?":wiki/Why-TouchDB%3F
+ * "Why TouchDB?":wiki/Why-TouchDB%3F
 
-"Object Design And Schema":wiki/Object-Design-And-Schema
+ * "FAQ":wiki/FAQ
 
-"Replication Algorithm":wiki/Replication-Algorithm
+ * "Object Design And Schema":wiki/Object-Design-And-Schema
 
-"FAQ":wiki/FAQ
+ * "Replication Algorithm":wiki/Replication-Algorithm
 
 h2. Practice
 
-"Using TouchDB":wiki/Using-TouchDB
+ * "Building TouchDB":wiki/Building-TouchDB
+
+ * "Using TouchDB":wiki/Using-TouchDB
