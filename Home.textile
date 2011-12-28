@@ -1,4 +1,4 @@
-## Theory ##
+h2. Theory
 
 "Why TouchDB?":wiki/Why-TouchDB%3F
 
@@ -8,6 +8,6 @@
 
 "FAQ":wiki/FAQ
 
-## Practice ##
+h2. Practice
 
 "Using TouchDB":wiki/Using-TouchDB
