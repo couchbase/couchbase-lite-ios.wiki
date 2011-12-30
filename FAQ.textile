@@ -25,7 +25,7 @@ h4. Q: What's the license?
 
 A: TouchDB itself is released under the "Apache License 2.0":http://www.apache.org/licenses/LICENSE-2.0.html (the same as CouchDB and Couchbase Mobile.)
 
-Two libraries that TouchDB uses ("FMDB":https://github.com/ccgus/fmdb and "MYUtilities":https://bitbucket.org/snej/myutilities/overview) have MIT and BSD licenses, respectively. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
+Some libraries that TouchDB uses ("FMDB":https://github.com/ccgus/fmdb, "MYUtilities":https://bitbucket.org/snej/myutilities/overview, and "CocoaHTTPServer":"https://github.com/robbiehanson/CocoaHTTPServer") have MIT or BSD licenses. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
 
 h4. Q: Who's behind this?
 
@@ -51,7 +51,7 @@ h4. Q: How fast is it?
 
 A: I don't know yet; I haven't done any real benchmarks or stress-testing, nor have I put much work into optimization. With small databases, everything is pretty much instant. The most complex thing I've run is pulling a database of about 3,000 revisions from either a local server or from IrisCouch; this seems to go about the same speed as CouchDB.
 
-I'm sure that it will not scale as well as CouchDB to large data sets. But I also think it's unlikely that mobile apps are going to need to work with millions of documents.
+I'm sure that it will not scale as well as CouchDB to large data sets. But I also think it's unlikely that mobile apps are going to need multi-gigabyte databases or millions of documents.
 
 h4. Q: How much data can it handle?
 
@@ -69,15 +69,15 @@ A: It depends on what you mean by "compatible" :)
 
 h4. Q: OK, can it replicate with CouchDB servers?
 
-A: Yes, its replication protocol will be entirely compatible. That's a very important goal. Apps using TouchDB will be able to sync with servers running Apache CouchDB or BigCouch or Couchbase Server, and with hosting services like Cloudant and IrisCouch.
+A: Yes, its replication protocol is entirely compatible. That's a very important goal. Apps using TouchDB will be able to sync with servers running Apache CouchDB or BigCouch or Couchbase Server, and with hosting services like Cloudant and IrisCouch.
 
-(I'm using the future tense because, as of 18 Dec. 2011, not everything required for 100% compatibility has been implemented yet. Attachment replication and filtered replication are still TBD. And it hasn't been tested with any particularly large or complex databases. But replication does work to and from CouchDB and IrisCouch.)
+(I'm using the future tense because, as of 30 Dec. 2011, not everything required for 100% compatibility, like filtered replication, has been implemented yet. And it hasn't been tested with any particularly large or complex databases. But replication does work to and from CouchDB and IrisCouch.)
 
 h4. Q: Does it still have documents, revisions, attachments just like CouchDB?
 
 A: Yes, the fundamental data model is also compatible. That's pretty much required for replication compatibility, anyway.
 
-At this point I don't plan on supporting design documents, or list and show functions. They don't make a lot of sense for mobile apps. (TouchDB _does_ support map and validation functions, and will support reduce and filters, but they're not stored in the database, because they're native function pointers not JavaScript code.)
+At this point I don't plan on supporting design documents, or list and show functions. They don't make a lot of sense for mobile apps. (TouchDB _does_ support map/reduce and validation functions, and will support filters, but they're not stored in the database, because they're native function pointers not JavaScript code.)
 
 h4. Q: Does it have conflict handling and revision-trees like CouchDB?
 
@@ -87,13 +87,15 @@ h4. Q: Is the API compatible?
 
 A: Sort of. The intention is that the primary API developers will use is a native one, to match their development language. The details of this haven't been worked out yet -- the classes in the implementation are probably going to remain internal private API, with the public API on iOS being CouchCocoa, either in its current form or rewritten to call TouchDB directly.
 
-That being said, the REST API _is_ supported, in a limited way. The iOS implementation registers a custom URL protocol handler with the CFNetwork framework, which means that when the app uses the Cocoa NSURLConnection API to access "touchdb:" URLs, it talks to the TouchDB library in-process instead of to the network. There are no actual sockets involved at all. This makes it very easy to use existing code (such as CouchCocoa) with little or no change.
+That being said, the REST API _is_ supported, in a sense. The iOS implementation registers a custom URL protocol handler with the CFNetwork framework, which means that when the app uses the Cocoa NSURLConnection API to access "touchdb:" URLs, it talks to the TouchDB library in-process instead of to the network. There are no actual sockets involved at all. This makes it very easy to use existing code (such as CouchCocoa) with little or no change.
+
+h4. Q: Can't you access CouchDB over HTTP?
+
+A: There's an experimental HTTP server extension. This will help enable TouchDB-to-TouchDB (P2P) replication as well as making testing easier. It's not meant to be the primary way for an app to access TouchDB, though.
 
 h4. Q: So what things aren't compatible?
 
-A: First off, the REST API is in-process only. TouchDB isn't a server and can't receive requests from any other process or host ... and that's desirable default behavior for a mobile app, anyway.
-
-TouchDB doesn't currently support every detail of the CouchDB REST API. We'll add support for things that turn out to be important to mobile apps, and will probably ignore things that aren't (like /_restart and /_config.)
+A: TouchDB doesn't currently support every detail of the CouchDB REST API. We'll add support for things that turn out to be important to mobile apps, and will probably ignore things that aren't (like /_restart, /_config and /_users.)
 
 Other things that aren't compatible: The database file format. Configuration options (no .ini files.) Functions in interpreted languages (JS or Erlang).
 
@@ -117,7 +119,7 @@ h4. Q: Why not use a more widely-known language for the reference implementation
 
 A: True, from that standpoint it might have been better to start with a Java implementation for Android, since more people read Java fluently than read Objective-C. In the end it came down to the fact that I (Jens) like Objective-C better than Java, and have experience developing for iOS but not Android.
 
-I'm pretty certain that a Java/Android implementation will follow pretty soon. I have also heard interest in an ANSI C implementation.
+I'm pretty certain that a Java/Android implementation will follow pretty soon. I have also heard interest in an ANSI C implementation (possibly using the Apache Portable Runtime or GLib.)
 
 h4. Q: Is the implementation based on CouchDB's, just ported from Erlang to native code?
 
