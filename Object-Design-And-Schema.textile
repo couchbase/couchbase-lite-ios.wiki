@@ -41,6 +41,7 @@ Tracks attachments of revisions and their keys in the content-addressable attach
 | key | blob | Contents' key in attachment store (SHA-1 digest of contents) |
 | type | text | MIME type |
 | length | integer | Content length in bytes |
+| revpos | integer | Generation number (numeric revision prefix) where this attachment was added or changed |
 
 Every 'revs' row has associated 'attachments' rows for every attachment it contains, _not_ just for attachments added or modified in that revision. This does mean a lot of duplicate 'attachments' rows, but it makes attachment lookup faster, and compaction easier.
 
@@ -63,7 +64,6 @@ Each row in this table is a key/value pair emitted by a view's map function.
 | *Column* | *Type* | *Description* |
 | view_id | integer | View that emitted this row (foreign key) |
 | sequence | integer | Revision that emitted this row (foreign key) |
-| revpos | integer | Generation number (numeric revision prefix) where this attachment was last added or changed |
 | key | text | JSON-encoded emitted key |
 | value | text | JSON-encoded emitted value |
 
