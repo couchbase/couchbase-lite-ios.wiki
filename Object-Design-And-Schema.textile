@@ -29,11 +29,11 @@ Each row in this table is a revision of a document. It's equivalent to CouchDB's
 | deleted | boolean | Does this revision represent a deletion? |
 | json | blob | Document contents in UTF-8 encoded JSON |
 
-Note: To save space, the JSON does not include the `_id`, `_rev` or `_attachments` properties; those are added when the JSON is returned from the API.
+Note: To save space, the JSON does not include the `_id`, `_rev`, `_deleted` or `_attachments` properties; those are added when the JSON is returned from the API.
 
 h3. Table: "attachments"
 
-Tracks attachments of revisions and their keys in the content-addressable attachment store. (A revision's JSON also contains this data, but this table makes it more efficient to search and update for purposes of garbage-collecting the attachment store.)
+Tracks attachments of revisions and their keys in the content-addressable attachment store.
 
 | *Column* | *Type* | *Description* |
 | sequence | integer | Revision that owns this attachment (foreign key) |
@@ -41,6 +41,8 @@ Tracks attachments of revisions and their keys in the content-addressable attach
 | key | blob | Contents' key in attachment store (SHA-1 digest of contents) |
 | type | text | MIME type |
 | length | integer | Content length in bytes |
+
+Every 'revs' row has associated 'attachments' rows for every attachment it contains, _not_ just for attachments added or modified in that revision. This does mean a lot of duplicate 'attachments' rows, but it makes attachment lookup faster, and compaction easier.
 
 h3. Table: "views"
 
@@ -61,6 +63,7 @@ Each row in this table is a key/value pair emitted by a view's map function.
 | *Column* | *Type* | *Description* |
 | view_id | integer | View that emitted this row (foreign key) |
 | sequence | integer | Revision that emitted this row (foreign key) |
+| revpos | integer | Generation number (numeric revision prefix) where this attachment was last added or changed |
 | key | text | JSON-encoded emitted key |
 | value | text | JSON-encoded emitted value |
 
@@ -76,6 +79,10 @@ Stores persistent state of replications to/from other databases. The Replicator 
 h2. View
 
 The *View* class is closely tied to the Database. It's just broken out to give each view a place to store transient data (most importantly the map function pointer) and to make the API and implementation a bit clearer. Each View instance is associated with a row in the "views" table.
+
+Instead of keeping a separate B-tree index for every view, TouchDB has a single "maps" table. It contains a row for every key/value pair that was emitted by a map function of any view. There is no storage of intermediate results from the reduce function, though (at least not yet.)
+
+Before a query, the View object compares its saved last_sequence value against the highest sequence number in the 'revs' table. If they don't match, it needs to rebuild the index. To do this it first deletes map rows emitted by obsolete revisions (ones that appear as 'parent' values in revs added since last_sequence). Then it iterates over every rev since last_sequence, calls the map function on it, and adds any emitted key/value pairs to 'maps'. Finally it updates its last_sequence.
 
 h2. Server
 
