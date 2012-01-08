@@ -97,3 +97,15 @@ h2. Replicator
 * the remote database URL
 * a flag indicating whether the replication is continuous
 * the last revision sequence number/ID transferred (persisted in the "replicators" table)
+
+h2. Router
+
+*Router* implements the REST API. An instance is responsible for handling a single request -- it's given the details of an HTTP request as a platform-specific object (e.g. a Cocoa NSURLRequest), interprets the method and path to determine what operation to perform, and then calls a method to perform that operation. The end result is a Response object containing the HTTP status code, headers and body.
+
+Router doesn't implement an HTTP server. It's more like a servlet, taking a pre-parsed request and interpreting it. There are platform-specific higher layers that glue Router instances into HTTP infrastructure.
+
+h2. Revision
+
+A *Revision* is a passive value object that bundles together the data of a single revision of a document. It has an immutable document ID and revision ID. It can also have a sequence number and a JSON body, which can be set after the object is created.
+
+The body is abstracted as a Body class, which internally maintains two different representations: raw JSON data, and a pre-parsed object hierarchy. It can be instantiated with either form, and will transparently provide either form when asked, doing the JSON parsing or generation on the fly. This can help avoid unnecessary conversions: for example, when a document's body is fetched it comes out of the database as JSON data. If there's no need to manipulate the document before returning it, it can be stuffed directly into the HTTP response as data without having to parse it. But if it does need to be translated to a dictionary (e.g. for a multiple-document request) the Body object will do it.
