@@ -11,7 +11,7 @@ In the future you can update to the latest TouchDB by running "`git pull`" in th
 
 The demo apps use the CouchCocoa framework, which you'll need to check out and build separately:
 
- 1. Clone the [CouchCocoa repository][4] to your local disk.
+ 1. Clone the [CouchCocoa repository][CC] to your local disk.
  2. Check out the "touchdb" branch: "`git checkout touchdb`".
  3. Open CouchCocoa.xcodeproj and build the appropriate scheme ("Mac Framework" and/or "iOS Framework").
  4. Copy or symlink the built "CouchCocoa.framework" into the "Frameworks" subdirectory of the appropriate TouchDB demo subdirectory.
@@ -30,3 +30,4 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
 ### Next: [Using TouchDB](Using-TouchDB)
 
 [FMDB]: https://github.com/ccgus/fmdb
+[CC]: https://github.com/couchbaselabs/CouchCocoa
