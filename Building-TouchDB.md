@@ -21,7 +21,10 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
 
  1. Drag TouchDB.framework into the file list of your app's project window.
  2. In the window that appears, make sure the checkbox next to your app's target is checked.
- 3. For iOS, you're done. But if this is a _Mac OS_ target, you'll need to make sure the framework is copied into your app's bundle:
+ 3. For an iOS target:
+   1. Go to the "Build Settings" tab of your app target's settings.
+   2. Find the "Other Linker Flags" row in the "Linker" section, and add the flag "-ObjC". (Note the capitalization.)
+ 3. For a _Mac OS_ target, you'll need to make sure the framework is copied into your app's bundle:
   1. Go to the "Build Phases" tab of your app target's settings.
   2. Press the "Add Build Phase" button at the bottom of the window and create a new "Copy Files" phase.
   3. Set the phase's destination to "Frameworks".
