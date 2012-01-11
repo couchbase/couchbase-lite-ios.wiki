@@ -13,9 +13,10 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
 
  1. Clone the [CouchCocoa repository][CC] to your local disk.
  2. Check out the "touchdb" branch: "`git checkout touchdb`".
- 3. Open CouchCocoa.xcodeproj and build the appropriate scheme ("Mac Framework" and/or "iOS Framework").
- 4. Copy or symlink the built "CouchCocoa.framework" into the "Frameworks" subdirectory of the appropriate TouchDB demo subdirectory.
- 5. In TouchDB.xcodeproj, select and build the "Demo" or "iOS Demo" scheme.
+ 3. Run "`git submodule init`" and then "`git submodule update`".
+ 4. Open CouchCocoa.xcodeproj and build the appropriate scheme ("Mac Framework" and/or "iOS Framework").
+ 5. Copy or symlink the built "CouchCocoa.framework" into the "Frameworks" subdirectory of the appropriate TouchDB demo subdirectory.
+ 6. In TouchDB.xcodeproj, select and build the "Demo" or "iOS Demo" scheme.
 
 ## Linking TouchDB Into Your Own App ##
 
