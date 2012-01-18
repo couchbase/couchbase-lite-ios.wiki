@@ -26,7 +26,9 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
    1. Go to the "Build Settings" tab of your app target's settings.
    2. Find the "Other Linker Flags" row in the "Linker" section, and add the flag "-ObjC". (Note the capitalization.)
  3. For a _Mac OS_ target, you'll need to make sure the framework is copied into your app's bundle:
-  1. Go to the "Build Phases" tab of your app target's settings.
+  1. To to the "Build Settings" tab of your app target's settings.
+  2. In the "Linker" section, edit "Runpath Search Paths" and add the path "`@loader_path/../Frameworks`".
+  1. Now switch to to the "Build Phases" tab.
   2. Press the "Add Build Phase" button at the bottom of the window and create a new "Copy Files" phase.
   3. Set the phase's destination to "Frameworks".
   4. Press the "+" button below the phases' file list and select TouchDB.framework to add it.
