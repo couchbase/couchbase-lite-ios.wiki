@@ -13,3 +13,5 @@ h2. Practice
  * "Building TouchDB":wiki/Building-TouchDB
 
  * "Using TouchDB":wiki/Using-TouchDB
+
+ * "Authentication For Sync":wiki/Authentication
