@@ -20,7 +20,7 @@ Given a _source_ and a _target_ database, identify all current revisions (includ
 
 h3. Steps
 
-These steps are not strictly sequential: rather, each operates on the output of the last, and many output a sequence of items.
+These steps are not strictly sequential: rather, they form a pipeline. Each operates on the output of the last, and many output a sequence of items. For efficiency it's important to run them in parallel as much as possible.
 
 # Get a unique identifier from the source database (which may just be its URL).
 # Use this identifier as a key into a special (_local, non-replicated) document of the target database, to look up a stored value: the _last source sequence ID_ (also called a "checkpoint") that was read and processed by the previous replication. (It's OK if this value is missing for some reason; it's just an optimization.)
