@@ -36,7 +36,7 @@ I've concluded that cross-platform code may be a luxury we don't have room for i
 
 For iOS I've gone with Objective-C, which is the platform's preferred language. As a superset of C it's compact and understandable, it has a strong object model, and the Cocoa frameworks provide excellent data structures. It has the least 'impedance mismatch' on iOS, which will improve its code size and startup time.
 
-On Android I suspect Java will be the best choice. While the JVM itself is large and slow to start up, that's a non-issue for Android apps since Java is already running. The incremental performance is pretty good due to the high state of the art of JIT optimization. Moreover, calling back and forth between Java and native code through JNI has nontrivial overhead, which has been known to be a performance problem in some real projects.
+On Android, Java is the best choice. While the JVM itself is large and slow to start up, that's a non-issue for Android apps since Java is already running. The incremental performance is pretty good due to the high state of the art of JIT optimization. Moreover, calling back and forth between Java and native code through JNI has nontrivial overhead, which has been known to be a performance problem in some real projects. (There is a "Java/Android port":https://github.com/couchbaselabs/TouchDB-Android under development.)
 
 h3. Library Not Server:
 
@@ -56,4 +56,4 @@ A REST API makes great sense for a traditional server, which has to be accessed 
 
 Ideally we can instead craft an API in the app developer's language, which will fit cleanly into the platform's APIs and abstractions. CouchCocoa already does this on iOS, and Ektorp on Android.
 
-(It's also feasible to write an HTTP adapter that can accept request objects and return responses, without going through an actual socket. I've written a partial one for iOS that works pretty well and allows CouchCocoa to work with TouchDB unmodified just by changing the server URL scheme from "http:" to "touchdb:".)
+It's also feasible to write an HTTP adapter that can accept request objects and return responses, without going through an actual socket. The Objective-C implementation has one, which allows CouchCocoa to work with TouchDB unmodified just by changing the server URL scheme from "http:" to "touchdb:".
