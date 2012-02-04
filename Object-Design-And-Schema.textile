@@ -95,7 +95,7 @@ A table that stores some persistent per-database information.
 | key | text | Property name (primary key) |
 | value | text | Property value |
 
-Currently defined keys are "privateUUID" and "publicUUID", each of which is a randomly generated string. These are used to uniquely identify the source and target databases during replication.
+Currently defined keys are "privateUUID" and "publicUUID", each of which has a value that's a randomly generated string. These are used to uniquely identify the source and target databases during replication.
 
 h2. View
 
