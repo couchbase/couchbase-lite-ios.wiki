@@ -41,7 +41,7 @@ Tracks attachments of revisions and their keys in the content-addressable attach
 | key | blob | Contents' key in attachment store (SHA-1 digest of contents) |
 | type | text | MIME type |
 | length | integer | Content length in bytes |
-| encoding | integer | Type of encoding/compression (0 for none) |
+| encoding | integer | Type of encoding/compression (0 for none, 1 for gzip) |
 | encoded_length | integer | Length of encoded data, if there's an encoding |
 | revpos | integer | Generation number (numeric revision prefix) where this attachment was added or changed |
 
