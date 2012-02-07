@@ -1,7 +1,13 @@
+## Not Building TouchDB ##
+
+If you'd rather, you can download pre-built libraries. This is quicker and easier, but the libraries might not be as up-to-date. Check the [Downloads](/couchbaselabs/TouchDB-iOS/downloads) page to see what's available.
+
+If you'd rather be l33t and build it yourself, read on...
+
 ## Building The Framework ##
 
  1. Use Git to clone the TouchDB repository to your local disk. For example: "`git clone git://github.com/couchbaselabs/TouchDB-iOS.git`"
- 2. In that directory run "`git submodule init`" and then "`git submodule update`". This will clone the [FMDB][FMDB] library (an Objective-C wrapper for sqlite) into vendor/FMDB.
+ 2. In that directory run "`git submodule init`" and then "`git submodule update`". This will clone some external Git repositories into the vendor/ subdirectory.
  3. Open TouchDB.xcodeproj, and build the "Mac Framework" and/or "iOS Framework" schemes. (Or to build an optimized but less-debuggable version, use the Xcode "Archive" command instead of "Build".)
  4. You should now have a "TouchDB.framework" in your build output directory. (You can find this directory by looking at the last line of output of the build log in Xcode)
 
