@@ -18,6 +18,21 @@ Here's an example of what you'd put in your `applicationDidFinishLaunching` meth
 
 From here on you can ignore TouchDB itself and use CouchCocoa as though you were talking to a CouchDB server.
 
+## If You Don't Use CouchCocoa ##
+
+If you don't want to use CouchCocoa, it's pretty easy to initialize TouchDB directly:
+
+    NSError* error;
+    TDServer* tdServer = [[[TDServer alloc] initWithDirectory: @"/path/to/data/dir"
+                                                        error: &error] autorelease];
+    if (!tdServer) [self failed: error];
+    [TDURLProtocol setServer: tdServer];
+    NSURL *rootURL = [TDURLProtocol rootURL];
+
+You'll need to pass in a real directory instead of `/path/to/data/dir`, of course. This is where TouchDB will store database and attachment files. We suggest putting these in your app's Application Support directory. (TouchServ.m in the TouchDB sources includes a `GetServerPath()` function that you might want to copy & paste.)
+
+Once this has run, `rootURL` is now the root URL of the server. Create your own URLs relative to it and put them in NSURLRequests, as though you were talking to a CouchDB (or Couchbase Mobile 2) server.
+
 ## The Full Answer ##
 
 TouchDB is a bit unusual for a library in that it's [currently] primarily called not through its own API, but through HTTP. Except it's not really HTTP; you use NSURLConnection and it looks like you're talking to a web server, but you're not.
