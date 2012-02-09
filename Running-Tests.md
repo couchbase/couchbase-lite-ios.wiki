@@ -2,7 +2,7 @@ TouchDB uses my own oddball unit-test framework, whose API you can find in [`ven
 
 ## How To Run The Tests ##
 
-Tests run when an executable target launches; they're not a separate target the way Xcode's regular tests are. So you'll need to select a scheme that build something runnable, like "Mac Demo" or "iOS Demo".
+Tests run when an executable target launches; they're not a separate target the way Xcode's regular tests are. So you'll need to select a scheme that builds something runnable, like "Mac Demo" or "iOS Demo".
 
 Tests are enabled by command-line arguments whose names start with `Test_`. (If you don't know how to configure the argument list, see below.)
 
@@ -11,6 +11,8 @@ Tests are enabled by command-line arguments whose names start with `Test_`. (If 
  * By default, the app will launch normally after the unit tests pass. To disable this you can add `Test_Only`.
 
 Then run the target. Test output appears in the debugger console, of course. If an assertion fails, the test will log a message, raise an exception and exit. Subsequent tests will still run, though. At the end of the run you'll get a list of which tests failed.
+
+*Pro tip:* As a shortcut to enable multiple tests, you can create an aggregate test that uses the `RequireTest()` macro (see below) to invoke the tests you want to run. Then you just have to enable the aggregate test.
 
 ### How To Configure Command-Line Arguments
 
