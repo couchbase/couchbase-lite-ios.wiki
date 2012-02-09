@@ -17,9 +17,9 @@ Then run the target. Test output appears in the debugger console, of course. If 
  2. Choose Product > Edit Scheme... (Cmd-Shift-comma)
  3. In the sheet, choose "Run" from the list on the left
  4. Click the "Arguments" tab.
- 5. Click the "+" button below the "Arguments" list to add an argument (or groups of arguments).
+ 5. Click the "+" button below the "Arguments" list to add an argument (or multiple args separated by spaces).
 
-Pro tip: You can disable arguments by unchecking them, so it's very easy to toggle tests on and off.
+*Pro tip:* You can disable arguments by unchecking them, so it's very easy to toggle tests on and off.
 
 ## How To Write New Tests ##
 
