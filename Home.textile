@@ -16,6 +16,8 @@ h2. Practice
 
  * "Authentication For Sync":wiki/Authentication
 
+ * "Enabling logging":wiki/Logging
+
 h2. Developing TouchDB
 
  * "How To Run (And Write) Unit Tests":wiki/Running-Tests
