@@ -24,7 +24,7 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
  5. Copy or symlink the built "CouchCocoa.framework" into the "Frameworks" subdirectory of the appropriate TouchDB demo subdirectory.
    1. TouchDB-iOS/Demo-**iOS**/Frameworks/
    2. TouchDB-iOS/Demo-**Mac**/Frameworks/
- 6. In TouchDB.xcodeproj, select and build the "Demo" or "iOS Demo" scheme.
+ 6. In TouchDB.xcodeproj, select and build the "Mac Demo" or "iOS Demo" scheme.
 
 ## Linking TouchDB Into Your Own App ##
 
