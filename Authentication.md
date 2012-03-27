@@ -28,6 +28,10 @@ If you need to figure out the actual realm string for the server, you can use â€
     HTTP/1.1 401 Unauthorized
     WWW-Authenticate: Basic realm="Cloudant Private Database"
 
+    $ curl -i -X PUT https://domain.iriscouch.com/dbname
+    HTTP/1.1 401 Unauthorized
+    WWW-Authenticate: Basic realm="administrator"
+
 ## Please Adjust Your Server
 
 You may find that the server keeps failing you with a 401 even though you're sure you've set the right credentials. If so, your CouchDB instance may need its configuration tweaked. By default, CouchDB isn't exactly in accordance with the HTTP spec and doesn't support HTTP authentication. 
