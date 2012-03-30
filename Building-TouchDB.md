@@ -29,6 +29,14 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
 ## Linking TouchDB Into Your Own App ##
 
  1. Drag TouchDB.framework into the file list of your app's project window.
+   1. An alternate trick, if you want to always use the latest self-built version of TouchDB.framework, is to soft-link it.
+     1. Either, into your project folder directly:
+        $ cd ~/dev/myProject/
+        $ ln -s ~/dev/TouchDB-iOS/DerivedData/TouchDB/Build/Products/Debug-ios-universal/TouchDB.framework TouchDB.framework
+     2. Or, into your project's Framework folder if it has a real mapping to the Frameworks group inside Xcode:
+        $ cd ~/dev/myProject/Frameworks
+        $ ln -s ~/dev/TouchDB-iOS/DerivedData/TouchDB/Build/Products/Debug-ios-universal/TouchDB.framework TouchDB.framework
+     3. Then do the drag & drop of the TouchDB.framework softlink from the Finder window into your Xcode project window's Framework group and follow rest of the instructions below as usual.
  2. In the window that appears, make sure the checkbox next to your app's target is checked.
  3. For an iOS target:
    1. Go to the "Build Settings" tab of your app target's settings.
