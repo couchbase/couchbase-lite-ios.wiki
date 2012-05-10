@@ -27,7 +27,7 @@ h4. Q: What's the license?
 
 A: TouchDB itself is released under the "Apache License 2.0":http://www.apache.org/licenses/LICENSE-2.0.html (the same as CouchDB and Couchbase Mobile.)
 
-Some libraries that TouchDB uses ("FMDB":https://github.com/ccgus/fmdb, "MYUtilities":https://bitbucket.org/snej/myutilities/overview, and "CocoaHTTPServer":"https://github.com/robbiehanson/CocoaHTTPServer") have MIT or BSD licenses. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
+Some libraries that TouchDB uses ("FMDB":https://github.com/ccgus/fmdb, "MYUtilities":https://bitbucket.org/snej/myutilities/overview, and "CocoaHTTPServer":https://github.com/robbiehanson/CocoaHTTPServer) have MIT or BSD licenses. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
 
 h4. Q: Who's behind this?
 
