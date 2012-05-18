@@ -42,7 +42,7 @@ The demo apps use the CouchCocoa framework, which you'll need to check out and b
    1. Go to the "Build Settings" tab of your app target's settings.
    2. Find the "Other Linker Flags" row in the "Linker" section, and add the flag `-ObjC`. (Note the capitalization.)
    3. Go to the "Build Phases" tab of the app target's settings.
-   4. In the "Link Binary with Libraries" section, click the plus button and add `SystemConfiguration.framework`, `libsqlite3.dylib` and `libz.dylib`.
+   4. In the "Link Binary with Libraries" section, click the plus button and add `CFNetwork.framework`, `SystemConfiguration.framework`, `libsqlite3.dylib` and `libz.dylib`.
  3. For a _Mac OS_ target, you'll need to make sure the framework is copied into your app's bundle:
   1. To to the "Build Settings" tab of your app target's settings.
   2. In the "Linker" section, edit "Runpath Search Paths" and add the path "`@loader_path/../Frameworks`".
