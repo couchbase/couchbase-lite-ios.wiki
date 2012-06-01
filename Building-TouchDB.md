@@ -1,6 +1,6 @@
 ## Not Building TouchDB ##
 
-If you'd rather, you can download pre-built libraries. This is quicker and easier, but the libraries might not be as up-to-date. Check the [Downloads](/couchbaselabs/TouchDB-iOS/downloads) page to see what's available.
+If you'd rather, you can download pre-built libraries. This is quicker and easier, but the libraries might not be as up-to-date. Check the [Downloads](/couchbaselabs/TouchDB-iOS/downloads) page to see what's available. Once you've got the library, skip down to "Linking TouchDB Into Your Own App".
 
 If you'd rather be l33t and build it yourself, read on...
 
