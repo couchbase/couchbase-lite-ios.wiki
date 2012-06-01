@@ -2,7 +2,7 @@ Once you've [built TouchDB](Building-TouchDB) into your app, how do you, y'know,
 
 ## tl;dr: The Short Answer ##
 
-1. Clone [CouchCocoa][CC] from GitHub.
+1. Clone [CouchCocoa][CC] from GitHub. This implements a high-level Objective-C API for TouchDB (or CouchDB).
 2. [Follow the instructions][CCREADME] to build it and link it into your app.
 3.  At launch time instantiate a [CouchTouchDBServer][TDBSERVER] object, then use it to create databases and documents. (The iOS and Mac demo apps in the TouchDB project show how to do this.)
 
