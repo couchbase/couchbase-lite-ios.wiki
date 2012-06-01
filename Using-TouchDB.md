@@ -3,7 +3,6 @@ Once you've [built TouchDB](Building-TouchDB) into your app, how do you, y'know,
 ## tl;dr: The Short Answer ##
 
 1. Clone [CouchCocoa][CC] from GitHub.
-2. Check out the 'touchdb' branch.
 2. [Follow the instructions][CCREADME] to build it and link it into your app.
 3.  At launch time instantiate a [CouchTouchDBServer][TDBSERVER] object, then use it to create databases and documents. (The iOS and Mac demo apps in the TouchDB project show how to do this.)
 
@@ -29,7 +28,7 @@ If you don't want to use CouchCocoa, it's pretty easy to initialize TouchDB dire
     [TDURLProtocol setServer: tdServer];
     NSURL *rootURL = [TDURLProtocol rootURL];
 
-You'll need to pass in a real directory instead of `/path/to/data/dir`, of course. This is where TouchDB will store database and attachment files. We suggest putting these in your app's Application Support directory. (TouchServ.m in the TouchDB sources includes a `GetServerPath()` function that you might want to copy & paste.)
+You'll need to pass in a real directory instead of `/path/to/data/dir`, of course. This is where TouchDB will store database and attachment files. We suggest putting these in your app's Application Support directory. (`TouchServ.m` in the TouchDB sources includes a `GetServerPath()` function that you might want to copy & paste.)
 
 Once this has run, `rootURL` is now the root URL of the server. Create your own URLs relative to it and put them in NSURLRequests, as though you were talking to a CouchDB (or Couchbase Mobile 2) server.
 
