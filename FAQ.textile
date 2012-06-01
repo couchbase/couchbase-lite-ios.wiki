@@ -67,15 +67,15 @@ h2(#wiki-compatibility). Compatibility
 
 h4. Q: Is TouchDB compatible with CouchDB?
 
-A: It depends on what you mean by "compatible" :)
+A: In the ways that matter, yes. The REST API is compatible, although you talk to the engine in-process rather than over a socket. Some of the more server-centric features of CouchDB, like user accounts, aren't supported.
 
-h4. Q: OK, can it replicate with CouchDB servers?
+h4. Q: Can it replicate with CouchDB servers?
 
 A: Yes, its replication protocol is entirely compatible. That's a very important goal. Apps using TouchDB can sync with servers running Apache CouchDB or BigCouch, and with hosting services like Cloudant and IrisCouch.
 
 h4. Q: Can it replicate with Couchbase Server?
 
-A: Couchbase Server 2.0 uses CouchDB technology but has been heavily customized to optimize performance. As a side effect it no longer replicates with CouchDB, or therefore with TouchDB. This is obviously an issue! We are working on a product called Syncpoint that will act as a server-side bridge between Couchbase Server and mobile clients.
+A: Couchbase Server 2.0 uses CouchDB technology but has been heavily customized to optimize performance. As a side effect it no longer replicates with CouchDB, or therefore with TouchDB. This is obviously an issue! We are working on a product called [Syncpoint](https://github.com/couchbaselabs/Syncpoint-API) that will act as a server-side bridge between Couchbase Server and mobile clients.
 
 h4. Q: Does it still have documents, revisions, attachments just like CouchDB?
 
@@ -83,7 +83,7 @@ A: Yes, the fundamental data model is also compatible. That's pretty much requir
 
 h4. Q: Does it have conflict handling and revision-trees like CouchDB?
 
-A: Yes. Revision trees are implemented, and preserved across replication, though I haven't yet implemented all the APIs needed for apps to detect and resolve conflicts.
+A: Yes. Revision trees are implemented, and preserved across replication.
 
 h4. Q: Does it have map/reduce based views?
 
