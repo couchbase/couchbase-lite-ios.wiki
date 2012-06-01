@@ -4,7 +4,7 @@ h2. Introduction
 
 *TouchDB* is a lightweight CouchDB-compatible database engine suitable for embedding into mobile apps. Think of it this way: If CouchDB is MySQL, then TouchDB is SQLite.
 
-By "_CouchDB-compatible_" I mean that it can replicate with Apache CouchDB, and that its data model and high-level design are "Couch-like" enough to make it familiar to CouchDB/Couchbase developers. Its API will _not_ be identical and it may not support some CouchDB features (like user accounts) that aren't useful in mobile apps. Its implementation is _not_ based on CouchDB's (it's not even written in Erlang.)
+By "_CouchDB-compatible_" I mean that it can replicate with Apache CouchDB, and that its data model and high-level design are "Couch-like" enough to make it familiar to CouchDB/Couchbase developers. Its REST API is invoked somewhat differently (since it runs in-process) but is nearly identical, apart from omitting some CouchDB features (like user accounts) that aren't useful in mobile apps. Its implementation is _not_ based on CouchDB's (it's not even written in Erlang.)
 
 By "_suitable for embedding into mobile apps_", I mean that it meets the following requirements:
 * Small code size; ideally less than 256kbytes. (Code size is important to mobile apps, which are often downloaded over cell networks.)
@@ -16,15 +16,15 @@ And by "_mobile apps_" I'm focusing on iOS and Android, although there's no reas
 
 h2. Why A New Implementation?
 
-Couchbase Mobile has successfully crammed CouchDB into a form that's embeddable into iOS and Android apps. But its code size (~4MB) and startup time (5-10 sec on typical devices) are serious problems, which are deterring some developers. Improving these is a top priority for the next major release.
+Couchbase Mobile successfully crammed CouchDB into a form that's embeddable into iOS and Android apps. But its code size (~4MB) and startup time (5-10 sec on typical devices) are serious problems, which deter some developers. Improving these is a top priority for the next major release.
 
-Unfortunately, further optimizations are not easy or obvious. We've already stripped out all the unnecessary modules we could find, and startup time is dominated by the overhead of the Erlang bytecode loader and interpreter. Further improvements may require insight from Erlang/BEAM gurus and will likely be incremental. That's not enough; at this point, even if we cut the code size and launch time in half, developers would still (justifiably) grumble.
+Unfortunately, further optimizations were not easy or obvious. We had already stripped out all the unnecessary modules we could find, and startup time was dominated by the overhead of the Erlang bytecode loader and interpreter. Further improvements would require insight from Erlang/BEAM gurus and would likely be incremental. That's not enough; even if we cut its code size and launch time in half, developers would still (justifiably) grumble.
 
-It's therefore worth experimenting to see if a ground-up reimplementation focused on mobile needs can deliver the order-of-magnitude improvements we'd like to have. So far, it looks very promising.
+Last fall (2011) we decided it was worth experimenting to see if a ground-up reimplementation focused on mobile needs could deliver the order-of-magnitude improvements we'd like to have. It quickly became clear that it did, and we've been working on TouchDB since.
 
 h2. Architecture
 
-TouchDB is implemented in the platform's preferred language (Objective-C on iOS, likely Java on Android) as a library that developers link into their apps. Instead of a custom B-tree storage engine, it uses the ubiquitously-available SQLite. Instead of HTTP, it has a traditional API in the implementation language.
+TouchDB is implemented in the platform's preferred language (Objective-C on iOS, Java on Android) as a library that developers link into their apps. Instead of a custom B-tree storage engine, it uses the ubiquitously-available SQLite. Instead of HTTP, it has a traditional API in the implementation language.
 
 h3. Language:
 
@@ -32,7 +32,7 @@ Language choices are always controversial, and I've talked a bit with other deve
 
 That doesn't leave a lot of choices. C is ubiquitous, but has no high-level data structures or object model; there are libraries like GLib that add these, but they add size. C+\+ doesn't have those problems, but its complexity often leads to code bloat and hard-to-maintain code. In addition, both are tricky to write cross-platform code for since essential APIs like networking and threads are platform-specific. D is a sweet-looking language but has limited compiler support, which rules out its use on iOS or Android.
 
-I've concluded that cross-platform code may be a luxury we don't have room for in mobile. Instead, we should design a clean and well-documented architecture, write a solid reference implementation, and port that as needed. The source code won't be big anyway (my current prototype is about 4000 lines.)
+I've concluded that cross-platform code may be a luxury we don't have room for in mobile. Instead, we should design a clean and well-documented architecture, write a solid reference implementation, and port that as needed. The source code isn't that big anyway.
 
 For iOS I've gone with Objective-C, which is the platform's preferred language. As a superset of C it's compact and understandable, it has a strong object model, and the Cocoa frameworks provide excellent data structures. It has the least 'impedance mismatch' on iOS, which will improve its code size and startup time.
 
@@ -52,7 +52,7 @@ SQLite is of course B-tree based, but its low-level B-tree API is considered int
 
 h3. API:
 
-A REST API makes great sense for a traditional server, which has to be accessed via IPC anyway. It's not such a good fit for an embedded storage engine. Couchbase Mobile currently uses HTTP over the loopback interface, presenting the typical CouchDB API to the app, but this has been problematic. The socket is available to other apps running on the device, which introduces security concerns (we had to turn on auth); and we've had trouble with iOS closing the sockets while the app is in the background, requiring a restart of the HTTP server on wake. There's also the overhead of marshaling application data to and from HTTP request/response messages.
+A REST API makes great sense for a traditional server, which has to be accessed via IPC anyway. It's not such a good fit for an embedded storage engine. Couchbase Mobile used HTTP over the loopback interface, presenting the typical CouchDB API to the app, but this was problematic. The socket is available to other apps running on the device, which introduces security concerns (we had to turn on auth); and iOS sometimes closes the sockets while the app is in the background, requiring a restart of the HTTP server on wake. There's also the overhead of marshaling application data to and from HTTP request/response messages.
 
 Ideally we can instead craft an API in the app developer's language, which will fit cleanly into the platform's APIs and abstractions. CouchCocoa already does this on iOS, and Ektorp on Android.
 
