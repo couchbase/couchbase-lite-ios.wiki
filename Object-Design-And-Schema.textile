@@ -33,7 +33,7 @@ Note: To save space, the JSON does not include the `_id`, `_rev`, `_deleted` or 
 
 h3. Table: "attachments"
 
-Tracks attachments of revisions and their keys in the content-addressable attachment store.
+Tracks attachments of revisions and their keys in the content-addressable BlobStore.
 
 | *Column* | *Type* | *Description* |
 | sequence | integer | Revision that owns this attachment (foreign key) |
@@ -105,11 +105,21 @@ Instead of keeping a separate B-tree index for every view, TouchDB has a single 
 
 Before a query, the View object compares its saved last_sequence value against the highest sequence number in the 'revs' table. If they don't match, it needs to rebuild the index. To do this it first deletes map rows emitted by obsolete revisions (ones that appear as 'parent' values in revs added since last_sequence). Then it iterates over every rev since last_sequence, calls the map function on it, and adds any emitted key/value pairs to 'maps'. Finally it updates its last_sequence.
 
+h2. BlobStore
+
+The *BlobStore* stores attachments for a database. It implements a simple content-addressable store of arbitrary-sized blobs of data. A blob is given a unique key that's its SHA-1 digest, saved to a file named after the key, and then referred to in the database by its key. After the database is compacted, all blob files whose keys no longer appear in the database are deleted.
+
+h2. DatabaseManager
+
+The *DatabaseManager* object is fairly simple -- it represents the collection of named databases owned by the server. It stores:
+
+* A reference to its root directory (which contains the database files)
+* A dictionary mapping names to Database objects
+* A ReplicatorManager
+
 h2. Server
 
-The *Server* object is fairly simple. It's generally a singleton created at app launch time, which lets the app open / close / create / delete databases. It has:
-* A reference to its root directory (which contains the database files)
-* A dictionary mapping names to database objects.
+The *Server* sits atop a DatabaseManager and provides thread-safety. It creates a single background thread for TouchDB to run on, and its public API lets the client submit tasks that are queued to run one at a time on that background thread. (In the Objective-C implementation these are given as blocks.)
 
 h2. Replicator
 
@@ -117,13 +127,17 @@ h2. Replicator
 * the local database object
 * the remote database URL
 * a flag indicating whether the replication is continuous
-* the last revision sequence number/ID transferred (persisted in the "replicators" table)
+* the last revision sequence number/ID transferred (persisted in both the local and remote databases)
+
+* ReplicatorManager
+
+The *ReplicatorManager* is a (per-server) singleton that manages persistent replications. It watches the special database named `_replicator` and maps every document in it to a runtime instance of Replicator. As documents are created and updated it updates the replicators, and as replicator state changes it updates the documents.
 
 h2. Router
 
 *Router* implements the REST API. An instance is responsible for handling a single request -- it's given the details of an HTTP request as a platform-specific object (e.g. a Cocoa NSURLRequest), interprets the method and path to determine what operation to perform, and then calls a method to perform that operation. The end result is a Response object containing the HTTP status code, headers and body.
 
-Router doesn't implement an HTTP server. It's more like a servlet, taking a pre-parsed request and interpreting it. There are platform-specific higher layers that glue Router instances into HTTP infrastructure.
+Router doesn't implement an HTTP server. It's more like a servlet, taking a pre-parsed request and interpreting it. There are platform-specific higher layers (such as `TDURLConnection` for Cocoa) that glue Router instances into HTTP infrastructure.
 
 h2. Revision
 
