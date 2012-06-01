@@ -18,13 +18,14 @@ In the future you can update to the latest TouchDB by running "`git pull`" in th
 The demo apps use the CouchCocoa framework, which you'll need to check out and build separately:
 
  1. Clone the [CouchCocoa repository][CC] to your local disk.
- 2. Check out the "touchdb" branch: "`git checkout touchdb`".
  3. Run "`git submodule init`" and then "`git submodule update`".
  4. Open CouchCocoa.xcodeproj and build the appropriate scheme ("Mac Framework" and/or "iOS Framework").
  5. Copy or symlink the built "CouchCocoa.framework" into the "Frameworks" subdirectory of the appropriate TouchDB demo subdirectory.
    1. TouchDB-iOS/Demo-**iOS**/Frameworks/
    2. TouchDB-iOS/Demo-**Mac**/Frameworks/
  6. In TouchDB.xcodeproj, select and build the "Mac Demo" or "iOS Demo" scheme.
+
+**Note:** Until recently (5/2012) TouchDB used a different branch of CouchCocoa, naturally called `touchdb`. This has been merged into the default `master` branch, so if you have an existing CouchCocoa clone, make sure you've checked out `master`.
 
 ## Linking TouchDB Into Your Own App ##
 
