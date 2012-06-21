@@ -1,9 +1,13 @@
 ## NETWORK TRAFFIC ANALYSIS
-* mitmproxy - "an SSL-capable man-in-the-middle proxy" 
+* [mitmproxy](http://mitmproxy.org/) - "an SSL-capable man-in-the-middle proxy" 
 
-> mitmproxy is a nifty command-line tool that lets you see (and/or intercept and modify) all the http traffic from your actual iOS device.
+> mitmproxy is a nifty command-line tool that lets you see (and/or intercept and modify) all the http traffic from your actual iOS device. It decodes GZIPped responses automatically for you and lets you edit them on the fly .
 
 * [HTTPScoop](http://tuffcode.com/) — captures HTTP traffic to/from your Mac. Sort of like mitmproxy but requires less setup, although it won’t capture other devices, so it’s only useful when you’re running TouchDB on Mac OS.
+
+* [l2bridge](https://github.com/kowsik/l2bridge) - "User mode layer-2 bridge to capture traffic from mobile devices like iPad, iPhone, Android, etc."
+
+> I was struggling a good bit with how to capture all TCP packets from only my iPhone with Wireshark, and this was the simplest way I was able to find to do so. You basically turn your comp into an adhoc wifi network, and the l2bridge tool then lets you intercept all traffic to/from your phone without requiring any Jailbreaking and such. I was using it coupled with mitmproxy to capture all SSL packets as well. Not something I think I'll use regularly, but thought I'd throw it on here too.
 
 ## REMOTE DB VIEWING
 [Graphical HTTP Client](http://www.uresk.net/httpclient/) — No-frills GUI for constructing HTTP requests and viewing the responses. Very useful for experimenting with the CouchDB REST API.
