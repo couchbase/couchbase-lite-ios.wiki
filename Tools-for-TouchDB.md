@@ -17,6 +17,10 @@
 
 > I basically wanted to be able to see my iPhone's actual TouchDB contents while simultaneously running Xcode TouchDB logging + mitmproxy to log/visualize all relevant http network activity. PhoneDisk lets me mount my iPhone as a Finder-accessible drive, and then I can access any .touchdb files on it via SQLite Manager (which is a free Firefox add-on that seemed to have a better UX than the other half-a-dozen SQLite-viewing tools I tried), to check if filtered replication is working as I expect it to,.. etc.
 
+> PhoneDisk indeed seems to have broken for viewing database files (after investigating a bit more it does look like there was an update to the backup API in iOS 5.1 that may have caused this..)
+
+* [iExplorer](http://www.macroplant.com/iexplorer/) works as a perfect replacement instead (and it also happens to be free).
+
 ## TESTING TOUCHDB
 * TouchServ
 
