@@ -14,7 +14,9 @@ h2. Practice
 
  * "Authentication For Sync":wiki/Authentication
 
- * "Enabling logging":wiki/Logging
+ * "Enabling Logging":wiki/Logging
+
+ * "Tools For Working With TouchDB":wiki/Tools-for-TouchDB
 
 h2. Developing TouchDB
 
