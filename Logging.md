@@ -30,4 +30,5 @@ Most of TouchDB's logging goes to specific channels. Here are some useful ones t
  * **RemoteRequest** -- The individual HTTP requests the replicator sends to the remote server.
  * **View** -- View indexing and queries.
  * **ChangeTracker** -- The `_changes` feed listener.
-![Sample Snapshot](http://www.dropbox.com/s/heclm9gswxg63r5/logging.png)
+
+http://www.dropbox.com/s/heclm9gswxg63r5/logging.png
