@@ -16,37 +16,47 @@ TouchDB is a lightweight database library, ready to be linked into mobile and de
 
 ## TouchDB's Data Model
 
+<table frame="box" style="float:right; margin-left=24pt;">
+<caption><b>TouchDB vs. SQL Database Terminology</b></caption>
+<tr><th>SQL Term 		</th><th> TouchDB Term</td></th></tr>
+<tr><td>Database		</td><td> Database</td></tr>
+<tr><td>Table			</td><td> Document type<br/>(informal)</td></tr>
+<tr><td>Row			</td><td> Document</td></tr>
+<tr><td>Primary key	</td><td> Document ID</td></tr>
+<tr><td>Index			</td><td> View</td></tr>
+<tr><td>Transaction	</td><td> MVCC</td></tr>
+<tr><td>Query			</td><td> GET or view query</td></tr>
+<tr><td>SELECT		</td><td> GET</td></tr>
+<tr><td>INSERT		</td><td> POST</td></tr>
+<tr><td>UPDATE		</td><td> PUT</td></tr>
+<tr><td>DELETE		</td><td> DELETE</td></tr>
+</table>
+
 Trust me, TouchDB's API will make much more sense if you understand how it represents your data. If you already know CouchDB you can safely skip this, but if your database knowledge is based on SQL, or key-value stores like Berkeley DB, you'll find that it's different from what you're used to -- as you'll see, it's sort of like each of those, and sort of like a version control system like Git, and sort of like a web server.
 
-### TouchDB vs. SQL Database Terminology
-
-| SQL Term 		| TouchDB Term |
-| Database		| Database |
-| Table			| Document type (informal) |
-| Row			| Document |
-| Primary key	| Document ID |
-| Index			| View |
-| Query			| View query |
-| Transaction	| MVCC |
-| SELECT		| GET |
-| INSERT		| POST |
-| UPDATE		| PUT |
-| DELETE		| DELETE |
-| Reference to external file | Attachment |
+Note: Everything in this section applies equally to CouchDB.
 
 ### Documents
 
-TouchDB (like CouchDB) is a **document** database. Partly this is just terminology, but a document really is different from a SQL database row. It has a much more flexible data format: it's a JSON object consisting of arbitrary key/value pairs, and every document can have its own set of keys. The values themselves can be structured as arrays or even objects. Documents can even have arbitrary-size binary attachments.
+TouchDB is a **document** database. Partly this is just terminology, but a document really is different from a SQL database row. It has a much more flexible data format; it generally contains all the information about a data entity (including compound data) rather than being normalized across tables; and it can have arbitrary-sized binary attachments.
 
-Whatever its schema, though, every document has a magic property called `_id`. This is the **Document ID**, its unique identifier in its database -- it's very much like a SQL "primary key", except that primary keys are usually integers while document IDs are strings (they're most commonly long Universally Unique IDs, but can be anything you want.)
+A document is a JSON object (aka 'dictionary') consisting of arbitrary key/value pairs. There's no schema: every document can have its own individual set of keys, although almost all databases adopt one or more informal schemas.
 
-A TouchDB **database** is primarily just a bag of documents, and serves as a namespace to look them up by their unique document IDs. In this way TouchDB is rather similar to Berkeley DB and its relatives like Kyoto Cabinet and the HTML 5 data store. It has the same CRUD (Create, Read, Update Delete) verbs that any database has.
+Whatever its contents, though, every document has a magic property called `_id`. This is the **Document ID**, its unique identifier in its database -- it's very much like a SQL "primary key", except that primary keys are usually integers while document IDs are strings (they're most commonly long [Universally Unique IDs][UUID], but can be anything you want.)
+
+A TouchDB **database** is mostly just a bag of documents, and serves as a namespace to look them up by their unique document IDs. In this way TouchDB is rather similar to Berkeley DB and its relatives like Kyoto Cabinet and the HTML 5 data store. It supports the typical [CRUD][CRUD] (Create, Read, Update, Delete) operations.
 
 ### Revisions
 
-One significant difference from other databases is document **versioning**. TouchDB, like CouchDB, uses a technique called Multiversion Concurrency Control (MVCC) to manage conflicts between multiple writers. It works _very_ much like revision control in Git or Subversion. Every document has an additional magic field called `_rev`, for "revision ID". This is assigned automatically when the document is saved -- every time it's saved, it gets a different and unique revision ID. The tricky bit is that, in order to save an update to a document, you have to include the current revision ID. If the revision ID you provide isn't the current one, the update is rejected. This means some other client snuck in and updated the document before you; so you'll need to fetch the new version, merge in any changes, incorporate the newer revision ID, and try again. Yes, just like when someone else commits a patch to `foo.c` while you were working on yours.
+One significant difference from other databases is document **versioning**. TouchDB, like CouchDB, uses a technique called [Multiversion Concurrency Control][MVCC] (MVCC) to manage conflicts between multiple writers. This is exactly the same technique used by version-control systems like Git or Subversion, and by WebDAV. Every document has an additional magic field called `_rev`, for "revision ID". This is assigned automatically when the document is saved -- every time it's updated, it gets a different and unique revision ID.
 
-TouchDB is even more like a version control system: it remembers a document's revision history (the list of previous revision IDs) and even caches the content of obsolete revisions. This is a very misunderstood feature: it does _not_ mean that TouchDB is a real version control system, nor that you can take advantage of this feature in your application (for example, to store the revision history of pages in a wiki.) The inconvenient truth is that the old revisions literally are just _cached_, and are periodically thrown away when the database is compacted. They're not there to use in your data model, they're there to help with resolving conflicts during replication, a topic I'll get to later.
+The tricky bit is that, in order to save an update to an existing document, _you have to include its current revision ID_. If the revision ID you provide isn't the current one, the update is rejected. When this happens, it means some other client snuck in and updated the document before you; so you'll need to fetch the new version, merge in any changes, incorporate the newer revision ID, and try again.
+
+Yes, this is just like when you find someone else beat you by committing a patch to `foo.c` while you were working on your own. Or if you've used [WebDAV][WEBDAV], it's _exactly_ like getting a 409 Conflict response when the `If-Match:` condition in your `PUT` request fails, because TouchDB's REST API also uses Etags and the 409 status code.
+
+And there's another way in which TouchDB is like a version control system: it remembers a document's revision history (the list of previous revision IDs) and even caches the content of obsolete revisions. If a revision is cached, you can get its contents by passing its revision ID along with the document ID when you GET the document.
+
+This is a very misunderstood feature: it does _not_ mean that TouchDB is a real version control system, nor that you can safely take advantage of this feature in your application (for example, to store the revision history of pages in a wiki.) The inconvenient truth is that the old revisions literally are just _cached_ -- they are periodically thrown away when the database is compacted, and they're never replicated (q.v.). They're not there to use in your data model, they're there to help with resolving conflicts during replication, a topic I'll get to later.
 
 ### Views And Queries
 
@@ -78,11 +88,15 @@ One important aspect of replication is the way it deals with conflicts. A databa
 
 It's actually not obvious that both revisions are present; when the app GETs a document by its ID, it would be confusing if it got two copies! Instead, TouchDB somewhat arbitrarily chooses one revision as the "winner" (it's the one whose revision ID is lexicographically higher) and treats that one as the document's default value. However, there are API calls to detect the conflict state and to fetch the document's revision tree, which really is a tree now that it's branched. The application can then fetch the "losing" revision by its revision ID, compare the two, and then update the document with the appropriate merged contents, resolving the conflict.
 
+### More Information
+
+Since TouchDB's data model, to the extent described above, is identical to CouchDB's, you can learn more about it by reading about CouchDB. At this time the best introduction is [_CouchDB: The Definitive Guide_][GUIDE], which is available in book form from O'Reilly or online for free.
+
 ## The REST API
 
-TouchDB's intrinsic API, like CouchDB's, is based on HTTP and follows the architectural style known as REST (Representational State Transfer), in which resources identified by URLs act as "objects" and the basic HTTP verbs act as "methods". This maps very well to the fundamental create / read / update / delete (CRUD) operations of a database.
+TouchDB's intrinsic API, like CouchDB's, is based on HTTP and follows the architectural style known as REST (Representational State Transfer), in which resources identified by URLs act as "objects" and the basic HTTP verbs act as "methods". This maps very well to the fundamental create / read / update / delete (CRUD) operations of a database. It's also similar to the read-write extension of HTTP, [WebDAV][WEBDAV].
 
-I won't go into the exact details of the API, because it's not normally used by applications: instead they use a more convenient native CouchDB wrapper API such as CouchCocoa on iOS/Mac OS, or Ektorp on Android. However, the principles of it are useful to know.
+I won't go into the exact details of the API, because it's not normally used by mobile or desktop applications: instead they use a more convenient native CouchDB wrapper API such as CouchCocoa on iOS/Mac OS, or Ektorp on Android. However, the principles of it are useful to know.
 
 1. **Everything has a URL.** Databases, documents and attachments all have their own URLs. And the URLs form a hierarchy, using the IDs as components of the path. So for example, the URL `touchdb:///mydb/doc1/readme.txt` refers to the attachment `readme.txt` of the document `doc1` in the database `mydb`. (Revisions have URLs too, but they're not quite as clean: to name a specific revision of a document, a `?rev=` query parameter is added.)
 2. **PUT and POST create documents.** A PUT to the URL of a nonexistent document creates it. A POST to a database URL creates a new document with a randomly-generated UUID for its ID.
@@ -94,3 +108,8 @@ There's a lot more to the API, from creating databases to accessing special meta
 
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
+[UUID]: http://en.wikipedia.org/wiki/Uuid
+[CRUD]: http://en.wikipedia.org/wiki/Create,_read,_update_and_delete
+[MVCC]: http://en.wikipedia.org/wiki/Multiversion_concurrency_control
+[GUIDE]: http://guide.couchdb.org
+[WEBDAV]: http://en.wikipedia.org/wiki/Webdav
