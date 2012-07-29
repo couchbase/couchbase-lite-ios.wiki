@@ -2,7 +2,7 @@
 
 by [Jens Alfke](mailto:jens@couchbase.com)
 
-This is a standalone introduction to **TouchDB**, an embeddable NoSQL database library that's compatible with [Apache CouchDB][COUCHDB]. It doesn't assume any familiarity with CouchDB, just knowledge of writing apps for your platform (iOS or Android). Those who _are_ familiar with CouchdB will want to read section 4, which covers how TouchDB is different.
+This is a standalone introduction to **[TouchDB][TOUCHDB]**, an embeddable NoSQL database library that's compatible with [Apache CouchDB][COUCHDB]. It doesn't assume any familiarity with CouchDB, just knowledge of writing apps for your platform (iOS or Android). Those who _are_ familiar with CouchdB will want to read section 4, which covers how TouchDB is different.
 
 ## 1. Introduction
 
@@ -186,6 +186,7 @@ Then add the following to the `applicationDidFinishLaunching` method:
 (TBD)
 
 
+[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
