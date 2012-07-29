@@ -175,8 +175,7 @@ Then add the following to the `applicationDidFinishLaunching` method:
     if (server.error) [self failed: server.error];
     self.database = [server databaseNamed: @"my-database"];  // db name must be lowercase!
     NSError* error;
-    if (![self.database ensureCreated: &error]) {
-        [self failed: error];
+    if (![self.database ensureCreated: &error]) [self failed: error];
 
 * The call to `[self failed:]` is a placeholder for your actual error handling/reporting code -- if TouchDB is crucial to your app, you may have no option but to put up a fatal-error alert and then exit.
 * This code creates a database named `my-database`. The name's not very important, but you'll probably want to personalize it anyway. Be aware that TouchDB does _not_ allow uppercase letters in database names: legal characters are lowercase letters, digits, and any of `_$()+-/`.
