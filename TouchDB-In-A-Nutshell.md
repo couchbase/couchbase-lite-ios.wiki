@@ -46,9 +46,13 @@ A document is a JSON object (aka 'dictionary') consisting of arbitrary key/value
 
 Whatever its contents, though, every document has a magic property called `_id`. This is the **Document ID**, its unique identifier in its database -- it's very much like a SQL "primary key", except that primary keys are usually integers while document IDs are strings (they're most commonly long [Universally Unique IDs][UUID], but can be anything you want.)
 
+There are some other magic/reserved properties of documents, and their names all start with an underscore. Don't use an underscore prefix for any of your own properties.
+
 ### Databases
 
 A TouchDB **database** is mostly just a bag of documents, and serves as a namespace to look them up by their unique document IDs. In this way TouchDB is rather similar to Berkeley DB and its relatives like Kyoto Cabinet and the HTML 5 data store. It supports the typical [CRUD][CRUD] (Create, Read, Update, Delete) operations.
+
+Unlike relational databases, TouchDB databases don't contain tables. They're not necessary -- tables exist to define a schema for their rows, and TouchDB documents don't have a schema. You can freely put different types of documents, containing different properties appropriate to their types, into the same database. It is very convenient, though, to be able to easily distinguish different types of documents (especially in view functions, _q.v._), so there's an informal convention of using a `type` property whose value is a string identifying the document type.
 
 ### Revisions
 
