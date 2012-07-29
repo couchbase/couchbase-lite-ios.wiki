@@ -4,6 +4,8 @@ by [Jens Alfke](mailto:jens@couchbase.com)
 
 This is a standalone introduction to **[TouchDB][TOUCHDB]**, an embeddable NoSQL database library that's compatible with [Apache CouchDB][COUCHDB]. It doesn't assume any familiarity with CouchDB, just knowledge of writing apps for your platform (iOS or Android). Those who _are_ familiar with CouchdB will want to read section 4, which covers how TouchDB is different.
 
+**THIS DOCUMENT IS INCOMPLETE.** It's under active development (as of late July 2012); new sections are being added and content is being polished. Your feedback is greatly welcomed.
+
 ## 1. Introduction
 
 TouchDB is a lightweight database library, ready to be linked into mobile and desktop apps. In this way it's similar to the ubiquitous [SQLite][SQLITE]. (In fact, it's actually built on top of SQLite.) But TouchDB is based on the same architecture as [Apache CouchDB][COUCHDB], which gives it a number of good features:
