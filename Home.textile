@@ -8,6 +8,8 @@ h2. Theory
 
 h2. Practice
 
+ * [[TouchDB In A Nutshell]]
+
  * [[Building TouchDB]]
 
  * [[Using TouchDB]]
