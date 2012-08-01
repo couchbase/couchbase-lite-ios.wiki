@@ -318,7 +318,7 @@ Here's the sample code, which should be familiar looking by now:
 The same complications about conflicts apply. You won't get a conflict if someone else deleted the document first, but you will if someone modified it. Then you'll need to decide which takes precedence, and either redo the `DELETE` call or give up.
 
 
-## Views And Queries
+## 7. Views And Queries
 
 The basic document API will get you pretty far, but real apps need to work with multiple documents. In a typical app, the top-level UI is probably going to show either all the documents or a relevant subset of them -- in other words, the results of a query.
 
@@ -330,7 +330,16 @@ Since there's no fixed schema for the view engine to refer to, and since the int
 
 For example, if you have an address book in a database, you probably want to query the cards by first or last name, for display or filtering purposes. To do that, you'd create two views: one would grab the first-name field and return it as the key, the other would return the last-name field as the key. (And what if you were originally just storing the full name as one string? Then your functions can detect that, split the full name at the space, and return the first or last name. That's how schema evolution works.)
 
-What's the value 
+You might also want to be able to look up people's names from phone numbers, so you can do Caller ID on incoming calls. For this you'd make a view whose keys are phone numbers. Now, a document might have multiple phone numbers in it, like so:
+
+	{ "first": "Bob",
+	  "last": "Dobbs"
+	  "phone": {
+	  		"home": "408-555-1212",
+			"cell": "408-555-3774",
+			"work": "650-555-8333"} }
+
+No problem: the map function just needs to loop over the phone numbers and emit each one. You then have a view index that contains each phone number, even if several of them map to the same document.
 
 ### Getting All Documents
 
@@ -395,11 +404,11 @@ Every call to `queryViewNamed:` creates a new CouchQuery object, ready for you t
 
 ### Asynchronous Queries
 
-For simplicity's sake, the above examples have run the query synchronously. But view queries are one thing you probably don't want to access synchronously, unless your data set is quite small. If the view index is out of date, the next query will need to rebuild it. The index does get updated incrementally, but if there have been a lot of changes since the last time you queried the view, the delay can be noticeable. This might make your app's UI lock up for a noticeable time.
+For simplicity's sake, the above examples have run the query synchronously. But view queries are one thing you probably don't want to access synchronously, unless your data set is quite small. If the view index is out of date, because documents have been modified since it was last queried, the next query will need to update it. The index does get updated incrementally, but if there have been a lot of changes since the last time you queried the view, the delay can be noticeable. This might make your app's UI lock up for a noticeable time.
 
 So what's the slow call? Turns out, it's the innocent looking `query.rows` property getter. A CouchQuery is a type of object called a _"future"_: it's an immediate reply to an asynchronous operation. Until the operation completes, the future is a placeholder, and rather than admit its fakery, if it's asked for something that it doesn't know yet, it blocks until the result is available.
 
-To avoid blocking, you can run the query asynchronously by calling its `start` method:
+To avoid blocking, you can run the query asynchronously by calling its `start` method and running your code as an `onCompletion` handler of the resulting operation:
 
 	RESTOperation* op = [query start];
 	[op onCompletion: ^{
