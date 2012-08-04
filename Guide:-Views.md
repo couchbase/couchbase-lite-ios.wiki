@@ -1,158 +1,156 @@
 **[[TABLE OF CONTENTS|Guide:-Introduction]]**
 
-# 6. Working With Documents In CouchCocoa
+# 7. Views And Queries
 
-CouchCocoa's [CouchDocument][COUCHDOCUMENT] class represents a document. A `CouchDocument` knows its database and document ID, and can cache the document's current contents. The contents are represented as parsed JSON -- an `NSDictionary`, whose keys are `NSString`s and whose values can be any of the classes `NSString`, `NSNumber`, `NSNull`, `NSArray` or `NSDictionary`. (Note that, unlike native Cocoa property-lists, `NSData` and `NSDate` are not supported.)
+The basic document API will get you pretty far, but real apps need to work with multiple documents. In a typical app, the top-level UI is probably going to show either all the documents or a relevant subset of them -- in other words, the results of a query.
 
-Full [API documentation of CouchCocoa][COUCHCOCOA_API] is available online.
+As described above in the _Data Model_ section, querying a TouchDB (or CouchDB) database involves first creating a **view** which indexes the keys you're interested in, and then running a **query** to get the results of the view for the key or range of keys you're interested in. The view is persistent, like a SQL index.
 
-## Creating A Document
+Since there's no fixed schema for the view engine to refer to, and since the interesting bits of a document that we want it to index could be located anywhere in the document (including nested values inside of arrays and sub-objects), the view engine has to let us pick through each document to identify the relevant key (or keys) and values. That's what the view's **map function** is for: it's an app-defined function that's given a document's contents and returns (or 'emits') zero or more key/value pairs. It's those pairs that get indexed, ordered by key, and can then be queried efficiently, again by key.
 
-You'll probably create a new document when the user creates a persistent data item in your app, such as a reminder, a photograph or a high score. To save this, you'll construct a JSON-compatible representation of the data, then instantiate a new `CouchDocument` and save the data to it.
+## Example: An Address Book
 
-Here's an example from Grocery Sync:
+For example, if you have an address book in a database, you probably want to query the cards by first or last name, for display or filtering purposes. To do that, you'd create two views: one would grab the first-name field and return it as the key, the other would return the last-name field as the key. (And what if you were originally just storing the full name as one string? Then your functions can detect that, split the full name at the space, and return the first or last name. That's how schema evolution works.)
 
-```
-	NSDictionary *contents = [NSDictionary dictionaryWithObjectsAndKeys:
-								text, @"text",
-                                [NSNumber numberWithBool:NO], @"check",
-                                [RESTBody JSONObjectWithDate: [NSDate date]], @"created_at",
-                                nil];
-```
-Next, ask the CouchDatabase (instantiated when you initialized CouchCocoa, remember?) for a new document. This doesn't add anything to the database yet; just like the New command in a typical Mac or Windows app, the document won't be stored on disk until you save some data into it. Continuing from the previous example:
+You might also want to be able to look up people's names from phone numbers, so you can do Caller ID on incoming calls. For this you'd make a view whose keys are phone numbers. Now, a document might have multiple phone numbers in it, like so:
 
-```
-    CouchDocument* doc = [database untitledDocument];
-```
+	{ "first": "Bob",
+	  "last": "Dobbs"
+	  "phone": {
+	  		"home": "408-555-1212",
+			"cell": "408-555-3774",
+			"work": "650-555-8333"} }
 
-"Untitled" is a little bit of a misnomer, because this document does have an ID already reserved for it. TouchDB just made up a random unique ID (a long string of hex digits.) You can choose your own ID by calling `[database documentWithID: someID]` instead; just remember that it has to be unique, or you'll get a conflict error when you try to save it.
+No problem: the map function just needs to loop over the phone numbers and emit each one. You then have a view index that contains each phone number, even if several of them map to the same document.
 
-## Saving A Document
+## Getting All Documents
 
-Finally save the contents to the document:
+To start off with, for simplicity we'll look at a very useful predefined view called `_all_docs`. This is equivalent to a view with a map function that simply emits the `_id` field as the key: in other words, its index contains all docs, sorted by ID.
 
-```
-    RESTOperation* op = [doc putProperties: contents];
-    if (![op wait])
-        [self showErrorAlert: @"Couldn't save the new item" forOperation: op];
-```
+To query an existing view in CouchCocoa, we get a `CouchQuery` object for it. The built-in `_all_docs` view is accessed directly from the CouchDatabase:
 
-`RESTOperation` is an object that represents an _asynchronous_ call to TouchDB. CouchCocoa lets you perform most operations either synchronously or asynchronously; the synchronous mode is easier, but asynchronous avoids blocking the main thread. To make the operation synchronous, we add the `wait` call; this will block until the operation completes, and then return `YES` on success or `NO` on failure. If the operation fails, the snippet uses its `error` property to present an alert to the user.
+	CouchQuery* query = database.allDocuments;
 
-If we'd decided to run the operation asynchronously, the code would look quite similar:
+Before running the query, we can customize it. This is much like the SQL `SELECT` statement's `ORDER BY`, `OFFSET` and `LIMIT` clauses. Let's say we want the ten documents with the highest keys:
 
-```
-    RESTOperation* op = [doc putProperties:inDocument];
-    [op onCompletion: ^{
-        if (op.error)
-            [self showErrorAlert: @"Couldn't save the new item" forOperation: op];
+	query.limit = 10
+	query.descending = YES;
+
+(As a side effect we'll get the documents in reverse order, but that's easy to compensate for if it's not appropriate.)
+Now we can iterate over the results:
+
+	for (CouchQueryRow* row in query.rows) {
+		NSLog(@"Doc ID = %@", row.key);
+	}
+
+`query.rows` returns an NSEnumerator that can be used with a `for...in` loop to iterate over the results. Each result is a `CouchQueryRow` object -- you might expect it to be a CouchDocument, but the key/value pairs emitted in views don't necessarily correspond one-to-one to documents, so a document might be present multiple times under different keys. If you want the document that emitted a row, you can get it from its `document` property.
+
+## Creating A View
+
+Now let's turn to views in general. The first part is creating the view by defining its map (and optionally reduce) function. In CouchDB these functions live as source code in special documents called "design documents"; TouchDB keeps the design documents for compatibility. Here's how the Grocery Sync example app sets up its by-date view:
+
+    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+    [design defineViewNamed: @"byDate" mapBlock: MAPBLOCK({
+        id date = [doc objectForKey: @"created_at"];
+        if (date) emit(date, doc);
+    }) version: @"1.0"];
+
+The names of the design document and view are arbitrary, but you'll need to use them later on when querying the view. The interesting part here is that `MAPBLOCK` expression, which is a block defining the map function. `MAPBLOCK` is just a preprocessor macro to simply the declaration of the block; here's what the block looks like without it:
+
+	^(NSDictionary* doc, void (^emit)(id key, id value)) {
+        id date = [doc objectForKey: @"created_at"];
+        if (date) emit(date, doc);
+    }
+
+This is a block that takes two parameters:
+
+ * An NSDictionary -- this is the contents of the document being indexed.
+ * A function called `emit` that takes parameters `key` and `value`. This is the function your code calls to emit a key/value pair into the view's index.
+ 
+Once you get that, the example map block is pretty straightforward: it looks for a `created_at` property in the document, and if it's present it emits it as the key, with the entire document contents as the value. (Emitting the document as the value is fairly common; it makes it slightly faster to read the document at query time, at the expense of some disk space.)
+
+The view index will then consist of the dates of all documents, sorted in order. This is useful for displaying the documents ordered by date (which Grocery Sync does), or for finding all documents created within a certain range of dates.
+
+Note that any document without a `created_at` field is ignored and won't appear in the view index. This means you can put other types of documents in the same database (maybe names and addresses of of grocery stores?) without them messing up the display of the shopping list.
+
+IMPORTANT: The view index itself is persistent, but the `defineViewNamed:version:` method has to be called every time the app starts, before the view is accessed. This is because the map function _isn't_ persistent, it's an ephemeral block pointer, and it needs to be hooked up to TouchDB at runtime.
+
+## Querying The View
+
+Now that we've created the view, querying it is very much like querying `_all_docs`, except that we get the `CouchQuery` object from the design document not the database:
+
+	CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+    CouchQuery* query = [design queryViewNamed: @"byDate"];
+
+Every call to `queryViewNamed:` creates a new CouchQuery object, ready for you to customize by order, limit, etc. From here on out, you run the query exactly as described above under "Getting All Documents".
+
+### Asynchronous Queries
+
+For simplicity's sake, the above examples have run the query synchronously. But view queries are one thing you probably don't want to access synchronously, unless your data set is quite small. If the view index is out of date, because documents have been modified since it was last queried, the next query will need to update it. The index does get updated incrementally, but if there have been a lot of changes since the last time you queried the view, the delay can be noticeable. This might make your app's UI lock up for a noticeable time.
+
+So what's the slow call? Turns out, it's the innocent looking `query.rows` property getter. A CouchQuery is a type of object called a _"future"_: it's an immediate reply to an asynchronous operation. Until the operation completes, the future is a placeholder, and rather than admit its fakery, if it's asked for something that it doesn't know yet, it blocks until the result is available.
+
+To avoid blocking, you can run the query asynchronously by calling its `start` method and running your code as an `onCompletion` handler of the resulting operation:
+
+	RESTOperation* op = [query start];
+	[op onCompletion: ^{
+        if (op.error) {}
+            [self showErrorAlert: @"Couldn't fetch rows" forOperation: op];
+		} else {
+			for (CouchQueryRow* row in query.rows) {
+				NSLog(@"Doc ID = %@", row.key);
+			}
+		}
 	}];
-    [op start];
-```
 
-The difference is that we set an `onCompletion` handler, a block that will be called later when the operation completes (whether or not it succeeds.) The code that should run in the future goes inside the block; back in the present, we just tell the operation to start and keep going.
+This way, the call to `query.rows` is deferred until the query has finished. At that point the results are available, so the `rows` accessor can return them immediately without waiting.
 
-(Note: If you've ever used node.js, you'll find this asynchrony very familiar.)
+## Updating Queries
 
-## Reading A Document
+It can be useful to know whether the results of a query have changed. You might have generated some complex output, like a fancy graph, from the query rows, and would prefer to save the work of recomputing the graph if nothing's changed. You can accomplish this by keeping the CouchQuery object around, and then later checking its `rowsIfChanged` property. This property returns `nil` if the results are the same as last time, or a new row enumerator if they're different:
 
-If later on you want to retrieve the contents of the document, you'll need to obtain the `CouchDocument` object representing it, then get the contents from that object.
+	CouchQueryEnumerator* newRows = query.rowsIfChanged;
+	if (newRows != nil) {
+		for (CouchQueryRow* row in newRows) {
+			// ... do something complex with the rows
+		}
+	}
 
-There are two ways to get the `CouchDocument`:
+## Live Queries
 
- 1. You might know its ID (maybe you kept it in memory, maybe you got it from `NSUserDefaults` or even from a property of another document), in which case you can call `[database documentWithID:]`.
- 2. Or you might be iterating the results of a view query (or `allDocument`, which is a special view) in which case you can get it from the `CouchQueryRow`'s `document` property.
+Even better than _checking_ for a query update is to be _notified_ when one happens. Users expect apps to be "live" and don't want to have to press a Refresh button to see new data. This is especially true if data might arrive over the network at any time through synchronization: that new data needs to show up right away.
 
-Then to get the document's contents, access its `properties` property:
+For this reason CouchCocoa has a very useful subclass of CouchQuery called `CouchLiveQuery`. It acts the same, except that the value of its `rows` property updates automatically as the database changes, and better yet, the `rows` property is _observable_ using Cocoa's Key-Value Observing (KVO) mechanism. That means you can register for immediate notifications when it changes, and use those to drive user-interface updates.
 
-```
-	CouchDocument* doc = [database documentWithID: documentID];
-	NSDictionary* contents = document.properties;
-```
+To create a CouchLiveQuery you just ask a regular query object for a live copy of itself. You can then register as an observer:
 
-Alternatively, you can use the shortcut `propertyForKey:` to get one property at a time:
+	self.liveQuery = query.asLiveQuery;
+    [self.liveQuery addObserver: self forKeyPath: @"rows" options: 0 context: NULL];
 
-```
-	NSString* text = [document propertyForKey: @"text"];
-	BOOL checked = [[document propertyForKey: @"check"] boolValue];
-```
+(Don't forget to remove the observer when cleaning up!) The observation method might look like:
 
-You might be wondering which of these lines actually hits the database. The answer is that the `CouchDocument` starts out empty and loads its contents on demand, then caches them in memory; so it's the call to `document.properties` in the first example, or the first `propertyForKey:` call in the second example. Afterwards, getting properties is as cheap as a dictionary lookup. (For this reason it's best not to keep references to huge numbers of CouchDocument objects, or you'll end up storing all their contents in memory. Instead, rely on queries to look up documents as you need them.)
+	- (void) observeValueForKeyPath: (NSString*)keyPath ofObject: (id)object
+	                         change: (NSDictionary*)change context: (void*)context 
+	{
+	    if (object == self.liveQuery) {
+			for (CouchQueryRow* row in [object rows]) {
+				// update the UI
+			}
+		}
+	}
 
-## Updating A Document
+## The Automatic Table Source
 
-Updating a document is trivial: You just call `putProperties:` again.
+And what's even better than a live query? A live query that automatically acts as the data source of a `UITableView`. That's what CouchUITableSource provides: it's an implementation of `UITableViewDataSource` that observes a `CouchLiveQuery` and syncs the table with the view rows. To use it, you need to:
 
-OK, it's not quite that trivial. Remember the dry theoretical discussion of Multiversion Concurrency Control (MVCC) back in section 2? Here's where it gets real. When you update a document, TouchDB wants to know _which revision you updated_, so it can stop you if there were any updates in the meantime. (Otherwise, you would wipe out those updates by overwriting them.) I'll get into update-conflict handling in a little bit; for now, just realize that TouchDB wants to see that `_rev` property in the properties you're putting.
+ 1. Instantiate one (duh) -- one easy way is to put one in the same xib as the table view
+ 2. Set its `tableView` property to the `UITableView` (this is an IBOutlet so you can wire it up)
+ 3. Set its `query` property to a `CouchLiveQuery`
+ 4. Set its `labelProperty` property to the name of a property in the view row's value (or in the associated document): the value of this property is the text that will be displayed in the table cell's label.
 
-Fortunately this is painlessly accomplished, since the `_rev` property was already in the dictionary you got from the `CouchDocument`. So all you need to do is _modify the properties dictionary_ and hand back the modified dictionary, which still contains the `_rev` property, to `putProperties:`
+If you want more control over the label, or want to use a fancier cell with more than just text, you can implement the `CouchUITableDelegate` protocol and set that object as the table source's delegate. This gives you a number of optional methods you can implement that will allow you to substitute your own UITableCell, handle errors, etc. See the class documentation for details.
 
-```
-    NSMutableDictionary *contents = [[doc.properties mutableCopy] autorelease];
-    BOOL wasChecked = [[contents valueForKey: @"check"] boolValue];
-    [contents setObject: [NSNumber numberWithBool: !wasChecked] forKey: @"check"];
-```
-
-`docContent` is now a copy of the existing document (including the important `_rev` property), with the value of the `checked` property toggled.
-
-Finally you save the document the same way you did when you created it:
-
-```
-    RESTOperation* op = [doc putProperties: contents];
-    if (![op wait])
-        [self showErrorAlert: @"Couldn't update the item" forOperation: op];
-```
-
-### Update Conflicts
-
-Now let's look at the messy reality of concurrent programming. The above example code is vulnerable to a race condition. If something else updates the document in between the calls to `document.properties` and `[document putProperties:]`, the operation will fail. (The error domain will be `CouchHTTPErrorDomain` and the error code 409, which is HTTP for "Conflict".)
-
-"So what?" you might object. "My app is single-threaded, so it can't make any other changes in between." Ah, but most TouchDB apps use replication (since it's such an awesome feature), and replication runs in the background. So it's possible that one of your users might get unlucky and find that TouchDB sucked down a remote update to that very document, and inserted it a moment before he tried to save his own update. He'll get some weird error about a conflict. Then he'll try the operation again, and this time it'll work (because by now your CouchDocument has updated itself to the latest revision). This will annoy him and he'll go and lower his App Store rating of your app.
-
-This is, admittedly, vanishingly unlikely to happen in the above example, because the elapsed time between getting and putting the properties is so short (microseconds, probably). It's more likely in a situation where it takes the user a while to make a change. For example, in a fancier to-do list app the user might open an inspector view, make multiple changes, then commit them. The app would probably fetch the document properties when the user presses the Edit button, let the user take as long as she wants to modify the UI controls, then save when she returns to the main UI. In this situation minutes may have gone by, and it's much more likely that in the meantime the replicator pulled down someone else's update to that same document.
-
-I'll show you how to deal with this, but for simplicity I'll do it in the context of our rather trivial example. The easiest way to deal with this is to respond to a conflict by starting over and trying again. By now the `CouchDocument` will have updated itself to the latest revision, so you'll be making your changes to current content and won't get a conflict.
-
-First we figure out what change we want to make -- in this case, the new setting of the checkbox:
-
-```
-    NSMutableDictionary *docContent = [[doc.properties mutableCopy] autorelease];
-    BOOL wasChecked = [[docContent valueForKey:@"check"] boolValue];
-```
-
-Then we get the document contents, apply the change, and retry as long as there's a conflict:
-
-```
-    NSError* error = nil;
-    do {
-        docContent = [[doc.properties mutableCopy] autorelease];
-        [docContent setObject:[NSNumber numberWithBool:!wasChecked] forKey:@"check"];
-        [[doc putProperties: docContent] wait: &error];
-    } while ([error.domain isEqualToString: CouchHTTPErrorDomain] && error.code == 409);
-```
-
-(Yes, there is a second call to `doc.properties`. But it's in the loop; the first call is redundant, but it's vital if there's a conflict and the loop has to execute a second time, so that `docContent` can pick up the new contents.)
-
-## Deleting A Document
-
-Deleting is a lot like updating; instead of calling `putProperties:` you call `DELETE`.
-
-**Mini-FAQ about DELETE:**
-
- 1. The name is in all caps because it's an HTTP verb.
- 2. It's not declared as a method on `CouchDocument` because it's inherited from its base class [RESTResource][RESTRESOURCE_API].
-
-Here's the sample code, which should be familiar looking by now:
-
-```
-    RESTOperation* op = [doc DELETE];
-    if (![op wait])
-        [self showErrorAlert: @"Couldn't delete the item" forOperation: op];
-```
-
-The same complications about conflicts apply. You won't get a conflict if someone else deleted the document first, but you will if someone modified it. Then you'll need to decide which takes precedence, and either redo the `DELETE` call or give up.
-
-**NEXT: [[Views And Queries|Guide:-Views]]**
+**NEXT: [[Replication|Guide:-Replication]]**
 
 
 

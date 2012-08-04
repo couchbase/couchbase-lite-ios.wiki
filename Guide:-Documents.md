@@ -12,14 +12,19 @@ You'll probably create a new document when the user creates a persistent data it
 
 Here's an example from Grocery Sync:
 
+```
 	NSDictionary *contents = [NSDictionary dictionaryWithObjectsAndKeys:
 								text, @"text",
                                 [NSNumber numberWithBool:NO], @"check",
                                 [RESTBody JSONObjectWithDate: [NSDate date]], @"created_at",
                                 nil];
+```
+
 Next, ask the CouchDatabase (instantiated when you initialized CouchCocoa, remember?) for a new document. This doesn't add anything to the database yet; just like the New command in a typical Mac or Windows app, the document won't be stored on disk until you save some data into it. Continuing from the previous example:
 
+```
     CouchDocument* doc = [database untitledDocument];
+```
 
 "Untitled" is a little bit of a misnomer, because this document does have an ID already reserved for it. TouchDB just made up a random unique ID (a long string of hex digits.) You can choose your own ID by calling `[database documentWithID: someID]` instead; just remember that it has to be unique, or you'll get a conflict error when you try to save it.
 
@@ -27,20 +32,24 @@ Next, ask the CouchDatabase (instantiated when you initialized CouchCocoa, remem
 
 Finally save the contents to the document:
 
+```
     RESTOperation* op = [doc putProperties: contents];
     if (![op wait])
         [self showErrorAlert: @"Couldn't save the new item" forOperation: op];
+```
 
 `RESTOperation` is an object that represents an _asynchronous_ call to TouchDB. CouchCocoa lets you perform most operations either synchronously or asynchronously; the synchronous mode is easier, but asynchronous avoids blocking the main thread. To make the operation synchronous, we add the `wait` call; this will block until the operation completes, and then return `YES` on success or `NO` on failure. If the operation fails, the snippet uses its `error` property to present an alert to the user.
 
 If we'd decided to run the operation asynchronously, the code would look quite similar:
 
+```
     RESTOperation* op = [doc putProperties:inDocument];
     [op onCompletion: ^{
         if (op.error)
             [self showErrorAlert: @"Couldn't save the new item" forOperation: op];
 	}];
     [op start];
+```
 
 The difference is that we set an `onCompletion` handler, a block that will be called later when the operation completes (whether or not it succeeds.) The code that should run in the future goes inside the block; back in the present, we just tell the operation to start and keep going.
 
@@ -57,13 +66,17 @@ There are two ways to get the `CouchDocument`:
 
 Then to get the document's contents, access its `properties` property:
 
+```
 	CouchDocument* doc = [database documentWithID: documentID];
 	NSDictionary* contents = document.properties;
+```
 
 Alternatively, you can use the shortcut `propertyForKey:` to get one property at a time:
 
+```
 	NSString* text = [document propertyForKey: @"text"];
 	BOOL checked = [[document propertyForKey: @"check"] boolValue];
+```
 
 You might be wondering which of these lines actually hits the database. The answer is that the `CouchDocument` starts out empty and loads its contents on demand, then caches them in memory; so it's the call to `document.properties` in the first example, or the first `propertyForKey:` call in the second example. Afterwards, getting properties is as cheap as a dictionary lookup. (For this reason it's best not to keep references to huge numbers of CouchDocument objects, or you'll end up storing all their contents in memory. Instead, rely on queries to look up documents as you need them.)
 
@@ -75,17 +88,21 @@ OK, it's not quite that trivial. Remember the dry theoretical discussion of Mult
 
 Fortunately this is painlessly accomplished, since the `_rev` property was already in the dictionary you got from the `CouchDocument`. So all you need to do is _modify the properties dictionary_ and hand back the modified dictionary, which still contains the `_rev` property, to `putProperties:`
 
+```
     NSMutableDictionary *contents = [[doc.properties mutableCopy] autorelease];
     BOOL wasChecked = [[contents valueForKey: @"check"] boolValue];
     [contents setObject: [NSNumber numberWithBool: !wasChecked] forKey: @"check"];
+```
 
 `docContent` is now a copy of the existing document (including the important `_rev` property), with the value of the `checked` property toggled.
 
 Finally you save the document the same way you did when you created it:
 
+```
     RESTOperation* op = [doc putProperties: contents];
     if (![op wait])
         [self showErrorAlert: @"Couldn't update the item" forOperation: op];
+```
 
 ### Update Conflicts
 
@@ -99,17 +116,21 @@ I'll show you how to deal with this, but for simplicity I'll do it in the contex
 
 First we figure out what change we want to make -- in this case, the new setting of the checkbox:
 
+```
     NSMutableDictionary *docContent = [[doc.properties mutableCopy] autorelease];
     BOOL wasChecked = [[docContent valueForKey:@"check"] boolValue];
+```
 
 Then we get the document contents, apply the change, and retry as long as there's a conflict:
 
+```
     NSError* error = nil;
     do {
         docContent = [[doc.properties mutableCopy] autorelease];
         [docContent setObject:[NSNumber numberWithBool:!wasChecked] forKey:@"check"];
         [[doc putProperties: docContent] wait: &error];
     } while ([error.domain isEqualToString: CouchHTTPErrorDomain] && error.code == 409);
+```
 
 (Yes, there is a second call to `doc.properties`. But it's in the loop; the first call is redundant, but it's vital if there's a conflict and the loop has to execute a second time, so that `docContent` can pick up the new contents.)
 
@@ -124,9 +145,11 @@ Deleting is a lot like updating; instead of calling `putProperties:` you call `D
 
 Here's the sample code, which should be familiar looking by now:
 
+```
     RESTOperation* op = [doc DELETE];
     if (![op wait])
         [self showErrorAlert: @"Couldn't delete the item" forOperation: op];
+```
 
 The same complications about conflicts apply. You won't get a conflict if someone else deleted the document first, but you will if someone modified it. Then you'll need to decide which takes precedence, and either redo the `DELETE` call or give up.
 
