@@ -1,21 +1,21 @@
-# TouchDB In A Nutshell
+# The Guide To TouchDB
 
 by [Jens Alfke](mailto:jens@couchbase.com)
 
 This is a standalone introduction to **[TouchDB][TOUCHDB]**, an embeddable NoSQL database library that's compatible with [Apache CouchDB][COUCHDB]. It doesn't assume any familiarity with CouchDB, just knowledge of writing apps for your platform (iOS or Android). Those who _are_ familiar with CouchdB will want to read section 4, which covers how TouchDB is different.
 
-**THIS DOCUMENT IS INCOMPLETE.** It's under active development (as of late July 2012); new sections are being added and content is being polished. Your feedback is greatly welcomed.
+**THIS DOCUMENT IS INCOMPLETE.** It's under active development (as of August 2012); new sections are being added and content is being polished. Your feedback is greatly welcomed.
 
 # Table Of Contents
 
- 1. Introduction
- 2. [[TouchDB's Data Model|Guide:-Data-Model]]
- 3. [[The REST API|Guide:-REST]]
- 4. [[How TouchDB Differs From CouchDB|Guide:-Differences-From-CouchDB]]
- 5. [[Adding TouchDB To Your App|Guide:Adding-TouchDB-To-Your-App]]
- 6. [[Working With Documents In CouchCocoa|Guide:-Documents]]
- 7. [[Views And Queries|Guide:-Views]]
- 8. [[Replication|Guide:-Replication]]
+ 1. **Introduction**
+ 2. **[[TouchDB's Data Model|Guide:-Data-Model]]**
+ 3. **[[The REST API|Guide:-REST]]**
+ 4. **[[How TouchDB Differs From CouchDB|Guide:-Differences-From-CouchDB]]**
+ 5. **[[Adding TouchDB To Your App|Guide:Adding-TouchDB-To-Your-App]]**
+ 6. **[[Working With Documents In CouchCocoa|Guide:-Documents]]**
+ 7. **[[Views And Queries|Guide:-Views]]**
+ 8. **[[Replication|Guide:-Replication]]**
 
 # 1. Introduction
 
