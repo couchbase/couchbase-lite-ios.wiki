@@ -30,6 +30,8 @@ TouchDB is a lightweight database library, ready to be linked into mobile and de
  * It's **open**. TouchDB is open-source, as is CouchDB. The replication protocol is documented. You can use a hosted server or run your own. This is in contrast to similar technologies like iCloud, DropBox and Simperium.
 
 
+**NEXT: [[TouchDB's Data Model|Guide:-Data-Model]]**
+
 
 [TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org

@@ -1,3 +1,5 @@
+**[[TABLE OF CONTENTS|Guide:-Introduction]]**
+
 # 6. Working With Documents In CouchCocoa
 
 CouchCocoa's [CouchDocument][COUCHDOCUMENT] class represents a document. A `CouchDocument` knows its database and document ID, and can cache the document's current contents. The contents are represented as parsed JSON -- an `NSDictionary`, whose keys are `NSString`s and whose values can be any of the classes `NSString`, `NSNumber`, `NSNull`, `NSArray` or `NSDictionary`. (Note that, unlike native Cocoa property-lists, `NSData` and `NSDate` are not supported.)
@@ -127,6 +129,8 @@ Here's the sample code, which should be familiar looking by now:
         [self showErrorAlert: @"Couldn't delete the item" forOperation: op];
 
 The same complications about conflicts apply. You won't get a conflict if someone else deleted the document first, but you will if someone modified it. Then you'll need to decide which takes precedence, and either redo the `DELETE` call or give up.
+
+**NEXT: [[Views And Queries|Guide:-Views]]**
 
 
 

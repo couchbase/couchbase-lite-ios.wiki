@@ -1,3 +1,5 @@
+**[[TABLE OF CONTENTS|Guide:-Introduction]]**
+
 # 8. Replication
 
 Here we are: this is the feature that probably induced you to want to use TouchDB. You have progressed well through the info-dump, Grasshopper, and are ready to learn the secret techniques of document syncing.

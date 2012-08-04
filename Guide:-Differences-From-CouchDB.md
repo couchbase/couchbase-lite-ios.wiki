@@ -14,6 +14,8 @@ This section is only for those who are already familiar with CouchDB and want to
 
 **Embedded, not server.** CouchDB is a server, running in a separate process and taking requests over TCP sockets. TouchDB is a library linked into an app, running as a thread and taking requests by inter-thread messaging. (It _looks_ as though the requests go through HTTP connections, but that's a convenient fiction for compatibility; there are no sockets involved.) There is an add-on listener library you can use to enable TouchDB to accept requests over a socket, but it's intended for P2P replication, not really for external clients.
 
+**NEXT: [[Adding TouchDB To Your App|Guide:Adding-TouchDB-To-Your-App]]**
+
 
 
 [TOUCHDB]: http://touchdb.org

@@ -1,3 +1,5 @@
+**[[TABLE OF CONTENTS|Guide:-Introduction]]**
+
 # 3. The REST API
 
 TouchDB's intrinsic API, like CouchDB's, is based on HTTP and follows the architectural style known as REST (Representational State Transfer), in which resources identified by URLs act as "objects" and the basic HTTP verbs act as "methods". This maps very well to the fundamental create / read / update / delete (CRUD) operations of a database. It's also similar to the read-write extension of HTTP, [WebDAV][WEBDAV].
@@ -12,7 +14,9 @@ One interesting difference is at the very top level of the URLs: the scheme itse
 4. **PUT updates a document.** But as described above, the new document body needs to include an `_rev_` property that matches the document's _current_ revision (the same property value that came back from a GET), otherwise it'll be rejected as a conflict.
 5. **DELETE deletes a document.** Just like a PUT, it needs to supply the current `_rev` or it'll be rejected.
 
-There's a lot more to the API, from creating databases to accessing special metadata to defining views, but it's largely irrelevant unless you want to use REST directly. If you want to know the details, the [API reference][RESTAPI] on the CouchDB wiki is the best place to dive in (or if you're the toe-dipping type, the aforementioned ][GUIDE] covers much of it in tutorial style.)
+There's a lot more to the API, from creating databases to accessing special metadata to defining views, but it's largely irrelevant unless you want to use REST directly. If you want to know the details, the [API reference][RESTAPI] on the CouchDB wiki is the best place to dive in (or if you're the toe-dipping type, the aforementioned [_CouchDB: The Definitive Guide_][GUIDE] covers much of it in tutorial style.)
+
+**NEXT: [[How TouchDB Differs From CouchDB|Guide:-Differences-From-CouchDB]]**
 
 
 

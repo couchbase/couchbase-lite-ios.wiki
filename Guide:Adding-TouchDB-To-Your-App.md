@@ -1,3 +1,5 @@
+**[[TABLE OF CONTENTS|Guide:-Introduction]]**
+
 # 5. Adding TouchDB To Your App
 
 Assuming you're ready to start using TouchDB, here's how to get started.
@@ -50,6 +52,8 @@ Then add the following to the `applicationDidFinishLaunching` method:
 ## Android
 
 (TBD)
+
+**NEXT: [[Working With Documents In CouchCocoa|Guide:-Documents]]**
 
 
 

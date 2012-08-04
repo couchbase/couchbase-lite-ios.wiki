@@ -1,3 +1,5 @@
+**[[TABLE OF CONTENTS|Guide:-Introduction]]**
+
 # 2. TouchDB's Data Model
 
 <table frame="box" align="right">
@@ -87,6 +89,7 @@ Since TouchDB's data model, to the extent described above, is identical to Couch
 * [_CouchDB: The Definitive Guide_][GUIDE], which is available in book form from O'Reilly or online for free
 * [_Getting Started With CouchDB_][GETTINGSTARTED], available from O'Reilly.
 
+**NEXT: [[The REST API|Guide:-REST]]**
 
 
 [TOUCHDB]: http://touchdb.org
