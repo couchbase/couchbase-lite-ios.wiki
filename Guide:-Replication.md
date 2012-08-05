@@ -70,6 +70,49 @@ or
 
 Note that these create a different class of object, `CouchReplication` as opposed to `CouchPersistentReplication`. By historical accident these classes are unrelated (one isn't a superclass of the other), but they have almost the same API.
 
+## Filtered Replications
+
+It's pretty common to want to replicate only a subset of documents, especially when pulling from a huge cloud database down to a limited mobile device. For this purpose, TouchDB (like CouchDB) supports user-defined filter functions in replications. A filter function is registered with a name; it takes a document's contents as a parameter and simply returns true or false to indicate whether it should be replicated.
+
+### Filtered Pull
+
+Filter functions are run on the _source_ database. In a pull, that would be the remote CouchDB server, so that server must have the appropriate filter function. CouchDB filters are written in JavaScript (usually) and stored in design documents. The [API documentation][FILTER_API] on the CouchDB wiki has details. This does mean that if you don't have admin access to the server, you are restricted to the set of already existing filter functions.
+
+To use an existing remote filter function in a pull replication, set the replication's `filter` property to the filter's full name, which which is the design document name, a slash, and then the filter name:
+
+	pull.filter = @"grocery/sharedItems";
+
+### Filtered Push
+
+During a push, on the other hand, the filter function runs locally in TouchDB. As with map/reduce functions, the filter function is nominally associated with a design document, but has to be specified at runtime as a native block pointer. Here's an example of defining a filter function that passes only documents with a `"shared"` property with a value of `true`:
+
+    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+	[design defineFilterNamed: @"sharedItems"
+	                    block: ^(NSDictionary* doc) {
+							return [[doc objectForKey: @"shared"] booleanValue];
+					    }];
+
+This function can then be plugged into a push replication using its full name:
+
+	push.filter = @"grocery/sharedItems";
+
+### Parameterized Filters
+
+Filter functions can be made more general-purpose by taking parameters. For example, a filter could pass documents whose `"owner"` property has a particular value, allowing the user name to be specified by the replication. That way there doesn't have to be a separate filter for every user.
+
+To specify parameters in CouchCocoa, set the `filterParams` property of the replication object. Its value is a dictionary that maps parameter names to values. The dictionary must be JSON-compatible, so the values can be any type allowed by JSON.
+
+CouchDB-based filter functions access the parameters through the HTTP request object (the `query` property of the `req` argument to the function).
+
+Unfortunately TouchDB doesn't yet support passing parameters to filter functions (issue #132) so you can't use this in push replications yet.
+
+## Further Reading
+
+* The "[Replication][REPLICATION_GUIDE]" chapter of _CouchDB: The Definitive Guide_
+* The [Replication API reference][REPLICATION_REF] in the CouchDB wiki
+* The description of TouchDB's [replication algorithm](Replication-Algorithm)
+* How to [design your data model for replication](http://wiki.apache.org/couchdb/How_to_design_for_replication)
+* How to [handle conflicts during replication](http://wiki.apache.org/couchdb/Replication_and_conflicts)
 
 
 [TOUCHDB]: http://touchdb.org
@@ -89,3 +132,6 @@ Note that these create a different class of object, `CouchReplication` as oppose
 [COUCHDOCUMENT]: http://labs.couchbase.com/CouchCocoa/docs/interfaceCouchDocument.html
 [RESTRESOURCE_API]: http://labs.couchbase.com/CouchCocoa/docs/interfaceRESTResource.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do
+[FILTER_API]: http://wiki.apache.org/couchdb/Replication#Filtered_Replication
+[REPLICATION_REF]: http://wiki.apache.org/couchdb/Replication
+[REPLICATION_GUIDE]: http://guide.couchdb.org/draft/replication.html
