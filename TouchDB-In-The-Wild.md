@@ -1,0 +1,14 @@
+**The following is a list of applications that use TouchDB.**
+
+If you own an app that has shipped (or reached a beta-like milestone, if it's open source) and isn't in this list, please add it! Include links to its home page and app store URL, as applicable.
+
+## iOS
+
+* **[SAMF - Spring Awakening Music Festival](http://itunes.apple.com/us/app/samf-spring-awakening-music/id532191149?mt=8)** by CLUBTIX.COM
+* **[ShoppinPal](http://itunes.apple.com/us/app/shoppinpal/id543049685?mt=8)** by Fermyon Inc.
+
+## Android
+
+## Mac OS
+
+## Other Platforms
