@@ -6,6 +6,8 @@ h2. Theory
 
  * [[FAQ]]
 
+ * [[TouchDB In The Wild]] — a list of shipping apps
+
 h2. Practice
 
  * [[The Guide To TouchDB|Guide:-Introduction]] — _**NEW!** Comprehensive guide, in progress!_
