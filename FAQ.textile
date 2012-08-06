@@ -37,6 +37,10 @@ h4. Q: Who's behind this?
 
 A: "Couchbase":http://couchbase.com. The coding so far is by Jens Alfke ("snej":https://github.com/snej), with Marty Schoch handling the Java version, and some contributions by awesome volunteers.
 
+h4. Q: Have any developers shipped apps using TouchDB?
+
+A: Yes; you can see a list on the "[[TouchDB In The Wild]]" page.
+
 h4. Q: Can I ask more questions?
 
 A: Sure -- the "Google group":https://groups.google.com/forum/?fromgroups#!forum/mobile-couchbase is the best place. (You can access it on the web or subscribe to it as a mailing list.)
