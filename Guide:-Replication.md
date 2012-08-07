@@ -104,7 +104,80 @@ To specify parameters in CouchCocoa, set the `filterParams` property of the repl
 
 CouchDB-based filter functions access the parameters through the HTTP request object (the `query` property of the `req` argument to the function).
 
-Unfortunately TouchDB doesn't yet support passing parameters to filter functions (issue #132) so you can't use this in push replications yet.
+## Authentication
+
+It's likely that the remote database TouchDB replicates with will require authentication; particularly for a push, since the server is unlikely to accept anonymous writes! In this case the replicator will need to log into the remote server on your behalf.
+
+**SECURITY TIP:** CouchDB only supports HTTP "Basic" auth, not the more secure Digest auth. Since Basic auth sends the password in easily-readable form, it is _only_ safe to use it over an HTTPS (SSL) connection, or over an isolated network you're confident has full security. So before configuring authentication, please make sure the remote database URL has the `https:` scheme.
+
+You'll need to register login credentials for the replicator to use. There are several ways to do this, and most of them use the standard credential mechanism provided by the Foundation framework.
+
+### Hardcoded Username/Password
+
+The simplest but least-secure way to store credentials is to use the standard syntax for embedding them in the URL of the remote database, for example
+
+	https://frank:s33kr1t@example.cloudant.com/database/
+
+This URL specifies a username `frank` and password `s33kr1t`. If you use this as the remote URL when creating a replication, TouchDB will know to use the included credentials. The drawback of course is that the password is easily readable by anything with access to your app's files. (This is less of a big deal on a sandboxed platform like iOS than it is on Android or Mac OS.)
+
+### Using The Credential Store
+
+The better way to store credentials is in the `NSURLCredentialStore`, which is a Cocoa system API that can store credentials either in memory or in the secure (encrypted) Keychain. They will then get used automatically when there’s a connection to the matching server.
+
+Here’s an example of how to register a credential for a database on Cloudant.com. First create a [credential object][NSURLCREDENTIAL] containing the username and password, as well as an indication of the persistence with which they should be stored:
+
+    NSURLCredential* cred;
+    cred = [NSURLCredential credentialWithUser: @"frank"
+                                      password: @"s33kr1t"
+                                   persistence: NSURLCredentialPersistencePermanent];
+
+Then create a "[protection space][NSURLPROTECTIONSPACE]", which defines the URLs that the credential applies to:
+
+    NSURLProtectionSpace* space;
+    space = [[[NSURLProtectionSpace alloc] initWithHost: @"example.cloudant.com"
+                                                   port: 443
+                                               protocol: @"https"
+                                                  realm: @"Cloudant Private Database"
+                                   authenticationMethod: NSURLAuthenticationMethodDefault]
+             autorelease];
+
+Finally, register the credential for the protection space:
+
+    [[NSURLCredentialStorage sharedCredentialStorage] setDefaultCredential: cred
+                                                        forProtectionSpace: space];
+
+This is best done right after the user has entered her name/password in your config UI. Since this example specified _permanent_ persistence, the credential store will write the password securely to the Keychain. From then on, NSURLConnection (Cocoa's underlying HTTP client engine) will find it when it needs to authenticate with that same server.
+
+The Keychain is a secure place to store secrets: it's encrypted with a key derived from the user's iOS passcode, and managed only by a single trusted OS process. But if you don’t want the password stored to disk, use `NSURLCredentialPersistenceForSession` instead. But then you’ll need to call the above code on every launch, begging the question of where you get the password from; the alternatives are generally less secure than the Keychain.
+
+**NOTE:** The OS is pretty picky about the parameters of the protection space. If they don’t match exactly — including the `port` and the `realm` string — the credentials won’t be used and the sync will fail with a 401 error. This is annoying to troubleshoot. In case of mysterious auth failures, double-check the all the credential's and protection space's spelling and port numbers!
+
+#### What's My Realm?
+
+If you need to figure out the actual realm string for the server, you can use `curl` or an equivalent HTTP client tool to examine the "WWW-Authenticate" response header for an auth failure:
+
+    $ curl -i -X POST http://example.cloudant.com/dbname/
+    HTTP/1.1 401 Unauthorized
+    WWW-Authenticate: Basic realm="Cloudant Private Database"
+
+    $ curl -i -X PUT https://example.iriscouch.com/dbname
+    HTTP/1.1 401 Unauthorized
+    WWW-Authenticate: Basic realm="administrator"
+
+### OAuth
+
+[OAuth](http://oauth.net) is a complex and confusing protocol that, among other things, allows a user to use an identity from one site (such as Google or Facebook) to authenticate to another site (such as a CouchDB server) _without_ having to trust the relying site with the user's password.
+
+CouchDB supports OAuth version 1 (but _not_ yet the newer OAuth 2) for client authentication, so if this has been configured in your upstream database, you can replicate with it by providing OAuth tokens:
+
+	replication.OAuth = @{ @"consumer_secret": consumerSecret,
+		 				   @"consumer_key": consumerKey,
+						   @"token_secret": tokenSecret,
+						   @"token": token };
+
+Getting these four values is somewhat tricky, involving authenticating with the origin server (the site at which the user has an account/identity.) Usually you'll use an OAuth client library to do the hard work, such as [Google's](http://code.google.com/p/gtm-oauth/) or [Facebook's](https://github.com/facebook/facebook-ios-sdk).
+
+OAuth tokens expire after some time, so if you install them into a persistent replication, you'll still need to call the client library periodically to validate them, and if they're updated you'll need to update them in the replication settings.
 
 ## Further Reading
 
@@ -113,6 +186,7 @@ Unfortunately TouchDB doesn't yet support passing parameters to filter functions
 * The description of TouchDB's [replication algorithm](Replication-Algorithm)
 * How to [design your data model for replication](http://wiki.apache.org/couchdb/How_to_design_for_replication)
 * How to [handle conflicts during replication](http://wiki.apache.org/couchdb/Replication_and_conflicts)
+* Overview of [HTTP Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication)
 
 
 [TOUCHDB]: http://touchdb.org
@@ -135,3 +209,5 @@ Unfortunately TouchDB doesn't yet support passing parameters to filter functions
 [FILTER_API]: http://wiki.apache.org/couchdb/Replication#Filtered_Replication
 [REPLICATION_REF]: http://wiki.apache.org/couchdb/Replication
 [REPLICATION_GUIDE]: http://guide.couchdb.org/draft/replication.html
+[NSURLPROTECTIONSPACE]: https://developer.apple.com/library/ios/#documentation/Cocoa/Reference/Foundation/Classes/NSURLProtectionSpace_Class/Reference/Reference.html
+[NSURLCREDENTIAL]: https://developer.apple.com/library/ios/#documentation/Cocoa/Reference/Foundation/Classes/NSURLCredential_Class/Reference/Reference.html
