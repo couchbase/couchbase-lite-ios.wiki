@@ -16,6 +16,7 @@ This is a standalone introduction to **[TouchDB][TOUCHDB]**, an embeddable NoSQL
  6. **[[Working With Documents In CouchCocoa|Guide:-Documents]]**
  7. **[[Views And Queries|Guide:-Views]]**
  8. **[[Replication|Guide:-Replication]]**
+ 9. **[[Data Models|Guide:-Models]]**
 
 # 1. Introduction
 
