@@ -70,6 +70,38 @@ or
 
 Note that these create a different class of object, `CouchReplication` as opposed to `CouchPersistentReplication`. By historical accident these classes are unrelated (one isn't a superclass of the other), but they have almost the same API.
 
+## Document Validation
+
+Pulling from another database may require some trust in that database -- you're importing documents (and changes to documents) that were created elsewhere. Aside from issues of security and authentication, how can you be sure the documents are even formatted correctly? Your application logic probably makes assumptions about what properties and values documents have, and if you pulled down a document with invalid properties it could confuse your code.
+
+The solution to this is to add a validation function to your database. This function is called on every document being added or updated; it gets to decide whether the document should be accepted, and can even decide which HTTP error code to return, most commonly 403 Forbidden, but possibly 401 Unauthorized.
+
+**NOTE:** Validation functions aren't just called during replication: they see _every_ insertion or update, so they can also be used to sanity-check your own application code. If you forget this, you may occasionally be surprised by getting a 403 Forbidden error from a document update, if you attempted a change that's rejected by one of your own validation functions!
+
+For reasons of compatibility with CouchDB, validation functions are attached to design documents. Each design document can have one. Here's an example definition from the Grocery Sync sample code. This is a real-life example of self-protection from bad data -- during development there was a time when the Android Grocery Sync app was generating dates in the wrong format, which confused the iOS app when it pulled down the documents created on Android. We fixed the bug but the affected docs were still in server-side databases. So I added a validation function to reject the docs that had incorrect dates:
+
+    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+    design.validationBlock = VALIDATIONBLOCK({
+        if (newRevision.deleted)
+            return YES;
+        id date = [newRevision.properties objectForKey: @"created_at"];
+        if (date && ! [RESTBody dateWithJSONObject: date]) {
+            context.errorMessage = [@"invalid date " stringByAppendingString: date];
+            return NO;
+        }
+        return YES;
+    });
+
+This validation block ensures that the document's `created_at` property, if present, is in valid ISO-8601 date format.
+
+The validation block takes two parameters: `newRevision` is the new document revision to be approved, and `context` is an object you can use to communicate with the database. The block should look at `newRevision.properties` and determine whether they're valid; if so it returns `YES`, else `NO`. If the revision is invalid it can set `context.errorMessage` or `context.errorType` to customize the error returned.
+
+Note that the example design block first checks whether the revision is deleted and if so returns `YES`. This is a common idiom: a "tombstone" revision marking a deletion usually has no properties at all, so it doesn't make sense to check their values. Another reason to check for deletion is to enforce rules about which documents are allowed to be deleted: for example, you could disallow deletion of a document whose `status` property was not first set to `completed`.
+
+But how could you make that check, since it requires looking at the _current_ value of the `completed` property, before the deletion? You can get the currently active revision from the context's `currentRevision` property. This is very useful for enforcing immutable properties, or other restrictions on what changes can be made to a property. (The context also has some convenience methods like `changedKeys` and `disallowChangesTo:` that can be useful for this.)
+
+(`newRevision` and `context` are of classes `TDRevision` and `TDValidationContext`, respectively. This is a rare case where you interact directly with TouchDB classes instead of going through CouchCocoa. You can find the full definitions of these classes in the TouchDB headers `TDRevision.h` and `TDDatabase+Insertion.h`.)
+
 ## Filtered Replications
 
 It's pretty common to want to replicate only a subset of documents, especially when pulling from a huge cloud database down to a limited mobile device. For this purpose, TouchDB (like CouchDB) supports user-defined filter functions in replications. A filter function is registered with a name; it takes a document's contents as a parameter and simply returns true or false to indicate whether it should be replicated.
@@ -181,12 +213,26 @@ OAuth tokens expire after some time, so if you install them into a persistent re
 
 ## Further Reading
 
+### Replication REST API:
+
 * The "[Replication][REPLICATION_GUIDE]" chapter of _CouchDB: The Definitive Guide_
 * The [Replication API reference][REPLICATION_REF] in the CouchDB wiki
 * The description of TouchDB's [replication algorithm](Replication-Algorithm)
+
+### Conflicts & Data Design:
+
 * How to [design your data model for replication](http://wiki.apache.org/couchdb/How_to_design_for_replication)
+* The "[Conflict Management](http://guide.couchdb.org/draft/conflicts.html)" chapter of the _Definitive Guide_
 * How to [handle conflicts during replication](http://wiki.apache.org/couchdb/Replication_and_conflicts)
-* Overview of [HTTP Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication)
+
+### Validation:
+
+* The "[Validation Functions](http://guide.couchdb.org/draft/validation.html)" chapter of the _Definitive Guide_
+
+### Authentication:
+
+* The "[Security Features Overview](http://guide.couchdb.org/draft/security.html)" in the CouchDB wiki describes how user accounts and authentication are configured in CouchDB.
+* General overview of [HTTP Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication)
 
 
 [TOUCHDB]: http://touchdb.org

@@ -1,6 +1,6 @@
 **[[TABLE OF CONTENTS|Guide:-Introduction]]**
 
-# 9. Data Models
+# 9. Data Models In CouchCocoa
 
 CouchCocoa has a object modeling layer that can make it easier to integrate TouchDB documents into your code. It's somewhat similar to, though simpler than, CoreData's `NSManagedObject`. The idea is the same: it allows you to create Objective-C classes whose instances represent documents in the database, and whose native properties map to document properties.
 
@@ -117,7 +117,7 @@ Once you have the ID, you can create the model like this:
 
 If you instantiate your models like this, you won't have any trouble with saving relationships.
 
-### Dynamic Subclassing
+### Dynamic Subclassing and the CouchModelFactory
 
 So far, if you declare a property's type as being `BlogPost*`, the instantiated object will be a BlogPost. But what if BlogPost has subclasses? In a tumblr-style app, maybe there are different types of posts, like text / image / video, differentiated by the value of a `type` property, and you want these to be instantiated as subclasses like `TextPost`, `ImagePost` and `VideoPost`. How do you tell the property which class to instantiate for which document when the property type doesn't narrow it down to one class?
 
