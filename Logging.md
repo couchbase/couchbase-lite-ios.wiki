@@ -20,6 +20,8 @@ This adds two command-line arguments when Xcode launches your app. NSUserDefault
 
 Enabling "channels" works the same way. Add another argument item whose value is e.g. `-LogFoo YES` to turn on channel `Foo`. (Remember that you also need to have the `-Log YES` item enabled or no logs will appear at all.)
 
+<img src="logging.png">
+
 ## Useful Logging Channels ##
 
 Most of TouchDB's logging goes to specific channels. Here are some useful ones to turn on:
@@ -30,5 +32,3 @@ Most of TouchDB's logging goes to specific channels. Here are some useful ones t
  * **RemoteRequest** -- The individual HTTP requests the replicator sends to the remote server.
  * **View** -- View indexing and queries.
  * **ChangeTracker** -- The `_changes` feed listener.
-
-http://www.dropbox.com/s/heclm9gswxg63r5/logging.png
