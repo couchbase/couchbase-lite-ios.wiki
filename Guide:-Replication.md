@@ -211,6 +211,33 @@ Getting these four values is somewhat tricky, involving authenticating with the 
 
 OAuth tokens expire after some time, so if you install them into a persistent replication, you'll still need to call the client library periodically to validate them, and if they're updated you'll need to update them in the replication settings.
 
+
+## Replication Conflicts
+
+Replication is a bit like merging branches in a version control system (or pushing and pulling in Git.) And just as in version control, you can run into conflicts if incompatible changes have been made to the same data. In TouchDB this happens if a replicated document is changed differently in the two databases, and then one database is replicated to the other. Now both of the changes exist there. Here's an example scenario:
+
+ 1. Create mydatabase on device A.
+ 2. Create document 'doc' in mydatabase. Let's say its revision ID is '1-foo'.
+ 3. Push mydatabase from device A to device B. Now both devices have identical copies of the database.
+ 4. On device A, update 'doc', producing new revision '2-bar'.
+ 5. On device B, update 'doc' differently, producing new revision '2-baz'. (No, this does not cause an error. The different revision 2 is in a different copy of the database on device A, and device B has no way of knowing about it yet.)
+ 6. Now push mydatabase from device A to device B again. (Transferring in the other direction would lead to similar results.)
+ 7. On device B, mydatabase now has _two_ current revisions of 'doc': both '2-bar' and '2-baz'.
+ 
+(You might ask why the replicator allows the two conflicting revisions to coexist, when a regular PUT doesn't. The reason is that if the replicator were to give up and fail with a 409 Conflict error, the app would be in a bad state. It wouldn't be able to resolve the conflict because it doesn't have easy access to both revisions, since the other one is on the other device. By accepting conflicting revisions, the replicator allows apps to resolve the conflicts by operating only on local data.)
+ 
+What happens on device B now when the app tries to get the contents of 'doc'? For simplicity, TouchDB preserves the illusion that one document ID maps to one current revision. It does this by choosing one of the conflicting revisions, '2-baz' as the "winner" which will be returned by default from API calls. So if the app on device B doesn't look too close, it will think that only this revision exists, and the one from device A will be ignored.
+
+### Detecting & Resolving Conflicts
+
+There are two ways to detect a conflict:
+
+* Add the URL query `?conflicts=true` when getting the document contents; if the document is in conflict this will add a `_conflicts` property to the result, listing the conflicting revision IDs;
+* or create a view that finds all conflicts, by having its map function look for a `_conflicts` property and emit a row if it's present.
+
+In either case, once a conflict is detected, you resolve it by deleting the revisions you don't want, and optionally putting a revision containing the merged contents. So in the example, if the app wants to keep one revision it can just delete the other one. But more likely it'll need to merge parts of each revision, so it can do so, delete revision '2-bar' and put the new merged copy as a child of '2-baz'.
+ 
+
 ## Further Reading
 
 ### Replication REST API:
@@ -218,12 +245,6 @@ OAuth tokens expire after some time, so if you install them into a persistent re
 * The "[Replication][REPLICATION_GUIDE]" chapter of _CouchDB: The Definitive Guide_
 * The [Replication API reference][REPLICATION_REF] in the CouchDB wiki
 * The description of TouchDB's [replication algorithm](Replication-Algorithm)
-
-### Conflicts & Data Design:
-
-* How to [design your data model for replication](http://wiki.apache.org/couchdb/How_to_design_for_replication)
-* The "[Conflict Management](http://guide.couchdb.org/draft/conflicts.html)" chapter of the _Definitive Guide_
-* How to [handle conflicts during replication](http://wiki.apache.org/couchdb/Replication_and_conflicts)
 
 ### Validation:
 
@@ -233,6 +254,12 @@ OAuth tokens expire after some time, so if you install them into a persistent re
 
 * The "[Security Features Overview](http://guide.couchdb.org/draft/security.html)" in the CouchDB wiki describes how user accounts and authentication are configured in CouchDB.
 * General overview of [HTTP Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication)
+
+### Conflicts & Data Design:
+
+* How to [design your data model for replication](http://wiki.apache.org/couchdb/How_to_design_for_replication)
+* The "[Conflict Management](http://guide.couchdb.org/draft/conflicts.html)" chapter of the _Definitive Guide_
+* How to [handle conflicts during replication](http://wiki.apache.org/couchdb/Replication_and_conflicts)
 
 
 [TOUCHDB]: http://touchdb.org

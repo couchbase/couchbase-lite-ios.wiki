@@ -134,6 +134,8 @@ Then we get the document contents, apply the change, and retry as long as there'
 
 (Yes, there is a second call to `doc.properties`. But it's in the loop; the first call is redundant, but it's vital if there's a conflict and the loop has to execute a second time, so that `docContent` can pick up the new contents.)
 
+**Note:** There is a different type of document revision conflict that arises as a result of replication. In that case the conflict can't be detected in advance, so both conflicting revisions exist at once in the database and have to be merged. This type of conflict is covered in the [Replication](Guide:-Replication) chapter.
+
 ## Deleting A Document
 
 Deleting is a lot like updating; instead of calling `putProperties:` you call `DELETE`.
