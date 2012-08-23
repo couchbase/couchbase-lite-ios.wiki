@@ -1,6 +1,11 @@
 ## Not Building TouchDB ##
 
-If you'd rather, you can download pre-built libraries. This is quicker and easier, but the libraries might not be as up-to-date. Check the [Downloads](/couchbaselabs/TouchDB-iOS/downloads) page to see what's available. Once you've got the library, skip down to "Linking TouchDB Into Your Own App".
+If you'd rather, you can download pre-built libraries. This is probably the best way to go unless you want to troubleshoot by stepping into TouchDB code, or want to make changes to TouchDB itself.
+
+* Stable releases can be found on the Github [Downloads](/couchbaselabs/TouchDB-iOS/downloads) page.
+* Our build-bot runs hourly, 24/7/365, and generates [builds of the latest commits](http://files.couchbase.com/developer-previews/mobile/ios/touchdb/). These have not been QA'd at all: if it compiles and links, it goes up there. _Caveat Emptor._
+
+Once you've got the library, skip down to "Linking TouchDB Into Your Own App".
 
 If you'd rather be l33t and build it yourself, read on...
 
