@@ -2,7 +2,7 @@
 
 This section is only for those who are already familiar with CouchDB and want to know what _isn't_ the same.
 
-**Native map/reduce/etc. functions.** To make it as lightweight as possible, TouchDB doesn't come with a JavaScript interpreter. For this reason the functions that normal live as source code in a design document are instead implemented as native callbacks (blocks in Objective-C). Since they aren't stored in the database, they have to be registered at startup time. But on the plus side, they are _really_ fast.
+**Native map/reduce/etc. functions.** To make it as lightweight as possible, TouchDB doesn't come with a JavaScript interpreter. For this reason the functions that normally live as source code in a design document are instead implemented as native callbacks (blocks in Objective-C). Since they aren't stored in the database, they have to be registered at startup time. But on the plus side, they are _really_ fast.
 
 **No list or show functions, or rewrite handlers.** These are mostly only useful for using CouchDB as a web-app server (CouchApps). TouchDB is designed for apps with native UIs.
 
