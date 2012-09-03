@@ -29,7 +29,7 @@ To start off with, for simplicity we'll look at a very useful predefined view ca
 
 To query an existing view in CouchCocoa, we get a `CouchQuery` object for it. The built-in `_all_docs` view is accessed directly from the CouchDatabase:
 
-	CouchQuery* query = database.allDocuments;
+	CouchQuery* query = database.getAllDocuments;
 
 Before running the query, we can customize it. This is much like the SQL `SELECT` statement's `ORDER BY`, `OFFSET` and `LIMIT` clauses. Let's say we want the ten documents with the highest keys:
 
