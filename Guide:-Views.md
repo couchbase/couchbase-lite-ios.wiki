@@ -33,7 +33,7 @@ To query an existing view in CouchCocoa, we get a `CouchQuery` object for it. Th
 
 Before running the query, we can customize it. This is much like the SQL `SELECT` statement's `ORDER BY`, `OFFSET` and `LIMIT` clauses. Let's say we want the ten documents with the highest keys:
 
-	query.limit = 10
+	query.limit = 10;
 	query.descending = YES;
 
 (As a side effect we'll get the documents in reverse order, but that's easy to compensate for if it's not appropriate.)
