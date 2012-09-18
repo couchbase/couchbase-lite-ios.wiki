@@ -13,7 +13,7 @@
 
 * [Graphical HTTP Client](http://www.uresk.net/httpclient/) — No-frills GUI for constructing HTTP requests and viewing the responses. Very useful for experimenting with the CouchDB REST API.
 
-## LOCAL TOUCHDB VIEWING
+## INSPECTING DATABASES
 * [TouchDB Viewer](https://github.com/couchbaselabs/TouchDBViewer) — "Official" GUI app for viewing TouchDB databases. Runs on Mac OS. Can view local database files (including ones in the iOS Simulator) or remote ones given their URL (useful if you enable the listener in your iOS app.)
 
 * PhoneDisk + SQLite Manager
