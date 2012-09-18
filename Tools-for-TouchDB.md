@@ -9,11 +9,14 @@
 
 > I was struggling a good bit with how to capture all TCP packets from only my iPhone with Wireshark, and this was the simplest way I was able to find to do so. You basically turn your comp into an adhoc wifi network, and the l2bridge tool then lets you intercept all traffic to/from your phone without requiring any Jailbreaking and such. I was using it coupled with mitmproxy to capture all SSL packets as well. Not something I think I'll use regularly, but thought I'd throw it on here too.
 
-## REMOTE DB VIEWING
-[Graphical HTTP Client](http://www.uresk.net/httpclient/) — No-frills GUI for constructing HTTP requests and viewing the responses. Very useful for experimenting with the CouchDB REST API.
+## INTERACTIVE ACCESS
+
+* [Graphical HTTP Client](http://www.uresk.net/httpclient/) — No-frills GUI for constructing HTTP requests and viewing the responses. Very useful for experimenting with the CouchDB REST API.
 
 ## LOCAL TOUCHDB VIEWING
-* PhoneDisk + SQLite Manager - my personal (admittedly odd) local TouchDB-content-viewing setup
+* [TouchDB Viewer](https://github.com/couchbaselabs/TouchDBViewer) — "Official" GUI app for viewing TouchDB databases. Runs on Mac OS. Can view local database files (including ones in the iOS Simulator) or remote ones given their URL (useful if you enable the listener in your iOS app.)
+
+* PhoneDisk + SQLite Manager
 
 > I basically wanted to be able to see my iPhone's actual TouchDB contents while simultaneously running Xcode TouchDB logging + mitmproxy to log/visualize all relevant http network activity. PhoneDisk lets me mount my iPhone as a Finder-accessible drive, and then I can access any .touchdb files on it via SQLite Manager (which is a free Firefox add-on that seemed to have a better UX than the other half-a-dozen SQLite-viewing tools I tried), to check if filtered replication is working as I expect it to,.. etc.
 
