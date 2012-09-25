@@ -49,3 +49,23 @@ h3. Performance
 — From my limited testing, the performance bottleneck in the current algorithm seems to be in fetching the new revisions from the source. I think this is due to the overhead of handling many separate HTTP requests. It should be possible to speed up replication by introducing a new API call that fetches revisions in bulk. (The @_all_docs@ call can fetch a list of revisions, but currently can't be told to include revision histories.)
 
 - A limited case of the above-mentioned bulk-get optimization is possible with the current API: revisions of generation 1 (revision ID starts with "@1-@") can be fetched in bulk via @_all_docs@, because by definition they have no revision histories. Unfortunately @_all_docs@ can't include attachment bodies, so if it returns a document whose JSON indicates it has attachments, those will have to be fetched separately. Nonetheless, this optimization can help significantly, and is currently implemented in TouchDB.
+
+h2. API Calls Used
+
+These are the CouchDB REST API calls that TouchDB makes to the remote database.
+
+* @GET /_local/@_checkpointid_ — To read the last checkpoint
+* @PUT /_local/@_checkpointid_ — To save a new checkpoint
+
+h3. Push Only:
+
+* @PUT /@_db_ — If told to create remote database
+* @POST /@_db_ @/_revs_diff@ — To find which revs are not known to the remote db
+* @POST /@_db_ @/_bulk_docs@ — To upload revisions
+* @POST /@_db_ @/@_docid_ @?new_edits=false@ — To upload a single doc with attachments
+
+h3. Pull Only:
+
+* @GET /@_db_ @/_changes?style=all_docs&feed=@_feed_ @&since=@_since_ @&limit=@_limit_ @&heartbeat=@_heartbeat_ — To find changes since the last pull (_feed_ will be @normal@ or @longpoll@)
+* @GET /@_db_ @/@_docid_ @?rev=@_revid_ @&revs=true&attachments=true&atts_since=@_lastrev_ — To download a single doc with attachments
+* @POST /@_db_ @/_all_docs?include_docs=true@ — To download first-generation revisions in bulk
