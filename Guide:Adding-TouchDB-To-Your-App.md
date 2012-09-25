@@ -14,7 +14,7 @@ Assuming you're ready to start using TouchDB, here's how to get started.
    3. Open the subfolder for your platform — iOS or Mac OS.
  2. Drag `TouchDB.framework` from that subfolder into the file list of your app's project window. (I recommend adding it to the "Frameworks" group, but it's not necessary.)
  3. In the window that appears, make sure the checkbox next to your app's target is checked.
- 4. Repeat the above steps with [`CouchCocoa.framework`][CC] — this is the Objective-C API to TouchDB.
+ 4. **Repeat the above steps with [`CouchCocoa.framework`][CC]** — this is the Objective-C API to TouchDB.
  5. For an **iOS** target:
    1. Go to the "Build Settings" tab of your app target's settings.
    2. Find the "Other Linker Flags" row in the "Linker" section, and add the flag `-ObjC`. (Note the capitalization.)
