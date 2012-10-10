@@ -7,6 +7,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[SAMF - Spring Awakening Music Festival](http://itunes.apple.com/us/app/samf-spring-awakening-music/id532191149?mt=8)** by CLUBTIX.COM (developer @escoz)
 * **[ShoppinPal](http://itunes.apple.com/us/app/shoppinpal/id543049685?mt=8)** by Fermyon Inc.
 * **[RESTify](http://itunes.apple.com/us/app/restify/id558087962?mt=8)** by Agilis Mobility LLC.
+* **[RESTify PRO](http://itunes.apple.com/us/app/restify-pro/id566893037?mt=8)** by Agilis Mobility LLC.
 
 ## Android
 
