@@ -28,4 +28,6 @@ h2. Developing TouchDB
 
  * [[Replication Algorithm]]
 
+ * [[Coding Style]]
+
  * [[How To Run (And Write) Unit Tests|Running-Tests]]
