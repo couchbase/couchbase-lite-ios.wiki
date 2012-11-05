@@ -1,8 +1,8 @@
 ## Not Building TouchDB ##
 
-If you'd rather, you can download pre-built libraries. This is probably the best way to go unless you want to troubleshoot by stepping into TouchDB code, or want to make changes to TouchDB itself.
+If you'd rather, you can download pre-built libraries. This is probably the best path unless you want to troubleshoot by stepping into TouchDB code, or want to make changes to TouchDB itself.
 
-* The easiest way to go, if you're starting a new project, is to download [Hello TouchDB](https://github.com/downloads/couchbaselabs/TouchDB-iOS/HelloTouchDB_iOS.zip), a complete buildable Xcode project folder already set up with TouchDB 1.0 and CouchCocoa. If you use this you can skip all the stuff about adding libraries and configuring targets, and just start coding.
+* **The easiest way to go, if you're starting a new iOS project, is to download [Hello TouchDB](https://github.com/downloads/couchbaselabs/TouchDB-iOS/HelloTouchDB_iOS.zip), a complete buildable Xcode project folder already set up with TouchDB 1.0 and CouchCocoa. If you use this you can skip all the stuff about adding libraries and configuring targets, and just start coding.**
 * Or, if you want to integrate TouchDB into an existing project: stable releases can be found on the Github [Downloads](/couchbaselabs/TouchDB-iOS/downloads) page.
 * Or, if you're brave: our build-bot runs hourly, 24/7/365, and generates [builds of the latest commits](http://files.couchbase.com/developer-previews/mobile/ios/touchdb/). These have not been QA'd at all: if it compiles and links, it goes up there. _Caveat Emptor._
 
