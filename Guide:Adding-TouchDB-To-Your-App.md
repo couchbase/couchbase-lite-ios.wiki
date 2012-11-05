@@ -6,6 +6,12 @@ Assuming you're ready to start using TouchDB, here's how to get started.
 
 ## iOS or Mac OS
 
+### Starting a new project? Just use Hello TouchDB!
+
+If you're starting a new iOS project, **the fastest way to get going with TouchDB is to download [Hello TouchDB][HELLO]**, a complete Xcode project folder already configured with TouchDB and CouchCocoa and some stub app code that creates a database. All you'll need to do is unzip it, open the project, and start coding; you can skip everything else on this page.
+
+If you want to add TouchDB to an existing project, though, read on ...
+
 ### Adding the frameworks
 
  1. Obtain the `TouchDB.framework`:
@@ -74,3 +80,4 @@ Then add the following to the `applicationDidFinishLaunching` method:
 [COUCHDOCUMENT]: http://labs.couchbase.com/CouchCocoa/docs/interfaceCouchDocument.html
 [RESTRESOURCE_API]: http://labs.couchbase.com/CouchCocoa/docs/interfaceRESTResource.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do
+[HELLO]: https://github.com/downloads/couchbaselabs/TouchDB-iOS/HelloTouchDB_iOS.zip
