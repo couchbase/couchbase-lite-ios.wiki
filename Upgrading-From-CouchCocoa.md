@@ -84,3 +84,21 @@ There is no more design-document class. Instead you access views through `-[TDDa
 ## Anything Else?
 
 If you get confused by anything else that still refuses to compile or run, please ask on the mobile-couchbase Google group. I'll update this document as needed if I forgot any important changes.
+
+## FAQ
+
+#### What's `TDTouchDBServer`? It's in my source code after I ran the conversion script but the compiler doesn't recognize it.
+
+That's what happens when the old `CouchTouchDBServer` gets run through the Couch—>TD renamer. It's not a real class name. See the "Initializing TouchDB" section above for details on how to rewrite the initialization code.
+
+#### Can I still use the REST API? I want to run JavaScript code in a UIWebView that talks to TouchDB.
+
+Sure. Just link the `TouchDBListener` framework into your app too. It includes the REST implementation.
+
+#### I want to talk to remote CouchDB servers directly. Can I still use CouchCocoa?
+
+You can link CouchCocoa into your app too; that's part of the reason I changed the name prefix. You'll just need to use different code to talk to remote vs. local databases.
+
+#### I'm looking at a backtrace and I see class names like `TD_Database`. What's that?
+
+Classes named `TD_*` are the internal analogues of the public classes. They're separate from the public classes for reasons of modularity, and because it was easier to merge CouchCocoa in that way. Just ignore them.
