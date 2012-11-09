@@ -8,6 +8,8 @@ The downside is that the API isn't exactly the same as CouchCocoa, so you'll nee
 
 You may also want to peruse the iOS demo app checked into `Demo-iOS/`, which has been converted to the new API.
 
+NOTE: There is an FAQ at the end of this document.
+
 ## Setup
 
 * Remove the TouchDB.framework and CouchCocoa.framework references from your project.
