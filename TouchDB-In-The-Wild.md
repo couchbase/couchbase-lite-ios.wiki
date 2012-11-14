@@ -10,6 +10,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[RESTify PRO](http://itunes.apple.com/us/app/restify-pro/id566893037?mt=8)** by Agilis Mobility LLC.
 * **[Timebox](http://timeboxapp.com/)** by Pepper Networks LLC.
 * **[Tiberius](http://tiberiuslog.com/)** personal logging by Innoveghtive Inc.
+* **[Trigram Mobile](http://itunes.apple.com/us/app/trigram-mobile/id565019355?mt=8)** by Trigram Technology LLC
 * **[ZESA-C](http://www.zerres.com/)** Enterprise sales application by W. Zerres GmbH & Co. KG
 
 ## Android
