@@ -13,6 +13,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[Trigram Mobile](http://itunes.apple.com/us/app/trigram-mobile/id565019355?mt=8)** Medical app by Trigram Technology LLC
 * **[ZESA-C](http://www.zerres.com/)** Enterprise sales application by W. Zerres GmbH & Co. KG
 * **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
+* **[Bluetrail Maps](https://itunes.apple.com/ca/app/bluetrail-maps/id543677941)** Outdoor/Rec navigation app and companion [web site](http://bluetrail.mapsherpa.com) demoing our [MapSherpa](http://mapsherpa.com)  SaaS by [DM Solutions Group](http://dmsolutions.ca)
 
 ## Android
 
