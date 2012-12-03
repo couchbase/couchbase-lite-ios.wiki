@@ -14,6 +14,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[ZESA-C](http://www.zerres.com/)** Enterprise sales application by W. Zerres GmbH & Co. KG
 * **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
 * **[Bluetrail Maps](https://itunes.apple.com/ca/app/bluetrail-maps/id543677941)** Outdoor/Rec navigation app and companion [web site](http://bluetrail.mapsherpa.com) demoing our [MapSherpa](http://mapsherpa.com)  SaaS by [DM Solutions Group](http://dmsolutions.ca)
+* **[Starbuckzz@SG: Starbucks Singapore Store Locator](https://itunes.apple.com/sg/app/starbuckzz-sg-starbucks-singapore/id488736800?mt=8)** by [d--buzz](http://www.d--buzz.com)
 
 ## Android
 
