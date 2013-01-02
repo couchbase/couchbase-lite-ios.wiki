@@ -55,7 +55,7 @@ Now let's turn to views in general. The first part is creating the view by defin
         if (date) emit(date, doc);
     }) version: @"1.0"];
 
-The names of the design document and view are arbitrary, but you'll need to use them later on when querying the view. The interesting part here is that `MAPBLOCK` expression, which is a block defining the map function. `MAPBLOCK` is just a preprocessor macro to simply the declaration of the block; here's what the block looks like without it:
+The names of the design document and view are arbitrary, but you'll need to use them later on when querying the view. The interesting part here is that `MAPBLOCK` expression, which is a block defining the map function. Note that if you get an error about "too many arguments provided to function-like macro invocation" this doesn't mean you are evil, it just means the preprocess is confused. Try putting parenthesis around the expression with commas in it. `MAPBLOCK` is just a preprocessor macro to simply the declaration of the block; here's what the block looks like without it:
 
 	^(NSDictionary* doc, void (^emit)(id key, id value)) {
         id date = [doc objectForKey: @"created_at"];
