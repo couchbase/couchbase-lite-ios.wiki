@@ -22,6 +22,8 @@ h2. Practice
 
  * [[Tools For Working With TouchDB|Tools-for-TouchDB]]
 
+ * [[Diagnosing Exceptions]]
+
 h2. Developing TouchDB
 
  * [[Internal Object Design And Schema|Object-Design-And-Schema]]
