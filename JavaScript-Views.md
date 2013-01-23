@@ -12,7 +12,7 @@ It is now (as of January 2013) possible to write map/reduce functions in JavaScr
 
 * Significantly slower to run, and use more memory, than native functions.
 * On iOS you'll have to link in a custom copy of the JavaScriptCore framework, which will add significant code size to your app.
-* On iOS, replicating a map/reduce function from a server is a violation of [Apple's App Store Review Guidelines](https://developer.apple.com/appstore/resources/approval/guidelines.html), section 2.7: _"Apps that download code in any way or form will be rejected"_, and Apple can reject your app or pull it from the App Store at any time.
+* **On iOS, replicating a map/reduce function from a server is a violation of [Apple's App Store Review Guidelines](https://developer.apple.com/appstore/resources/approval/guidelines.html), section 2.7: _"Apps that download code in any way or form will be rejected"_, and Apple can reject your app or pull it from the App Store at any time.**
 
 ## How To Do It
 
