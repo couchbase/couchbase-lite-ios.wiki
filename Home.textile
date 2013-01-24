@@ -18,6 +18,8 @@ h2. Practice
 
  * [[Authentication For Sync|Authentication]]
 
+ * [[JavaScript Views]]
+
  * [[Enabling Logging|Logging]]
 
  * [[Tools For Working With TouchDB|Tools-for-TouchDB]]
