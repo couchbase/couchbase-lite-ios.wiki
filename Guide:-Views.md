@@ -79,35 +79,10 @@ IMPORTANT: The view index itself is persistent, but the `defineViewNamed:version
 
 Now that we've created the view, querying it is very much like querying `_all_docs`, except that we get the `CouchQuery` object from the design document not the database:
 
-	CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
-    CouchQuery* query = [design queryViewNamed: @"byDate"];
-
-Every call to `queryViewNamed:` creates a new CouchQuery object, ready for you to customize by order, limit, etc. From here on out, you run the query exactly as described above under "Getting All Documents".
-
-### Exact Queries
-
     CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
     CouchQuery* query = [design queryViewNamed: @"byDate"];
-    query.keys = @[ @"byDate" ];
 
-### Range / Wildcard Queries
-
-For range/wildcard queries you usually setup the map of the view with compound keys. You may find it simpler to place the key which can match the most results and is therefore the least specific ... in the first position. For example, `emit(groceryName, storeName, storeGPScoords)` rather than `emit(storeGPScoords, storeName, groceryName)` ... this has helped me structure searches/queries where I could search for the most specific thing I needed and also a more generic result set if I wanted.
-
-#### Ascending:
-
-    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
-    CouchQuery* query = [design queryViewNamed: @"byStoreAndGrocery"];
-    query.startKey = @[ @"milk" ];
-    query.endKey = @[ @"milk", [NSDictionary dictionary] ];
-
-#### Descending:
-
-    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
-    CouchQuery* query = [design queryViewNamed: @"byStoreAndGrocery"];
-    query.descending = YES;
-    query.startKey = @[ @"milk", [NSDictionary dictionary] ];
-    query.endKey = @[ @"milk" ];
+Every call to `queryViewNamed:` creates a new CouchQuery object, ready for you to customize -- there are a number of properties you can set to specify key ranges, ordering, etc, as described later in the "View and Query Design" section. Then you run the query exactly as described above under "Getting All Documents".
 
 ### Asynchronous Queries
 
@@ -175,6 +150,60 @@ And what's even better than a live query? A live query that automatically acts a
 
 If you want more control over the label, or want to use a fancier cell with more than just text, you can implement the `CouchUITableDelegate` protocol and set that object as the table source's delegate. This gives you a number of optional methods you can implement that will allow you to substitute your own UITableCell, handle errors, etc. See the class documentation for details.
 
+## View and Query Design
+
+Here are some tips on running view queries. For a more detailed introduction, see the [_Finding Your Data With Views_][GUIDE_VIEWS] chapter of the _CouchDB Definitive Guide_. Exhaustive docs (at the REST API level) are given in the [HTTP View API][WIKI_VIEW_API] chapter of the CouchDB wiki.
+
+### All Matching Results
+
+If you run the query without setting any key ranges, the result will be all the emitted rows, in ascending order by key (date, in this example.) To reverse the order, set the query's `descending` property.
+
+### Exact Queries
+
+To get only the row(s) with specific keys, set the query's `keys` property to an array of the desired keys:
+
+    query.keys = @[ aSpecificDate ];
+
+The order of the keys in the array doesn't matter; the results will be returned in ascending-key order.
+
+### Key Ranges
+
+To get a range of keys, set the query's `startKey` and `endKey` properties. (The range is inclusive, that is, the result will include the rows with key equal to `endKey`.)
+
+One common source of confusion is combining key ranges with descending order. Note that you're specifying the _starting_ and _ending_ keys, not the _minimum_ and _maximum_. That implies that, in a descending query, the `startKey` should be the maximum value and the `endKey` the minimum value.
+
+### Compound Keys
+
+The real power of views comes when you use compound keys. If your map function emits _arrays_ as keys, they will be sorted as you'd expect: the first elements are compared, and if they're equal the second elements are compared, and so forth. This lets you sort the rows by multiple criteria (like store and item), or group together results sharing a criterion.
+
+For example, if a map function emitted the document's `store` and `item` properties as a compound key:
+
+    emit(@[doc[@"store"], doc[@"item"]], nil);
+
+then the view's index would contain a series of keys ordered like this:
+
+    ...
+    ["Safeway", "goldfish crackers"]
+    ["Safeway", "tonic water"]
+    ["Trader Joe's", "chocolate chip cookies"]
+    ["Whole Foods", "cruelty-free chakra lotion"]
+    ...
+
+#### Compound-Key Ordering
+
+The ordering of compound keys depends entirely on how you want to query them; the broader criteria go to the left of the narrower ones. For some queries you might need a different ordering than for others; if so, you'll need to define a separate view for each ordering. For example, the above ordering is good for finding all the items to buy at a particular store. If instead you want to look up a specific item and see what store(s) to get it at, you'd want the compound keys in the opposite order. So you could define views called "stores" and "items", and query whichever one is appropriate.
+
+#### Compound-Key Ranges
+
+The way you specify beginnings and ends of compound-key ranges can be a bit unintuitive. Let's say we have a view whose keys are of the form `[store, item]` and we want to find all the items to buy at Safeway. What are the `startKey` and `endKey`? Clearly their first elements will be `@"Safeway"`, but what comes after that? We need a way to specify the minimum and maximum possible keys with a given first element. The answer looks like this:
+
+    query.startKey = @[ @"Safeway" ];
+    query.endKey = @[ @"Safeway", @{} ];
+
+The minimum key with a given first element is just a length-1 array with that element. (This is just like the way that the word "A" sorts before any other word starting with "A".)
+
+The maximum key is ... what the hell is that empty NSDictionary doing there? It turns out that [CouchDB defines a sorting/collation order][COLLATION] for all JSON types, and JSON objects (aka dictionaries) sort after everything else. So an empty dictionary is kind of like a "Z" on steroids: it's a placeholder that sorts after any string, number, or array. It looks weird at first, but it's a useful idiom used in queries to represent the end of a range.
+
 **NEXT: [[Replication|Guide:-Replication]]**
 
 
@@ -196,3 +225,6 @@ If you want more control over the label, or want to use a fancier cell with more
 [COUCHDOCUMENT]: http://labs.couchbase.com/CouchCocoa/docs/interfaceCouchDocument.html
 [RESTRESOURCE_API]: http://labs.couchbase.com/CouchCocoa/docs/interfaceRESTResource.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do
+[GUIDE_VIEWS]: http://guide.couchdb.org/draft/views.html
+[WIKI_VIEW_API]: http://wiki.apache.org/couchdb/HTTP_view_API
+[COLLATION]: http://wiki.apache.org/couchdb/View_collation
