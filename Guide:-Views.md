@@ -84,6 +84,31 @@ Now that we've created the view, querying it is very much like querying `_all_do
 
 Every call to `queryViewNamed:` creates a new CouchQuery object, ready for you to customize by order, limit, etc. From here on out, you run the query exactly as described above under "Getting All Documents".
 
+### Exact Queries
+
+    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+    CouchQuery* query = [design queryViewNamed: @"byDate"];
+    query.keys = @[ @"byDate" ];
+
+### Range / Wildcard Queries
+
+For range/wildcard queries you usually setup the map of the view with compound keys. You may find it simpler to place the key which can match the most results and is therefore the least specific ... in the first position. For example, `emit(groceryName, storeName, storeGPScoords)` rather than `emit(storeGPScoords, storeName, groceryName)` ... this has helped me structure searches/queries where I could search for the most specific thing I needed and also a more generic result set if I wanted.
+
+#### Ascending:
+
+    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+    CouchQuery* query = [design queryViewNamed: @"byStoreAndGrocery"];
+    query.startKey = @[ @"milk" ];
+    query.endKey = @[ @"milk", [NSDictionary dictionary] ];
+
+#### Descending:
+
+    CouchDesignDocument* design = [database designDocumentWithName: @"grocery"];
+    CouchQuery* query = [design queryViewNamed: @"byStoreAndGrocery"];
+    query.descending = YES;
+    query.startKey = @[ @"milk", [NSDictionary dictionary] ];
+    query.endKey = @[ @"milk" ];
+
 ### Asynchronous Queries
 
 For simplicity's sake, the above examples have run the query synchronously. But view queries are one thing you probably don't want to access synchronously, unless your data set is quite small. If the view index is out of date, because documents have been modified since it was last queried, the next query will need to update it. The index does get updated incrementally, but if there have been a lot of changes since the last time you queried the view, the delay can be noticeable. This might make your app's UI lock up for a noticeable time.
