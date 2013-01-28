@@ -20,6 +20,8 @@ h2. Practice
 
  * [[JavaScript Views]]
 
+ * [[Pre-Installing Databases]]
+
  * [[Enabling Logging|Logging]]
 
  * [[Tools For Working With TouchDB|Tools-for-TouchDB]]
