@@ -2,9 +2,9 @@ by Jens Alfke
 
 h2. Introduction
 
-TouchDB's replication protocol is compatible with CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
+Couchbase Lite's replication protocol is compatible with CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
 
-bq. Note: If you want to follow along, this algorithm is implemented in TouchDB's @TDReplicator@ and its subclasses @TDPusher@ and @TDPuller@ (plus a number of helper classes.)
+bq. Note: If you want to follow along, this algorithm is implemented in Couchbase Lite's @CBLReplicator@ and its subclasses @CBLPusher@ and @CBLPuller@ (plus a number of helper classes.)
 
 These notes were derived from reading the "API documentation":http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference on the CouchDB wiki and from conversation with engineers who've worked on CouchDB's replicator (Damien Katz and Filipe Manana). But don't take them as gospel.
 
@@ -34,7 +34,7 @@ h3. Steps
 
 h3. Notes
 
-— The replication algorithm does not have to run on either the source's or target's server. It could be run from anywhere with read access to the source and write access to the target. However, it's nearly always run by either the source or target server (and TouchDB only supports those modes). Replication run by the source is commonly called a "push", and by the target is called a "pull". An implementation run by the source or target server may optimize by using lower-level APIs to operate on the local database; for example, it might listen for internal change notifications rather than reading the @_changes@ feed.
+— The replication algorithm does not have to run on either the source's or target's server. It could be run from anywhere with read access to the source and write access to the target. However, it's nearly always run by either the source or target server (and Couchbase Lite only supports those modes). Replication run by the source is commonly called a "push", and by the target is called a "pull". An implementation run by the source or target server may optimize by using lower-level APIs to operate on the local database; for example, it might listen for internal change notifications rather than reading the @_changes@ feed.
 
 — Replication does _not_ transfer obsolete revisions of documents, only the current ones. This derives from the behavior of the @_changes@ feed, which only lists current revisions. Replication does transfer the revision _history_ of each document, which is just the list of IDs of prior revisions; this is to make it possible for the database to identify common ancestors and merge revision histories into a tree.
 
@@ -48,14 +48,14 @@ h3. Performance
 
 — From my limited testing, the performance bottleneck in the current algorithm seems to be in fetching the new revisions from the source. I think this is due to the overhead of handling many separate HTTP requests. It should be possible to speed up replication by introducing a new API call that fetches revisions in bulk. (The @_all_docs@ call can fetch a list of revisions, but currently can't be told to include revision histories.)
 
-- A limited case of the above-mentioned bulk-get optimization is possible with the current API: revisions of generation 1 (revision ID starts with "@1-@") can be fetched in bulk via @_all_docs@, because by definition they have no revision histories. Unfortunately @_all_docs@ can't include attachment bodies, so if it returns a document whose JSON indicates it has attachments, those will have to be fetched separately. Nonetheless, this optimization can help significantly, and is currently implemented in TouchDB.
+- A limited case of the above-mentioned bulk-get optimization is possible with the current API: revisions of generation 1 (revision ID starts with "@1-@") can be fetched in bulk via @_all_docs@, because by definition they have no revision histories. Unfortunately @_all_docs@ can't include attachment bodies, so if it returns a document whose JSON indicates it has attachments, those will have to be fetched separately. Nonetheless, this optimization can help significantly, and is currently implemented in Couchbase Lite.
 
 h2. API Calls Used
 
-These are the CouchDB REST API calls that TouchDB makes to the remote database.
+These are the CouchDB REST API calls that Couchbase Lite makes to the remote database.
 
-* @GET /_local/@_checkpointid_ — To read the last checkpoint
-* @PUT /_local/@_checkpointid_ — To save a new checkpoint
+* @GET /@_db_ @/_local/@_checkpointid_ — To read the last checkpoint
+* @PUT /@_db_ @/_local/@_checkpointid_ — To save a new checkpoint
 
 h3. Push Only:
 

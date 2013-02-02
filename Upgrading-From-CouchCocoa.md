@@ -1,4 +1,4 @@
-The [public-api](https://github.com/couchbaselabs/TouchDB-iOS/commits/public-api) branch of TouchDB is a newer version that includes its own public API. In this version you no longer need the CouchCocoa framework. This has a number of benefits:
+The [public-api](https://github.com/couchbaselabs/couchbase-lite-ios/commits/public-api) branch of Couchbase Lite is a newer version that includes its own public API. In this version you no longer need the CouchCocoa framework. This has a number of benefits:
 
 * Smaller code (this will probably shave about 300kbytes off your app!)
 * Better performance (avoids lots of conversions to/from JSON and going through internal NSURLConnections)
@@ -12,27 +12,27 @@ NOTE: There is an FAQ at the end of this document.
 
 ## Setup
 
-* Remove the TouchDB.framework and CouchCocoa.framework references from your project.
-* Add the newer TouchDB.framework built from the `public-api` branch.
+* Remove the CouchbaseLite.framework and CouchCocoa.framework references from your project.
+* Add the newer CouchbaseLite.framework built from the `public-api` branch.
 
 ## Grunt-Work
 
 The biggest changes are:
 
-* You need to `#import <TouchDB/TouchDB.h>` instead of `<CouchCocoa/CouchCocoa.h>`.
-* The new API uses the namespace prefix `TD` instead of `Couch`. So for example you need to rename all your uses of `CouchDocument` to `TDDocument`.
+* You need to `#import <CouchbaseLite/CouchbaseLite.h>` instead of `<CouchCocoa/CouchCocoa.h>`.
+* The new API uses the namespace prefix `CBL` instead of `Couch`. So for example you need to rename all your uses of `CouchDocument` to `CBLDocument`.
 
-Fortunately I've written a little script that will make these changes for you; it's checked into the root directory of the project and called `CouchToTD.rb`. Just run it from the command-line and give it the names of all your source files (.h and .m) as parameters. It'll convert the files in place.
+Fortunately I've written a little script that will make these changes for you; it's checked into the root directory of the project and called `CouchToCBL.rb`. Just run it from the command-line and give it the names of all your source files (.h and .m) as parameters. It'll convert the files in place.
 
 Your code isn't ready to compile yet, though! There are some changes you'll need to make by hand.
 
-## Initializing TouchDB
+## Initializing Couchbase Lite
 
-The boilerplate code for initialization has changed. Instead of using `CouchTouchDBServer`, you use `TDDatabaseManager`, like so:
+The boilerplate code for initialization has changed. Instead of using `CouchTouchDBServer`, you use `CBLDatabaseManager`, like so:
 
     // Open the database, creating it on the first run:
     NSError* error;
-    TDDatabase* db = [[TDDatabaseManager sharedInstance] createDatabaseNamed: @"grocery-sync"
+    CBLDatabase* db = [[CBLDatabaseManager sharedInstance] createDatabaseNamed: @"grocery-sync"
                                                                        error: &error];
     if (!db)
         [self showAlert: @"Couldn't open database" error: error fatal: YES];
@@ -62,26 +62,26 @@ or like this: (using the `wait` method to make a call synchronous)
 
 would become:
 
-    // New TouchDB API:
+    // New Couchbase Lite API:
     NSError* error;
     if (![doc putProperties: props error: &error])
         [self showErrorAlert: @"Couldn't save" error: error];
 
 ## Views
 
-There is no more design-document class. Instead you access views through `-[TDDatabase viewNamed:]`, which returns an instance of the new `TDView` class. View objects let you set their map/reduce functions, and vend `TDQuery` objects.
+There is no more design-document class. Instead you access views through `-[CBLDatabase viewNamed:]`, which returns an instance of the new `CBLView` class. View objects let you set their map/reduce functions, and vend `CBLQuery` objects.
 
-    TDView* view = [db viewNamed: @"byDate"];
+    CBLView* view = [db viewNamed: @"byDate"];
     [view setMapBlock: MAPBLOCK({
         id date = [doc objectForKey: @"created_at"];
         if (date) emit(date, doc);
     }) reduceBlock: nil version: @"1.1"];
-    TDQuery* query = [view query];
+    CBLQuery* query = [view query];
 
 ## Other Changes
 
-* `CouchServer` becomes `TDDatabaseManager` (since there really isn't any server involved.)
-* `CouchReplication` and `CouchPersistentReplication` are finally unified into a single `TDReplication` class. All replications are initially created as non-persistent; to make one persistent, set its `persistent` property.
+* `CouchServer` becomes `CBLDatabaseManager` (since there really isn't any server involved.)
+* `CouchReplication` and `CouchPersistentReplication` are finally unified into a single `CBLReplication` class. All replications are initially created as non-persistent; to make one persistent, set its `persistent` property.
 
 ## Anything Else?
 
@@ -89,11 +89,11 @@ If you get confused by anything else that still refuses to compile or run, pleas
 
 ## FAQ
 
-#### What's `TDTouchDBServer`? It's in my source code after I ran the conversion script but the compiler doesn't recognize it.
+#### What's `CBLTouchDBServer`? It's in my source code after I ran the conversion script but the compiler doesn't recognize it.
 
-That's what happens when the old `CouchTouchDBServer` gets run through the Couch—>TD renamer. It's not a real class name. See the "Initializing TouchDB" section above for details on how to rewrite the initialization code.
+That's what happens when the old `CouchTouchDBServer` gets run through the Couch—>CBL renamer. It's not a real class name. See the "Initializing Couchbase Lite" section above for details on how to rewrite the initialization code.
 
-#### Can I still use the REST API? I want to run JavaScript code in a UIWebView that talks to TouchDB.
+#### Can I still use the REST API? I want to run JavaScript code in a UIWebView that talks to Couchbase Lite.
 
 Sure. Just link the `TouchDBListener` framework into your app too. It includes the REST implementation.
 
@@ -101,6 +101,6 @@ Sure. Just link the `TouchDBListener` framework into your app too. It includes t
 
 You can link CouchCocoa into your app too; that's part of the reason I changed the name prefix. You'll just need to use different code to talk to remote vs. local databases.
 
-#### I'm looking at a backtrace and I see class names like `TD_Database`. What's that?
+#### I'm looking at a backtrace and I see class names like `CBL_Database`. What's that?
 
-Classes named `TD_*` are the internal analogues of the public classes. They're separate from the public classes for reasons of modularity, and because it was easier to merge CouchCocoa in that way. Just ignore them.
+Classes named `CBL_*` are the internal analogues of the public classes. They're separate from the public classes for reasons of modularity, and because it was easier to merge CouchCocoa in that way. Just ignore them.

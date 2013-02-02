@@ -9,19 +9,23 @@ h2. Contents
 
 h2(#wtf). What Is This?
 
-h4. Q: What is TouchDB?
+h4. Q: What is Couchbase Lite?
 
-A: To quote from the "Why TouchDB?":Why-TouchDB%3F document: "TouchDB is a lightweight "CouchDB":http://couchdb.apache.org -compatible database engine suitable for embedding into mobile apps. Think of it this way: If CouchDB is MySQL, then TouchDB is SQLite." For more details, read that page.
+A: To quote from the "Why Couchbase Lite?":Why-Couchbase-Lite%3F document: "Couchbase Lite is a lightweight "CouchDB":http://couchdb.apache.org -compatible database engine suitable for embedding into mobile apps. Think of it this way: If CouchDB is MySQL, then Couchbase Lite is SQLite." For more details, read that page.
+
+h4. Q: Is it the same thing as TouchDB?
+
+It was originally known as TouchDB. In January 2013 we changed the name to Couchbase Lite to tie it in with Couchbase's branding. The original 1.0 release of TouchDB has kept the old naming, but the newer releases are known as Couchbase Lite.
 
 h4. Q: What does it run on?
 
-A: The reference Objective-C implementation runs on iOS 5+ and Mac OS X 10.7+. There is a "Java port":https://github.com/couchbaselabs/TouchDB-Android for Android devices.
+A: The reference Objective-C implementation runs on iOS 5+ and Mac OS X 10.7+. There is a "Java port":https://github.com/couchbaselabs/TouchDB-Android for Android devices, but it's less mature.
 
-The Objective-C implementation has been partially adapted to run in the "GNUstep":http://gnustep.org environment, which makes it portable to Linux, BSD, Solaris, etc. and even Microsoft Windows; at this time (May 2012) it's not fully functional yet.
+The Objective-C implementation was partially adapted to run in the "GNUstep":http://gnustep.org environment, which makes it portable to Linux, BSD, Solaris, etc. and even Microsoft Windows; but it hasn't been built or run in that environment for a while, so there would certainly be more work to do to bring it back up to speed.
 
-h4. Q: Can I use it yet?
+h4. Q: How mature is it?
 
-A: Sure, if you understand that it's currently (May 2012) pre-beta. In general it is pretty solid, but there are some rough edges involving replication, especially using authentication or SSL.
+A: It's passed the 1.0 milestone, and the released versions are ready to use in apps. As with any open source project, the latest commits do represent "bleeding-edge" functionality and should be usd with caution.
 
 h4. Q: Is there a demo?
 
@@ -29,17 +33,17 @@ A: There's a "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo 
 
 h4. Q: What's the license?
 
-A: TouchDB itself is released under the "Apache License 2.0":http://www.apache.org/licenses/LICENSE-2.0.html (the same as CouchDB and Couchbase Mobile.)
+A: Couchbase Lite itself is released under the "Apache License 2.0":http://www.apache.org/licenses/LICENSE-2.0.html (the same as CouchDB and Couchbase Mobile.)
 
-Some libraries that TouchDB uses ("FMDB":https://github.com/ccgus/fmdb, "MYUtilities":https://bitbucket.org/snej/myutilities/overview, and "CocoaHTTPServer":https://github.com/robbiehanson/CocoaHTTPServer) have MIT or BSD licenses. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
+Some libraries that Couchbase Lite uses ("FMDB":https://github.com/ccgus/fmdb, "MYUtilities":https://bitbucket.org/snej/myutilities/overview, and "CocoaHTTPServer":https://github.com/robbiehanson/CocoaHTTPServer) have MIT or BSD licenses. We may seek relicensing or rewrite those parts of the code, to get everything under a single (Apache) license.
 
 h4. Q: Who's behind this?
 
 A: "Couchbase":http://couchbase.com. The coding so far is by Jens Alfke ("snej":https://github.com/snej), with Marty Schoch handling the Java version, and some contributions by awesome volunteers.
 
-h4. Q: Have any developers shipped apps using TouchDB?
+h4. Q: Have any developers shipped apps using Couchbase Lite?
 
-A: Yes; you can see a list on the "[[TouchDB In The Wild]]" page.
+A: Yes; you can see a list on the "[[Couchbase Lite In The Wild]]" page.
 
 h4. Q: Can I ask more questions?
 
@@ -48,45 +52,39 @@ A: Sure -- the "Google group":https://groups.google.com/forum/?fromgroups#!forum
 
 h2(#wiki-performance). Performance & Size
 
-h4. Q: How big is TouchDB?
+h4. Q: How big is Couchbase Lite?
 
-A: Right now (May 2012) it compiles to about 250k bytes of optimized ARM7 code. And the source code is about 10,000 lines of Objective-C (plus another ~2500 lines from some existing utility libraries.)
-
-By comparison, Couchbase Mobile 2.0 is about 3.5MB of ARM7 code.
+A: Right now (January 2013) it compiles to about 400k bytes of optimized ARM7 code.
 
 h4. Q: How long does it take to start up?
 
 A: About 100ms to initialize the library and open a small database. That's a cold launch; if the app has been launched and quit recently, leaving stuff in cache, it's more like 60ms. This is on an iPad 2; older devices will be a bit slower.
 
-By comparison, Couchbase Mobile 2.0 takes about 5 seconds to initialize on the same hardware.
-
 h4. Q: How fast is it?
 
-A: I don't know yet; I haven't done any real benchmarks or stress-testing, nor have I put much work into optimization. With small databases, everything is pretty much instant. The most complex thing I've run is pulling a database of about 3,000 revisions from either a local server or from IrisCouch; this seems to go about the same speed as CouchDB.
-
-I'm sure that it will not scale as well as CouchDB to large data sets. But I also think it's unlikely that mobile apps are going to need multi-gigabyte databases or millions of documents.
+A: Fast enough for the kinds of data sets mobile apps would be expected to use. It's effectively instantaneous for small data sets. It won't handle big data as well as Couchbase Server or CouchDB, but it keeps up pretty well with tens or hundreds of thousands of documents. And it doesn't mind arbitrarily large binary attachments; those are kept as files in the filesystem.
 
 h4. Q: How much data can it handle?
 
-A: There aren't any hard limits in TouchDB itself, nor to my knowledge in SQLite. The most likely practical limit is the available disk/flash storage on the device, and of course app responsiveness as query times increase (see above).
+A: There aren't any hard limits in Couchbase Lite itself, nor to my knowledge in SQLite. The most likely practical limit is the available disk/flash storage on the device, and of course app responsiveness as query times increase (see above).
 
-I've heard that Android has a 2GB file size limit; but this should be less of a problem for TouchDB than CouchDB, because the database file doesn't grow as fast (it doesn't need explicit compaction) and because it doesn't store attachments inside the database file.
+I've heard that Android has a 2GB file size limit; but this should be less of a problem for Couchbase Lite than CouchDB, because the database file doesn't grow as fast (it doesn't need explicit compaction) and because it doesn't store attachments inside the database file.
 
 
 
 h2(#wiki-compatibility). Compatibility
 
-h4. Q: Is TouchDB compatible with CouchDB?
+h4. Q: Is Couchbase Lite compatible with CouchDB?
 
 A: In the ways that matter, yes. The REST API is compatible, although you talk to the engine in-process rather than over a socket. Some of the more server-centric features of CouchDB, like user accounts, aren't supported.
 
 h4. Q: Can it replicate with CouchDB servers?
 
-A: Yes, its replication protocol is entirely compatible. That's a very important goal. Apps using TouchDB can sync with servers running Apache CouchDB or BigCouch, and with hosting services like Cloudant and IrisCouch.
+A: Yes, its replication protocol is entirely compatible. That's a very important goal. Apps using Couchbase Lite can sync with servers running Apache CouchDB or BigCouch, and with hosting services like Cloudant and IrisCouch.
 
 h4. Q: Can it replicate with Couchbase Server?
 
-A: Couchbase Server 2.0 uses CouchDB technology but has been heavily customized to optimize performance. As a side effect it no longer replicates with CouchDB, or therefore with TouchDB. This is obviously an issue! We are working on a product called [Syncpoint](https://github.com/couchbaselabs/Syncpoint-API) that will act as a server-side bridge between Couchbase Server and mobile clients.
+A: Couchbase Server 2.0 uses CouchDB technology but has been heavily customized to optimize performance. As a side effect it no longer replicates with CouchDB, or therefore with Couchbase Lite. This is obviously an issue! We are working on a technology called the [Sync Gateway](https://github.com/couchbaselabs/sync-gateway) that will act as a server-side bridge between Couchbase Server and mobile clients.
 
 h4. Q: Does it still have documents, revisions, attachments just like CouchDB?
 
@@ -98,35 +96,33 @@ A: Yes. Revision trees are implemented, and preserved across replication.
 
 h4. Q: Does it have map/reduce based views?
 
-A: Yes, although it doesn't have a JavaScript interpreter (for size reasons) so views are implemented in native code (e.g. as blocks in Objective-C.) The same goes for filter and validation functions.
+A: Yes, although for size reasons it doesn't include a JavaScript interpreter, so views are implemented in native code (e.g. as blocks in Objective-C.) The same goes for filter and validation functions. (It's possible to use JavaScript-based functions if you're willing to link in some extra code and libraries.)
 
 h4. Q: Is the API compatible?
 
-A: Pretty much. TouchDB has its own native API, but there's a REST adapter above it that understands standard CouchDB requests. The iOS implementation registers a custom URL protocol handler with the CFNetwork framework, which means that when the app uses the Cocoa NSURLConnection API to access "touchdb:" URLs, it talks to the TouchDB library in-process instead of to the network. There are no actual sockets involved at all. This makes it very easy to use existing CouchDB libraries (such as CouchCocoa) with little or no change.
+A: Pretty much. Couchbase Lite has its own native API, but there's a REST adapter that understands standard CouchDB requests. The iOS implementation registers a custom URL protocol handler with the CFNetwork framework, which means that when the app uses the Cocoa NSURLConnection API to access "cbl:" URLs, it talks to the Couchbase Lite library in-process instead of to the network. There are no actual sockets involved at all. This makes it easy to adapt code that talks to CouchDB, such as CouchApps.
 
-In the long run, since everyone (to my knowledge) is using CouchCocoa rather than direct HTTP calls, I'd like to re-implement CouchCocoa to talk directly to the TouchDB API and avoid the overhead of going through the HTTP stack. But that'll be primarily an optimization, that shouldn't affect developers' code.
+h4. Q: Can't you access Couchbase Lite over HTTP?
 
-h4. Q: Can't you access TouchDB over HTTP?
-
-A: There's an experimental HTTP server extension called TouchDBListener. It's mostly there to enable TouchDB-to-TouchDB (P2P) replication as well as making testing easier. It's not meant to be the primary way for an app to access TouchDB.
+A: There's an experimental HTTP server extension called CouchbaseLiteListener. It's mostly there to enable Couchbase Lite-to-Couchbase Lite (P2P) replication as well as making testing easier. It's not meant to be the primary way for an app to access Couchbase Lite.
 
 h4. Q: So what things aren't compatible?
 
-A: TouchDB doesn't currently support every detail of the CouchDB REST API. We'll add support for things that turn out to be important to mobile apps, and will probably ignore things that aren't (like /_restart, /_config and /_users.)
+A: Couchbase Lite doesn't currently support every detail of the CouchDB REST API. We'll add support for things that turn out to be important to mobile apps, and will probably ignore things that aren't (like /_restart, /_config and /_users.)
 
 Other things that aren't compatible: The database file format. Configuration options (no .ini files.) Functions in interpreted languages (JS or Erlang). List and show functions.
 
 h4. Q: What about CouchApps?
 
-A: CouchApps running in "PhoneGap":http://phonegap.com/ are definitely an interesting mobile platform. TouchDB won't directly support these the way Couchbase Mobile 2.0 does, but I think it could be extended to without too much trouble. Mostly someone would need to implement the missing design-document support, including a JavaScript interpreter, and also 'list' and 'show' functions.
+A: CouchApps running in "PhoneGap":http://phonegap.com/ are definitely an interesting mobile platform. We have a "TouchGap":https://github.com/couchbaselabs/TouchGap/ project in Couchbase Labs showing how to combine Couchbase Lite with PhoneGap.
 
 
 
 h2(#wiki-implementation). Implementation & Design
 
-h4. Q: Why not work on optimizing CouchDB, instead of starting a new implementation?
+h4. Q: Why not work on optimizing CouchDB, instead of a new implementation?
 
-A: I did, but it doesn't seem possible to optimize CouchDB's size and startup time _enough_ for mobile apps. We were able to get some significant improvements in Couchbase Mobile 2.0, but beyond that, further shrinking and speeding-up possibilities seemed pretty minor (on the order of 5%) when what we wanted were orders of magnitude. Most of this was intrinsic in the fact that it's implemented in an interpreted language (Erlang) whose runtime library needs to be bundled in.
+A: It wasn't possible to optimize CouchDB's size and startup time enough for mobile apps. We were able to get some significant improvements in Couchbase Mobile 2.0, but beyond that, further shrinking and speeding-up possibilities seemed pretty minor (on the order of 5%) when what we wanted were orders of magnitude. Most of this was intrinsic in the fact that it's implemented in an interpreted language (Erlang) whose runtime library needs to be bundled in.
 
 h4. Q: The code is all Objective-C. I thought this was supposed to be cross-platform?
 
@@ -152,23 +148,17 @@ And in any case, a lot of the code is of necessity very different because it's u
 
 h4. Q: Does it use the same B-tree structures or file format as CouchDB?
 
-A: No, it lets SQLite take care of file storage and indexing. TouchDB database files are regular SQLite databases. There's documentation on the schema, if you're curious.
+A: No, it lets SQLite take care of file storage and indexing. Couchbase Lite database files are regular SQLite databases. There's documentation on the schema, if you're curious.
 
 h4. Q: Why SQLite instead of a B-tree engine like Berkeley DB or Kyoto Cabinet?
 
 A: Largely because SQLite is already available as a shared library on every platform we're interested in; this keeps our code size down and simplifies the build process.
 
-Additionally, both Berkeley and Kyoto have GPL-like licenses that are less friendly to commercial developers (especially iOS developers) and incompatible with the Apache license of TouchDB itself.
+Additionally, both Berkeley and Kyoto have GPL-like licenses that are less friendly to commercial developers (especially iOS developers) and incompatible with the Apache license of Couchbase Lite itself.
 
 
 
 h2(#wiki-choices). Choices, Choices
-
-h4. Q: What does this mean for Couchbase Mobile?
-
-A: At this point (May 2012) the existing Couchbase Mobile 2.0 is more mature, and has been used in several shipping apps. However, we see TouchDB as the way forward, and aren't putting any development effort into the old implementation beyond maintenance.
-
-If you have a project you want to ship in the very near future, it's best to be conservative and use Couchbase Mobile. Beyond that, TouchDB is clearly better.
 
 h4. Q: Why would I use this instead of CouchDB?
 
@@ -176,12 +166,12 @@ A: Because it's a lot smaller, starts up a lot more quickly, and is easily embed
 
 h4. Q: Why would I use CouchDB (or Couchbase Server, or BigCouch) instead of this?
 
-A: Because CouchDB is much more mature, scales better, interoperates easily with other server processes using a REST API, and runs on more platforms.
+A: Because CouchDB is more mature, scales better, interoperates easily with other server processes using a REST API, and runs on more platforms.
 
 h4. Q: Why would I use this instead of iOS's CoreData framework?
 
-A: Basically for the same reasons that are already outlined in the Couchbase Mobile marketing materials. The primary one is world-class, highly-flexible data sync capabilities that go way beyond what you can get from iCloud. Another factor is that the CouchCocoa API is (we think) simpler and easier to use than CoreData's.
+A: World-class, highly-flexible data sync capabilities that go way beyond what you can get from iCloud. Another factor is that the API is (we think) simpler and easier to use than CoreData's.
 
 h4. Q: Why would I use this instead of working directly with SQLite (or an adapter like FMDB)?
 
-A: As with the previous comparison to CoreData: the big reason is sync. If your users want to work with their data on multiple devices or platforms (including the Web), or have it transparently backed up, the replication capabilities in TouchDB and CouchDB will make it very easy compared to the pain of implementing sync yourself, or trying to duct-tape your custom SQLite database to the iCloud APIs.
+A: As with the previous comparison to CoreData: the big reason is sync. If your users want to work with their data on multiple devices or platforms (including the Web), or have it transparently backed up, the replication capabilities in Couchbase Lite and CouchDB will make it very easy compared to the pain of implementing sync yourself, or trying to duct-tape your custom SQLite database to the iCloud APIs.

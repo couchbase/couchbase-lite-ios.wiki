@@ -67,4 +67,4 @@ CouchDB supports OAuth 1 (but _not_ yet the newer OAuth 2) for client authentica
 
 ## Important Future Directions
 
-In the future there will be a delegate API that lets TouchDB call back to your app when it needs credentials, so you can pop up a login window or something similar.
+In the future there will be a delegate API that lets Couchbase Lite call back to your app when it needs credentials, so you can pop up a login window or something similar.

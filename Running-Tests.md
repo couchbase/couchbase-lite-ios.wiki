@@ -1,4 +1,4 @@
-TouchDB uses my own oddball unit-test framework, whose API you can find in [`vendor/MYUtilities/Test.h`](https://github.com/snej/MYUtilities/blob/master/Test.h). It isn't fully integrated with Xcode 4's nice test support, so you can't just choose the Product > Test menu command to run the tests.
+Couchbase Lite uses my own oddball unit-test framework, whose API you can find in [`vendor/MYUtilities/Test.h`](https://github.com/snej/MYUtilities/blob/master/Test.h). It isn't fully integrated with Xcode 4's nice test support, so you can't just choose the Product > Test menu command to run the tests.
 
 ## How To Run The Tests ##
 

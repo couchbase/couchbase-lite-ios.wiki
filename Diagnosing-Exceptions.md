@@ -1,4 +1,4 @@
-If you hit an assertion failure or other exception in TouchDB (or any other Cocoa code for that matter), here's how to capture information about it. This will make it a lot easier to debug.
+If you hit an assertion failure or other exception in Couchbase Lite (or any other Cocoa code for that matter), here's how to capture information about it. This will make it a lot easier to debug.
 
 ## Enable a breakpoint on exceptions: ##
 

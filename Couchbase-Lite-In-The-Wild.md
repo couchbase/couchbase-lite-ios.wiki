@@ -1,4 +1,4 @@
-**The following is a list of applications that use TouchDB.**
+**The following is a list of applications that use Couchbase Lite (aka TouchDB).**
 
 If you own an app that has shipped (or reached a beta-like milestone, if it's open source) and isn't in this list, please add it! Include links to its home page and app store URL, as applicable.
 

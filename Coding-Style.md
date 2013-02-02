@@ -1,16 +1,16 @@
-If you're going to add or modify source code in TouchDB, please read and follow these guidelines. Thanks!
+If you're going to add or modify source code in Couchbase Lite, please read and follow these guidelines. Thanks!
 
 ## Source Files
 
 * Apache license at top of all .m files (or other files containing actual code). Update the year if necessary.
 * Indents are 4 spaces wide and use spaces, not tabs.
-* Name category files like this: `TDClassName+CategoryName.m`.
+* Name category files like this: `CBLClassName+CategoryName.m`.
 * In headers, use `@class` or `@protocol` forward declarations when possible instead of `#import`-ing the class's header.
 
 ### Preferred:
 
 * Try to limit lines to 100 characters wide.
-* Try to keep source files short. Under 500 lines is best; don't go over 1000 if you can help it. If a class gets bigger, consider breaking it up into topical categories, as was done with `TDDatabase`.
+* Try to keep source files short. Under 500 lines is best; don't go over 1000 if you can help it. If a class gets bigger, consider breaking it up into topical categories, as was done with `CBLDatabase`.
 
 ## General Style
 
@@ -29,14 +29,14 @@ The following are mandatory, though:
 
 * You _must declare instance variables in the `@interface`_ or the Mac build will fail. (It still supports the old 32-bit Mac Obj-C runtime.)
 * Private methods should _not_ be declared in the `@interface`.
-* Internal methods (those not part of a class's API but needed by another source file, such as a category) should be declared in a category in `TDInternal.h`, _not_ in the public `@interface`.
+* Internal methods (those not part of a class's API but needed by another source file, such as a category) should be declared in a category in `CBLInternal.h`, _not_ in the public `@interface`.
 
 ## Name Prefixes
 
-* Classes: `TD`
+* Classes: `CBL` (I've used `CBL_` for some private classes to prevent name conflicts with public classes.)
 * Instance variables: `_`
-* Category methods on external classes: `td_`
-* Constants: `kTD` (do not use `ALL_CAPS`)
+* Category methods on external classes: `cbl_`
+* Constants: `kCBL` (do not use `ALL_CAPS`)
 * Static variables: `s` (even if defined inside a function/method!)
 * Static functions: No prefix, just lowercase.
 
@@ -44,12 +44,12 @@ The following are mandatory, though:
 
 * Minimum OS versions are iOS 5.0, Mac OS X 10.7.
 * Minimum Xcode version is 4.5 (as of this writing.)
-* The Mac targets still support 32-bit, but this may be removed (which would enable us to use new-runtime conveniences like declaring instance variables in .m files.)
-* Not using ARC yet, _except_ for the 3rd party CocoaHTTPServer code in the listener. But it would be nice to switch over to ARC if someone wants to take the time to do the conversion and testing.
+* The Mac targets are 64-bit only, which allows us to use the modern Objective-C runtime.
+* All code outside `vendor/` now builds with ARC.
 
 ## Testing and Testability
 
-* Adding [unit tests](https://github.com/couchbaselabs/TouchDB-iOS/wiki/Running-Tests) is encouraged! Unlike other test frameworks, the MYUtilities one lets you put unit tests (`TestCase(Foo){ ... }`) in any source file. For simple tests, you can put them at the end of the source file containing the code you're testing. Larger test suites should go into their own source file, whose name should end with `_Tests.m`.
+* Adding [unit tests](https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Running-Tests) is encouraged! Unlike other test frameworks, the MYUtilities one lets you put unit tests (`TestCase(Foo){ ... }`) in any source file. For simple tests, you can put them at the end of the source file containing the code you're testing. Larger test suites should go into their own source file, whose name should end with `_Tests.m`.
 * If you need to create classes or static functions for use by unit tests, make sure to wrap them and the tests in `#if DEBUG`, so they don't take up space in a release build.
 * Use `Assert()` and `CAssert()` fairly liberally in your code, especially for checking parameters.
 * Use `Warn()` wherever something happens that seems wrong but shouldn't trigger a failure.

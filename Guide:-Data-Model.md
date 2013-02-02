@@ -1,10 +1,10 @@
 **[[TABLE OF CONTENTS|Guide:-Introduction]]**
 
-# 2. TouchDB's Data Model
+# 2. Couchbase Lite's Data Model
 
 <table frame="box" align="right">
-<caption><b>TouchDB vs. SQL Database Terminology</b></caption>
-<tr><th>SQL Term 		</th><th> TouchDB Term</td></th></tr>
+<caption><b>Couchbase Lite vs. SQL Database Terminology</b></caption>
+<tr><th>SQL Term 		</th><th> Couchbase Lite Term</td></th></tr>
 <tr><td>Database		</td><td> Database</td></tr>
 <tr><td>Table			</td><td> Document type<br/>(informal)</td></tr>
 <tr><td>Row			</td><td> Document</td></tr>
@@ -18,13 +18,13 @@
 <tr><td>DELETE		</td><td> DELETE</td></tr>
 </table>
 
-Trust me: TouchDB's API will make much more sense if you understand how it structures its data. If you already know CouchDB you can safely skip this, but if your database knowledge is based on SQL, or key-value stores like Berkeley DB, you'll find that it's different from what you're used to -- as you'll see, it's sort of like each of those, and sort of like a version control system like Git, and sort of like a web server.
+Trust me: Couchbase Lite's API will make much more sense if you understand how it structures its data. If you already know CouchDB you can safely skip this, but if your database knowledge is based on SQL, or key-value stores like Berkeley DB, you'll find that it's different from what you're used to -- as you'll see, it's sort of like each of those, and sort of like a version control system like Git, and sort of like a web server.
 
 Note: Everything in this section applies equally to CouchDB.
 
 ## Documents
 
-TouchDB is a **document** database. Partly this is just terminology, but a document really is different from a SQL database row. It has a much more flexible data format; it generally contains all the information about a data entity (including compound data) rather than being normalized across tables; and it can have arbitrary-sized binary attachments.
+Couchbase Lite is a **document** database. Partly this is just terminology, but a document really is different from a SQL database row. It has a much more flexible data format; it generally contains all the information about a data entity (including compound data) rather than being normalized across tables; and it can have arbitrary-sized binary attachments.
 
 A document is a JSON object (aka 'dictionary') consisting of arbitrary key/value pairs. There's no schema: every document can have its own individual set of keys, although almost all databases adopt one or more informal schemas.
 
@@ -34,25 +34,25 @@ There are some other magic/reserved properties of documents, and their names all
 
 ## Databases
 
-A TouchDB **database** is mostly just a bag of documents, and serves as a namespace to look them up by their unique document IDs. In this way TouchDB is rather similar to Berkeley DB and its relatives like Kyoto Cabinet and the HTML 5 data store. It supports the typical [CRUD][CRUD] (Create, Read, Update, Delete) operations.
+A Couchbase Lite **database** is mostly just a bag of documents, and serves as a namespace to look them up by their unique document IDs. In this way Couchbase Lite is rather similar to Berkeley DB and its relatives like Kyoto Cabinet and the HTML 5 data store. It supports the typical [CRUD][CRUD] (Create, Read, Update, Delete) operations.
 
-Unlike relational databases, TouchDB databases don't contain tables. They're not necessary -- tables exist to define a schema for their rows, and TouchDB documents don't have a schema. You can freely put different types of documents, containing different properties appropriate to their types, into the same database. It is very convenient, though, to be able to easily distinguish different types of documents (especially in view functions, _q.v._), so there's an informal convention of using a `type` property whose value is a string identifying the document type.
+Unlike relational databases, Couchbase Lite databases don't contain tables. They're not necessary -- tables exist to define a schema for their rows, and Couchbase Lite documents don't have a schema. You can freely put different types of documents, containing different properties appropriate to their types, into the same database. It is very convenient, though, to be able to easily distinguish different types of documents (especially in view functions, _q.v._), so there's an informal convention of using a `type` property whose value is a string identifying the document type.
 
 ## Revisions
 
-One significant difference from other databases is document **versioning**. TouchDB, like CouchDB, uses a technique called [Multiversion Concurrency Control][MVCC] (MVCC) to manage conflicts between multiple writers. This is exactly the same technique used by version-control systems like Git or Subversion, and by [WebDAV][WEBDAV]. Every document has an additional magic field called `_rev`, for "revision ID". This is assigned automatically when the document is saved -- every time it's updated, it gets a different and unique revision ID.
+One significant difference from other databases is document **versioning**. Couchbase Lite, like CouchDB, uses a technique called [Multiversion Concurrency Control][MVCC] (MVCC) to manage conflicts between multiple writers. This is exactly the same technique used by version-control systems like Git or Subversion, and by [WebDAV][WEBDAV]. Every document has an additional magic field called `_rev`, for "revision ID". This is assigned automatically when the document is saved -- every time it's updated, it gets a different and unique revision ID.
 
 The tricky bit is that, in order to save an update to an existing document, _you have to include its current revision ID_. If the revision ID you provide isn't the current one, the update is rejected. When this happens, it means some other client snuck in and updated the document before you; so you'll need to fetch the new version, reconcile any changes, incorporate the newer revision ID, and try again.
 
-Yes, this is just like when you find someone else beat you by committing a patch to `foo.c` while you were working on your own. Or if you've used [WebDAV][WEBDAV], it's _exactly_ like getting a 409 Conflict response when the `If-Match:` condition in your `PUT` request fails — because TouchDB's REST API also uses Etags and the 409 status code.
+Yes, this is just like when you find someone else beat you by committing a patch to `foo.c` while you were working on your own. Or if you've used [WebDAV][WEBDAV], it's _exactly_ like getting a 409 Conflict response when the `If-Match:` condition in your `PUT` request fails — because Couchbase Lite's REST API also uses Etags and the 409 status code.
 
-And there's another way in which TouchDB is like a version control system: it remembers a document's revision history (the list of previous revision IDs) and even caches the content of obsolete revisions. If a revision is cached, you can get its contents by passing its revision ID along with the document ID when you GET the document.
+And there's another way in which Couchbase Lite is like a version control system: it remembers a document's revision history (the list of previous revision IDs) and even caches the content of obsolete revisions. If a revision is cached, you can get its contents by passing its revision ID along with the document ID when you GET the document.
 
-This is a very misunderstood feature: it does _not_ mean that TouchDB is a real version control system, nor that you can safely take advantage of this feature in your application (for example, to store the revision history of pages in a wiki.) The inconvenient truth is that the old revisions literally are just _cached_ -- they are periodically thrown away when the database is compacted, and they're never replicated (q.v.). They're not there to use in your data model, they're there to help with concurrency and resolving conflicts during replication, a topic I'll get to later.
+This is a very misunderstood feature: it does _not_ mean that Couchbase Lite is a real version control system, nor that you can safely take advantage of this feature in your application (for example, to store the revision history of pages in a wiki.) The inconvenient truth is that the old revisions literally are just _cached_ -- they are periodically thrown away when the database is compacted, and they're never replicated (q.v.). They're not there to use in your data model, they're there to help with concurrency and resolving conflicts during replication, a topic I'll get to later.
 
 ## Views And Queries
 
-Querying is probably the hardest thing about TouchDB for SQL jockeys to get used to. In SQL you use a complex query language to specify exactly what data you want, then run the query and get back the data. In TouchDB it's more of a two-stage process, based on a popular technique called "[map/reduce][MAPREDUCE]". 
+Querying is probably the hardest thing about Couchbase Lite for SQL jockeys to get used to. In SQL you use a complex query language to specify exactly what data you want, then run the query and get back the data. In Couchbase Lite it's more of a two-stage process, based on a popular technique called "[map/reduce][MAPREDUCE]". 
 
 First you define a **view** that uses a _map function_ to extract information out of every document. The map function is written in the same language as your app -- most likely Objective-C or Java -- so it's very flexible. The result of applying the map function to the database is an ordered set of key/value pairs -- for example, a map function might grind through an address-book database and produce a set of mappings from names to phone numbers. The view's output is stored persistently in the database and updated incrementally as documents change. It's very much like the type of index a SQL database creates internally to optimize queries.
 
@@ -60,11 +60,11 @@ The second step is querying the view to get actual data. You give a range of key
 
 Remember: a view is not a _query_, it's an _index_. Views are persistent, and need to be updated (incrementally) whenever documents change, so having large numbers of them can be expensive. Instead, it's better to have a smaller number of views that can be queried in interesting ways.
 
-[Note: One difference from CouchDB is that CouchDB map/reduce functions are written in JavaScript, or sometimes in Erlang, and their source code is stored in a "design document" in the database. TouchDB doesn't include an interpreter, so it instead uses native functions, which of course don't make sense to store in the database itself.]
+[Note: One difference from CouchDB is that CouchDB map/reduce functions are written in JavaScript, or sometimes in Erlang, and their source code is stored in a "design document" in the database. Couchbase Lite doesn't include an interpreter, so it instead uses native functions, which of course don't make sense to store in the database itself.]
 
 ## The Changes Feed
 
-TouchDB provides a mechanism to track changes to a database. It's based on _sequence numbers_, which are consecutive serial numbers assigned to document updates. The database's **changes feed** is a query that returns metadata about all document updates that have occurred since a given sequence number. The client can then remember the latest sequence number reported in the feed, and the next time it fetches the feed it passes in that sequence number so it can get only the new changes. (There's also a mechanism to leave the feed running and be notified of all new changes in real time.)
+Couchbase Lite provides a mechanism to track changes to a database. It's based on _sequence numbers_, which are consecutive serial numbers assigned to document updates. The database's **changes feed** is a query that returns metadata about all document updates that have occurred since a given sequence number. The client can then remember the latest sequence number reported in the feed, and the next time it fetches the feed it passes in that sequence number so it can get only the new changes. (There's also a mechanism to leave the feed running and be notified of all new changes in real time.)
 
 ## Replication
 
@@ -78,18 +78,18 @@ Although any one replication involves only two databases, it's possible to set u
 
 ### Conflicts
 
-One important aspect of replication is the way it deals with conflicts. A database prevents local conflicts in a document by using multiversion concurrency control: an attempt to add a conflicting change to a document is rejected. However, there's no way to enforce this across multiple independent databases on different servers and devices. (Well, there are ways, but they involve distributed locking, which scales very poorly and doesn't support offline clients at all.) The result is that the same document (as identified by its ID) can be updated with different data on different instances of TouchDB or CouchDB. The conflict probably won't be detected until one database replicates to the other. What happens then? It's too late to prevent the conflict. And TouchDB itself doesn't know how to reconcile it by merging the two documents together; that requires knowledge of the application schema. What it does instead is simply keep both revisions, and leave it up to the application to review them and merge them together later.
+One important aspect of replication is the way it deals with conflicts. A database prevents local conflicts in a document by using multiversion concurrency control: an attempt to add a conflicting change to a document is rejected. However, there's no way to enforce this across multiple independent databases on different servers and devices. (Well, there are ways, but they involve distributed locking, which scales very poorly and doesn't support offline clients at all.) The result is that the same document (as identified by its ID) can be updated with different data on different instances of Couchbase Lite or CouchDB. The conflict probably won't be detected until one database replicates to the other. What happens then? It's too late to prevent the conflict. And Couchbase Lite itself doesn't know how to reconcile it by merging the two documents together; that requires knowledge of the application schema. What it does instead is simply keep both revisions, and leave it up to the application to review them and merge them together later.
 
-It's actually not obvious that both revisions are present; when the app GETs a document by its ID, it would be confusing if it got two copies! Instead, TouchDB somewhat arbitrarily chooses one revision as the "winner" (it's the one whose revision ID is lexicographically higher) and treats that one as the document's default value. However, there are API calls to detect the conflict state and to fetch the document's revision tree, which really is a tree now that it's branched. The application can then fetch the "losing" revision by its revision ID, compare the two, and then update the document with the appropriate merged contents, resolving the conflict.
+It's actually not obvious that both revisions are present; when the app GETs a document by its ID, it would be confusing if it got two copies! Instead, Couchbase Lite somewhat arbitrarily chooses one revision as the "winner" (it's the one whose revision ID is lexicographically higher) and treats that one as the document's default value. However, there are API calls to detect the conflict state and to fetch the document's revision tree, which really is a tree now that it's branched. The application can then fetch the "losing" revision by its revision ID, compare the two, and then update the document with the appropriate merged contents, resolving the conflict.
 
 ## More Information
 
-Since TouchDB's data model, to the extent described above, is identical to CouchDB's, you can learn more about it by reading about CouchDB. Two books I can recommend are:
+Since Couchbase Lite's data model, to the extent described above, is identical to CouchDB's, you can learn more about it by reading about CouchDB. Two books I can recommend are:
 
 * [_CouchDB: The Definitive Guide_][GUIDE], which is available in book form from O'Reilly or online for free
 * [_Getting Started With CouchDB_][GETTINGSTARTED], available from O'Reilly.
 
-**NEXT: [[The REST API|Guide:-REST]]**
+**NEXT: [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]**
 
 
 [TOUCHDB]: http://touchdb.org
@@ -102,10 +102,8 @@ Since TouchDB's data model, to the extent described above, is identical to Couch
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/TouchDB-iOS/downloads
-[CC]: https://github.com/couchbaselabs/CouchCocoa
-[BUILDING]: https://github.com/couchbaselabs/TouchDB-iOS/wiki/Building-TouchDB
-[COUCHCOCOA_API]: http://labs.couchbase.com/CouchCocoa/docs/
-[COUCHDOCUMENT]: http://labs.couchbase.com/CouchCocoa/docs/interfaceCouchDocument.html
-[RESTRESOURCE_API]: http://labs.couchbase.com/CouchCocoa/docs/interfaceRESTResource.html
+[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase Lite
+[CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
+[CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do

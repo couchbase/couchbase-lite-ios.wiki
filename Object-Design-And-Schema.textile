@@ -1,8 +1,8 @@
-These are the primary classes and SQL tables used by TouchDB. I'm describing them in language-neutral terms since I expect there to be multiple implementations.
+These are the primary classes and SQL tables used by Couchbase Lite. I'm describing them in language-neutral terms since I expect there to be multiple implementations.
 
 h2. Database
 
-The heart of TouchDB is the *Database* class. On -disk- flash, it consists of a SQLite database file and an associated directory containing attachments. In memory it has:
+The heart of Couchbase Lite is the *Database* class. On -disk- flash, it consists of a SQLite database file and an associated directory containing attachments. In memory it has:
 
 * a database connection handle
 * a set of View objects representing rows in the Views table
@@ -101,7 +101,7 @@ h2. View
 
 The *View* class is closely tied to the Database. It's just broken out to give each view a place to store transient data (most importantly the map function pointer) and to make the API and implementation a bit clearer. Each View instance is associated with a row in the "views" table.
 
-Instead of keeping a separate B-tree index for every view, TouchDB has a single "maps" table. It contains a row for every key/value pair that was emitted by a map function of any view. There is no storage of intermediate results from the reduce function, though (at least not yet.)
+Instead of keeping a separate B-tree index for every view, Couchbase Lite has a single "maps" table. It contains a row for every key/value pair that was emitted by a map function of any view. There is no storage of intermediate results from the reduce function, though (at least not yet.)
 
 Before a query, the View object compares its saved last_sequence value against the highest sequence number in the 'revs' table. If they don't match, it needs to rebuild the index. To do this it first deletes map rows emitted by obsolete revisions (ones that appear as 'parent' values in revs added since last_sequence). Then it iterates over every rev since last_sequence, calls the map function on it, and adds any emitted key/value pairs to 'maps'. Finally it updates its last_sequence.
 
@@ -119,7 +119,7 @@ The *DatabaseManager* object is fairly simple -- it represents the collection of
 
 h2. Server
 
-The *Server* sits atop a DatabaseManager and provides thread-safety. It creates a single background thread for TouchDB to run on, and its public API lets the client submit tasks that are queued to run one at a time on that background thread. (In the Objective-C implementation these are given as blocks.)
+The *Server* sits atop a DatabaseManager and provides thread-safety. It creates a single background thread for Couchbase Lite to run on, and its public API lets the client submit tasks that are queued to run one at a time on that background thread. (In the Objective-C implementation these are given as blocks.)
 
 h2. Replicator
 
@@ -137,7 +137,7 @@ h2. Router
 
 *Router* implements the REST API. An instance is responsible for handling a single request -- it's given the details of an HTTP request as a platform-specific object (e.g. a Cocoa NSURLRequest), interprets the method and path to determine what operation to perform, and then calls a method to perform that operation. The end result is a Response object containing the HTTP status code, headers and body.
 
-Router doesn't implement an HTTP server. It's more like a servlet, taking a pre-parsed request and interpreting it. There are platform-specific higher layers (such as `TDURLConnection` for Cocoa) that glue Router instances into HTTP infrastructure.
+Router doesn't implement an HTTP server. It's more like a servlet, taking a pre-parsed request and interpreting it. There are platform-specific higher layers (such as `CBLURLProtocol` for Cocoa) that glue Router instances into HTTP infrastructure.
 
 h2. Revision
 

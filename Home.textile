@@ -1,20 +1,18 @@
 h2. Theory
 
- * [[Why TouchDB?]]
+ * [[Why Couchbase Lite?]]
 
- * [[TouchDB vs iCloud]]
+ * [[Couchbase Lite vs iCloud]]
 
  * [[FAQ]]
 
- * [[TouchDB In The Wild]] — a list of shipping apps
+ * [[Couchbase Lite In The Wild]] — a list of shipping apps
 
 h2. Practice
 
- * [[The Guide To TouchDB|Guide:-Introduction]] — _**NEW!** Comprehensive guide, in progress!_
+ * [[The Guide To Couchbase Lite|Guide:-Introduction]] — _**NEW!** Comprehensive guide!_
 
- * [[Building TouchDB]]
-
- * [[Using TouchDB]]
+ * [[Building Couchbase Lite]]
 
  * [[Authentication For Sync|Authentication]]
 
@@ -24,11 +22,11 @@ h2. Practice
 
  * [[Enabling Logging|Logging]]
 
- * [[Tools For Working With TouchDB|Tools-for-TouchDB]]
+ * [[Tools For Working With Couchbase Lite|Tools-for-Couchbase-Lite]]
 
  * [[Diagnosing Exceptions]]
 
-h2. Developing TouchDB
+h2. Developing Couchbase Lite
 
  * [[Internal Object Design And Schema|Object-Design-And-Schema]]
 

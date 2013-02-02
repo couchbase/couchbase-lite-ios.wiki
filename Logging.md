@@ -1,8 +1,8 @@
-There's a fair bit of logging in TouchDB that can be enabled for troubleshooting purposes. Serious/unexpected problems will always be logged with a message starting "WARNING:", but less serious logs need to be enabled using user-defaults or command-line arguments.
+There's a fair bit of logging in Couchbase Lite that can be enabled for troubleshooting purposes. Serious/unexpected problems will always be logged with a message starting "WARNING:", but less serious logs need to be enabled using user-defaults or command-line arguments.
 
 ## The Logging API ##
 
-TouchDB uses the logging API from my MYUtilities library. There's a `Log(@"...")` function that's used just like `NSLog`. It produces no output by default, but there's a master switch to turn it on (the boolean user default also called `Log`.) 
+Couchbase Lite uses the logging API from my MYUtilities library. There's a `Log(@"...")` function that's used just like `NSLog`. It produces no output by default, but there's a master switch to turn it on (the boolean user default also called `Log`.) 
 
 Beyond that, the `LogTo(Channel, @"...")` function will log to an arbitrary named "channel". Channels are off by default but are individually enabled by user defaults, so for instance the default `LogFoo` turns on the `Foo` channel. (But only if the master log switch is enabled too.)
 
@@ -24,11 +24,11 @@ Enabling "channels" works the same way. Add another argument item whose value is
 
 ## Useful Logging Channels ##
 
-Most of TouchDB's logging goes to specific channels. Here are some useful ones to turn on:
+Most of Couchbase Lite's logging goes to specific channels. Here are some useful ones to turn on:
 
- * **TDRouter** -- Logs info about the 'touchdb:' URL requests being handled, i.e. the REST API your app is calling.
  * **Sync** -- High-level status of sync/replication.
  * **SyncVerbose** -- More detailed info about sync/replication.
  * **RemoteRequest** -- The individual HTTP requests the replicator sends to the remote server.
  * **View** -- View indexing and queries.
  * **ChangeTracker** -- The `_changes` feed listener.
+ * **CBLRouter** -- If using the REST API, this logs info about the URL requests being handled.
