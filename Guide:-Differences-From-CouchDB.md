@@ -15,7 +15,6 @@ This section is only for those who are already familiar with CouchDB and want to
 **Embedded, not server.** CouchDB is a server, running in a separate process and taking requests over TCP sockets. Couchbase Lite is a library linked into an app, running as a thread and taking requests by inter-thread messaging. (It _looks_ as though the requests go through HTTP connections, but that's a convenient fiction for compatibility; there are no sockets involved.) There is an add-on listener library you can use to enable Couchbase Lite to accept requests over a socket, but it's intended for P2P replication, not really for external clients.
 
 
-[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -25,7 +24,7 @@ This section is only for those who are already familiar with CouchDB and want to
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
 [BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html

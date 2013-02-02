@@ -142,7 +142,6 @@ The same complications about conflicts apply. You won't get a conflict if someon
 
 
 
-[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -152,7 +151,7 @@ The same complications about conflicts apply. You won't get a conflict if someon
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
 [BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html

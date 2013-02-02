@@ -254,7 +254,6 @@ In either case, once a conflict is detected, you resolve it by deleting the revi
 **NEXT: [[Model Objects|Guide:-Models]]**
 
 
-[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -264,7 +263,7 @@ In either case, once a conflict is detected, you resolve it by deleting the revi
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
 [BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html

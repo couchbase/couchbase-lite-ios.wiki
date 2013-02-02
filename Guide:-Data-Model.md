@@ -92,7 +92,6 @@ Since Couchbase Lite's data model, to the extent described above, is identical t
 **NEXT: [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]**
 
 
-[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -102,8 +101,8 @@ Since Couchbase Lite's data model, to the extent described above, is identical t
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
-[BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase Lite
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
+[BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do

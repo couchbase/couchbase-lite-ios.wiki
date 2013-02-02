@@ -2,7 +2,7 @@
 
 by [Jens Alfke](mailto:jens@couchbase.com)
 
-This is a standalone introduction to **[Couchbase Lite][TOUCHDB]**, an embeddable NoSQL database library that's compatible with [Apache CouchDB][COUCHDB]. It doesn't assume any familiarity with CouchDB, just knowledge of writing apps for your platform (iOS or Android). Those who _are_ familiar with CouchdB will want to read section 4, which covers how Couchbase Lite is different.
+This is a standalone introduction to **[Couchbase Lite][COUCHBASE_LITE]**, an embeddable NoSQL database library that's compatible with [Apache CouchDB][COUCHDB]. It doesn't assume any familiarity with CouchDB, just knowledge of writing apps for your platform (iOS or Android). Those who _are_ familiar with CouchdB will want to read section 4, which covers how Couchbase Lite is different.
 
 # Table Of Contents
 
@@ -32,7 +32,7 @@ Couchbase Lite is a lightweight database library, ready to be linked into mobile
 **NEXT: [[Couchbase Lite's Data Model|Guide:-Data-Model]]**
 
 
-[TOUCHDB]: http://touchdb.org
+[COUCHBASE_LITE]: https://github.com/couchbase/couchbase-lite-ios
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -42,7 +42,7 @@ Couchbase Lite is a lightweight database library, ready to be linked into mobile
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
 [BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html

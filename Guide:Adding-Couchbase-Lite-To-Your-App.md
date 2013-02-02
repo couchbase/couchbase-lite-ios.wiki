@@ -6,12 +6,6 @@ Assuming you're ready to start using Couchbase Lite, here's how to get started.
 
 ## iOS or Mac OS
 
-### Starting a new project? Just use Hello Couchbase Lite!
-
-If you're starting a new iOS project, **the fastest way to get going with Couchbase Lite is to download [Hello Couchbase Lite][HELLO]**, a complete Xcode project folder already configured with Couchbase Lite and CouchCocoa and some stub app code that creates a database. All you'll need to do is unzip it, open the project, and start coding; you can skip everything else on this page.
-
-If you want to add Couchbase Lite to an existing project, though, read on ...
-
 ### Adding the frameworks
 
  1. Obtain the `CouchbaseLite.framework`:
@@ -62,7 +56,6 @@ Then add the following to the `applicationDidFinishLaunching` method:
 
 
 
-[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -72,9 +65,8 @@ Then add the following to the `applicationDidFinishLaunching` method:
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
 [BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do
-[HELLO]: https://github.com/downloads/couchbaselabs/couchbase-lite-ios/HelloTouchDB_iOS.zip

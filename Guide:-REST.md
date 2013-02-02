@@ -18,7 +18,9 @@ The code that handles this API isn't in the core Couchbase Lite library, for siz
 
 Once you've done this, you can call the method `-internalURL` on the top-level `CBLManager` instance, or on any `CBLDatabase` instance, to get its equivalent URL. You can then derive other entities' URLs relative to it and send them requests.
 
-One interesting difference from CouchDB is at the very top level of the URLs: the scheme itself. CouchDB of course uses the `http:` or `https:` schemes. Couchbase Lite doesn't communicate with your app over TCP sockets because it's already built into the app; instead it fakes it by registering a custom `cbl:` scheme. As long as your app uses the platform-standard URL access API (`NSURLConnection` on iOS or Mac OS), it can make HTTP request using this scheme instead of `http:` and they'll be routed directly to the Couchbase Lite thread. However if you make HTTP requests from WebKit (such as from a PhoneGap app) WebKit will only include the message body if you use a standard `http:` or `https:` scheme. In this case you can use a URL with a standard scheme and a host name ending with `.touchdb.` for Couchbase Lite to handle it.
+One interesting difference from CouchDB is at the very top level of the URLs: the scheme itself. CouchDB of course uses the `http:` or `https:` schemes. Couchbase Lite doesn't communicate with your app over TCP sockets because it's already built into the app; instead it fakes it by registering a fake hostname (which ends with `.cblite.`). As long as your app uses the platform-standard URL access API (`NSURLConnection` on iOS or Mac OS), it can make HTTP requests using this fake hostname and they'll be routed directly to the Couchbase Lite thread.
+
+You don't need to know the details of the hostname, and shouldn't hardcode it as it might change (and has changed twice already!) Instead, the `internalURL` property of a `CBLDatabase` or the `CBLManager` gives you the URL to use.
 
 ## Serving The REST API
 
@@ -28,14 +30,17 @@ If you want external clients to be able to connect to the REST API, to enable pe
     
     CBLManager* manager = [CBLManager sharedInstance];
     _listener = [[CBLListener alloc] initWithManager: manager port: 0];
+    _listener.readOnly = YES;  // Do this to prevent writes to your databases
+    _listener.passwords = @{@"naomi": @"letmein"};
     BOOL ok = [_listener start];
     UInt16 actualPort = _listener.port;  // the actual TCP port it's listening on
+
+Congratulations, you're now running a real live HTTP server. Other devices can connect to it and replicate with your databases. You will definitely want to lock this down to prevent anything malicious from reading or changing your app's data! Note how the above snippet makes the listener read-only, so remote clients can only pull from, not push to, your databases; it then sets a username and password, which implicitly disables anonymous access.
 
 **NEXT: [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]**
 
 
 
-[TOUCHDB]: http://touchdb.org
 [COUCHDB]: http://couchdb.apache.org
 [SQLITE]: http://sqlite.org
 [UUID]: http://en.wikipedia.org/wiki/Uuid
@@ -45,7 +50,7 @@ If you want external clients to be able to connect to the REST API, to enable pe
 [WEBDAV]: http://en.wikipedia.org/wiki/Webdav
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
-[RELEASES_IOS]: https://github.com/couchbaselabs/couchbase-lite-ios/downloads
+[RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
 [BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html
