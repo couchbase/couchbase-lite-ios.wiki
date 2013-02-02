@@ -8,7 +8,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[ShoppinPal](http://itunes.apple.com/us/app/shoppinpal/id543049685?mt=8)** by Fermyon Inc.
 * **[RESTify](http://itunes.apple.com/us/app/restify/id558087962?mt=8)** by Agilis Mobility LLC.
 * **[RESTify PRO](http://itunes.apple.com/us/app/restify-pro/id566893037?mt=8)** by Agilis Mobility LLC.
-* **[Timebox](http://timeboxapp.com/)** by Pepper Networks LLC.
+* **[Timebox](http://timeboxapp.com/)** personal history archive by Pepper Networks LLC.
 * **[Tiberius](http://tiberiuslog.com/)** personal logging by Innoveghtive Inc.
 * **[Trigram Mobile](http://itunes.apple.com/us/app/trigram-mobile/id565019355?mt=8)** Medical app by Trigram Technology LLC
 * **[ZESA-C](http://www.zerres.com/)** Enterprise sales application by W. Zerres GmbH & Co. KG
