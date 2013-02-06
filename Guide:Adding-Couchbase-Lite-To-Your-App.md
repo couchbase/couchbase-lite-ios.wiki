@@ -34,7 +34,7 @@ Assuming you're ready to start using Couchbase Lite, here's how to get started.
 
 Now you're ready to write code. The first step is to initialize Couchbase Lite, probably in your application delegate's `applicationDidFinishLaunching` method. First add the necessary import directive:
 
-    #import <CouchCocoa/CouchCocoa.h>
+    #import <CouchbaseLite/CouchbaseLite.h>
 
 Then add the following to the `applicationDidFinishLaunching` method:
 

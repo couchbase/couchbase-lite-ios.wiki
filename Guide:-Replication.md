@@ -120,7 +120,7 @@ This function can then be plugged into a push replication by name:
 
 Filter functions can be made more general-purpose by taking parameters. For example, a filter could pass documents whose `"owner"` property has a particular value, allowing the user name to be specified by the replication. That way there doesn't have to be a separate filter for every user.
 
-To specify parameters in CouchCocoa, set the `filterParams` property of the replication object. Its value is a dictionary that maps parameter names to values. The dictionary must be JSON-compatible, so the values can be any type allowed by JSON.
+To specify parameters, set the `filterParams` property of the replication object. Its value is a dictionary that maps parameter names to values. The dictionary must be JSON-compatible, so the values can be any type allowed by JSON.
 
 CouchDB-based filter functions access the parameters through the HTTP request object (the `query` property of the `req` argument to the function).
 
