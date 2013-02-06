@@ -12,6 +12,8 @@ h2. Practice
 
  * [[The Guide To Couchbase Lite|Guide:-Introduction]] — _**NEW!** Comprehensive guide!_
 
+ * [API Documentation](http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html)
+
  * [[Building Couchbase Lite]]
 
  * [[Authentication For Sync|Authentication]]
