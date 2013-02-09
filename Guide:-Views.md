@@ -31,7 +31,7 @@ To query an existing view, we get a `CBLQuery` object for it. The built-in `_all
 
 	CBLQuery* query = database.getAllDocuments;
 
-Before running the query, we can customize it. This is much like the SQL `SELECT` statement's `ORDER BY`, `OFFSET` and `LIMIT` clauses. Let's say we want the ten documents with the highest keys:
+This creates a new query object. Before running the query, we can customize it -- this is much like the SQL `SELECT` statement's `ORDER BY`, `OFFSET` and `LIMIT` clauses. Let's say we want the ten documents with the highest keys:
 
 	query.limit = 10;
 	query.descending = YES;
@@ -43,20 +43,21 @@ Now we can iterate over the results:
 		NSLog(@"Doc ID = %@", row.key);
 	}
 
-`query.rows` returns an NSEnumerator that can be used with a `for...in` loop to iterate over the results. Each result is a `CBLQueryRow` object -- you might expect it to be a CBLDocument, but the key/value pairs emitted in views don't necessarily correspond one-to-one to documents, so a document might be present multiple times under different keys. If you want the document that emitted a row, you can get it from its `document` property.
+`query.rows` evaluates the query and returns an NSEnumerator that can be used with a `for...in` loop to iterate over the results. Each result is a `CBLQueryRow` object -- you might expect it to be a CBLDocument, but the key/value pairs emitted in views don't necessarily correspond one-to-one to documents, so a document might be present multiple times under different keys. If you want the document that emitted a row, you can get it from its `document` property.
 
 ## Creating A View
 
 Now let's turn to views in general. The first part is creating the view by defining its map (and optionally reduce) function. Here's how the Grocery Sync example app sets up its by-date view:
 
-    [database defineViewNamed: @"byDate" mapBlock: MAPBLOCK({
+    CBLView* view = [db viewNamed: @"byDate"];
+    [view setMapBlock: MAPBLOCK({
         id date = [doc objectForKey: @"created_at"];
         if (date) emit(date, doc);
     }) version: @"1.0"];
 
 The name of the view is arbitrary, but you'll need to use it later on when querying the view. The interesting part here is that `MAPBLOCK` expression, which is a block defining the map function. Note that if you get an error about "too many arguments provided to function-like macro invocation" this doesn't mean you are evil, it just means the preprocess is confused. Try putting parenthesis around the expression with commas in it. `MAPBLOCK` is just a preprocessor macro to simply the declaration of the block; here's what the block looks like without it:
 
-	^(NSDictionary* doc, void (^emit)(id key, id value)) {
+    ^(NSDictionary* doc, void (^emit)(id key, id value)) {
         id date = [doc objectForKey: @"created_at"];
         if (date) emit(date, doc);
     }
@@ -64,7 +65,7 @@ The name of the view is arbitrary, but you'll need to use it later on when query
 This is a block that takes two parameters:
 
  * An NSDictionary -- this is the contents of the document being indexed.
- * A function called `emit` that takes parameters `key` and `value`. This is the function your code calls to emit a key/value pair into the view's index.
+ * A function (well, a block) called `emit` that takes parameters `key` and `value`. This is the function your code calls to emit a key/value pair into the view's index.
  
 Once you get that, the example map block is pretty straightforward: it looks for a `created_at` property in the document, and if it's present it emits it as the key, with the entire document contents as the value. (Emitting the document as the value is fairly common; it makes it slightly faster to read the document at query time, at the expense of some disk space.)
 
@@ -76,11 +77,11 @@ IMPORTANT: The view index itself is persistent, but the `defineViewNamed:version
 
 ## Querying The View
 
-Now that we've created the view, querying it is very much like querying `_all_docs`, except that we get the `CBLQuery` object from the design document not the database:
+Now that we've created the view, querying it is very much like querying `_all_docs`, except that we get the `CBLQuery` object from the view not the database:
 
-    CBLQuery* query = [database queryViewNamed: @"byDate"];
+    CBLQuery* query = [[db viewNamed: @"byDate"] query];
 
-Every call to `queryViewNamed:` creates a new CBLQuery object, ready for you to customize -- there are a number of properties you can set to specify key ranges, ordering, etc, as described later in the "View and Query Design" section. Then you run the query exactly as described above under "Getting All Documents".
+Every call to `query` creates a new CBLQuery object, ready for you to customize -- there are a number of properties you can set to specify key ranges, ordering, etc, as described later in the "View and Query Design" section. Then you run the query (i.e. start enumerating its `rows` property) exactly as described above under "Getting All Documents".
 
 ## Updating Queries
 
