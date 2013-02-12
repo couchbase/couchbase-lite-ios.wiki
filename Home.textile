@@ -28,6 +28,14 @@ h2. Practice
 
  * [[Diagnosing Exceptions]]
 
+h2. Demo Apps
+
+ * "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo -- The classic demo, a syncable shopping list for iOS. Shows how to display documents in a table view and how to configure replication.
+
+ * "Tunes":https://github.com/couchbaselabs/tunes-demo-mac -- An iTunes library browser for Mac OS. Shows how to use grouping and reduce functions to drill down into hierarchically-structured data.
+
+ * "TouchWiki":https://github.com/couchbaselabs/TouchWiki-iOS -- A wiki client for iOS. A larger demo that shows how to model documents as Objective-C classes, how to save local drafts of changes, and has a fairly sophisticated replication UI.
+
 h2. Developing Couchbase Lite
 
  * [[Internal Object Design And Schema|Object-Design-And-Schema]]
