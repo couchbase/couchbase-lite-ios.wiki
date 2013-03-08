@@ -13,7 +13,7 @@ Replication is conceptually simple — "Take everything that's changed in databa
 
 ## Creating A Replication
 
-Replications are represented by `CouchReplication` objects. You get them by asking the local `CBLDatabase`, calling `replicationFromDatabaseAtURL:` or `replicationToDatabaseAtURL:`. Or you can get a bulk discount by calling `replicateWithURL:` to set up a bidirectional replication:
+Replications are represented by `CBLReplication` objects. You get them by asking the local `CBLDatabase`, calling `replicationFromDatabaseAtURL:` or `replicationToDatabaseAtURL:`. Or you can get a bulk discount by calling `replicateWithURL:` to set up a bidirectional replication:
 
     NSArray* repls = [self.database replicateWithURL: newRemoteURL exclusively: YES];
     self.pull = [repls objectAtIndex: 0];
