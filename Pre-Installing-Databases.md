@@ -35,6 +35,8 @@ Add these to your Xcode project. If you're adding the attachments folder, make s
 ### Install The Database
 
 When your app launches, after creating a `CouchDatabase` instance for its database, it should check whether the database exists. If not, it should copy it from the app bundle. The code looks like this:
+
+    
     CBLManager* dbManager = [[CBLManager sharedInstance] init];
     CBLDatabase* database = [dbManager databaseNamed: @"Catalog" 
                                                error: &error];
@@ -52,3 +54,4 @@ When your app launches, after creating a `CouchDatabase` instance for its databa
                                                    error: &error];
         NSAssert(database, @"Failed to open database");
     }
+    
