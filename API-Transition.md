@@ -119,7 +119,8 @@ You no longer call `-create` or `-ensureCreated` on a database object. Instead, 
     database = [[CBLManager sharedInstance] createDatabaseNamed: @"grocery-sync"
                                                           error: &error];
 
-Like `-ensureCreated:`, this call succeeds even if the database already exists.
+Like `-ensureCreated:`, this call succeeds even if the database already exists.  
+Also please note that unlike CouchDatabase, CBLDatabase is not subclassable anymore. You should prefer using delegation instead of inheritance.
 
 ### Replications
 
