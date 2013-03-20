@@ -16,6 +16,8 @@ h2. Practice
 
  * [[Building Couchbase Lite]]
 
+ * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
+
  * [[Authentication For Sync|Authentication]]
 
  * [[JavaScript Views]]
