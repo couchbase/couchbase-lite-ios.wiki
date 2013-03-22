@@ -18,6 +18,8 @@ h2. Practice
 
  * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
 
+ * [[Asynchronous Operations]]
+
  * [[Authentication For Sync|Authentication]]
 
  * [[JavaScript Views]]
