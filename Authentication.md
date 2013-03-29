@@ -32,6 +32,8 @@ If you need to figure out the actual realm string for the server, you can use â€
     HTTP/1.1 401 Unauthorized
     WWW-Authenticate: Basic realm="administrator"
 
+If you try this and the server isn't returning a WWW-Authenticate header, you'll need to change the CouchDB configuration to enable it. This includes specifying the value of that header, which means you get to make up any realm value you want. In the CouchDB configuration (text file or Futon web UI) add a key named `WWW-Authenticate` to the `[httpd]` section. Give it the value `Basic realm="administrator"`, where you can optionally change `administrator` to any other realm value you want.
+
 ## Hardcoding
 
 As an alternative to the above, you can hardcode the username and password into the URL of the remote database, using the standard syntax. In the same situation as the above example, the URL to specify would be
