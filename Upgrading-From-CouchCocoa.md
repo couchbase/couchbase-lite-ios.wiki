@@ -1,4 +1,4 @@
-The [public-api](https://github.com/couchbaselabs/couchbase-lite-ios/commits/public-api) branch of Couchbase Lite is a newer version that includes its own public API. In this version you no longer need the CouchCocoa framework. This has a number of benefits:
+The Couchbase Lite framework includes its own public Objective-C API, so your app no longer needs the CouchCocoa framework. This has a number of benefits:
 
 * Smaller code (this will probably shave about 300kbytes off your app!)
 * Better performance (avoids lots of conversions to/from JSON and going through internal NSURLConnections)
