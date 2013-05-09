@@ -12,7 +12,7 @@ Assuming you're ready to start using Couchbase Lite, here's how to get started.
    1. Download the [latest release][RELEASES_IOS].
    2. Move the downloaded `Couchbase Lite` folder wherever you'd like to keep it.
    3. Open the subfolder for your platform — iOS or Mac OS.
- 2. Drag `CouchbaseLite.framework` from that subfolder into the file list of your app's project window. (I recommend adding it to the "Frameworks" group, but it's not necessary.)
+ 2. Drag the `CouchbaseLite.framework` folder from that subfolder into the file list of your app's project window. (I recommend adding it to the "Frameworks" group, but it's not necessary.)
  3. In the window that appears, make sure the checkbox next to your app's target is checked.
  5. For an **iOS** target:
    1. Go to the "Build Settings" tab of your app target's settings.
