@@ -132,7 +132,7 @@ Deleting documents can be tricky in the context of filtered replications.  For e
 
 When one of these documents is deleted, it will not get sync'd in the pull replication!  Since the filter function will look for a document with a specific `worker_id`, and the deleted document won't contain any `worker_id`, it will fail the filter function and therefore not be sync'd.  
 
-This can be fixed by deleting documents in a different way.  Since a document is considered deleted as long as it has the special `_deleted` field, it is possible to delete the document while still retaining the `worker_id` field.  Instead of using the DELETE verb, you will instead want to use the PUT verb.  You will definitely need to set the `_deleted` field, in order for the document to be considered deleted.  You can then either retain the field(s) that you need for filtered replication, like the `workder_id` field, or you can retain all of the fields in the original document.
+This can be fixed by deleting documents in a different way.  Since a document is considered deleted as long as it has the special `_deleted` field, it is possible to delete the document while still retaining the `worker_id` field.  Instead of using the DELETE verb, you will instead want to use the PUT verb.  You will definitely need to set the `_deleted` field, in order for the document to be considered deleted.  You can then either retain the field(s) that you need for filtered replication, like the `worker_id` field, or you can retain all of the fields in the original document.
 
 ## Authentication
 
