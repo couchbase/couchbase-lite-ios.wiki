@@ -66,7 +66,7 @@ Then add the following to the `applicationDidFinishLaunching` method:
 [MAPREDUCE]: http://en.wikipedia.org/wiki/MapReduce
 [RESTAPI]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
 [RELEASES_IOS]: http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/
-[BUILDING]: https://github.com/couchbaselabs/couchbase-lite-ios/wiki/Building-Couchbase-Lite
+[BUILDING]: https://github.com/couchbase/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [CBL_API]: http://couchbase.github.com/couchbase-lite-ios/docs/html/
 [CBLDOCUMENT]: http://couchbase.github.com/couchbase-lite-ios/docs/html/interfaceCBLDocument.html
 [GETTINGSTARTED]: http://shop.oreilly.com/product/0636920020837.do
