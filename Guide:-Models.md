@@ -69,15 +69,33 @@ Finally, call `deleteDocument` to delete:
 
 ## More About Property Types
 
-The automatic mapping from Objective-C types to JSON document properties is very useful, but it has some details and limitations you should be aware of.
+The automatic mapping from Objective-C types to JSON document properties is very useful, but it has some details and limitations you should be aware of:
 
 * **JSON types:** Of course all the object types used to represent JSON are supported: NSNumber, NSNull, NSString, NSArray, NSDictionary.
 * **Scalars:** Numeric properties can be declared as ordinary C numeric types like `int` or `double` and CBLModel will automatically "box" them into NSNumber objects.
-* **bool vs. BOOL:** You should declare boolean properties as type `bool`, not `BOOL`. (The reason is that `bool` is a built-in C type, while `BOOL` is just a typedef for `char`. At runtime it's impossible to tell a `BOOL` value apart from an 8-bit integer, which means CBLModel will store them in JSON as `0` and `1`, not `false` and `true`.)
-* **NSData:** As an extension, you can declare properties of type `NSData`. CBLModel will save such a value by base64-encoding it into a JSON string, and read it by base64-decoding the string.
-* **NSDate:** Similarly, `NSDate`-valued properties are converted to and from JSON strings using the ISO-8601 date format. (Be aware that if you're reading documents generated externally that didn't store dates in ISO-8601, CBLModel won't be able to parse them. You'll have to change the property type to `NSString`, and use an `NSDateFormatter` to do the parsing yourself.)
+* **bool vs. BOOL:** You should declare boolean properties as type `bool`, not `BOOL`. (The reason is that `bool` is a built-in C99 type, while `BOOL` is just a typedef for `char`. At runtime it's impossible to tell a `BOOL` value apart from an 8-bit integer, which means CBLModel will store them in JSON as `0` and `1`, not `false` and `true`.)
 
-And finally, properties can point to other models...
+There are also some non-JSON-compatible classes you can use, for convenience:
+
+* **NSData:** CBLModel will save an NSData property value by [base64][BASE64]-encoding it into a JSON string, and read it by base64-decoding the string. (Note: This is inefficient and expands the data size by about 50%. If you want to store large data blobs in a document, you should use attachments instead.)
+* **NSDate:** `NSDate`-valued properties are converted to and from JSON strings using the [ISO-8601][ISO8601] date format. (Be aware that if you're reading documents generated externally that didn't store dates in ISO-8601, CBLModel won't be able to parse them. You'll have to change the property type to `NSString`, and use an `NSDateFormatter` to do the parsing yourself.)
+* **NSDecimalNumber:** This is a lesser-known Foundation class used for high-precision representation of decimal numbers, without the roundoff errors of floating-point. It's used primarily for financial data. A property of this type will be stored in JSON as a decimal numeric string.
+* **CBLModel:** That's right, you can have a property that points to another model object: a _relation_ in database terminology. The value stored in the document is the other model's document ID string. (There are a lot of subtleties to this, so it's explored in more detail later on.)
+
+## Typed Array Properties
+
+It's possible to declare the type (class) of the items of an NSArray-valued property. This has three purposes:
+
+1. It enforces that all items of the array have that type. If a document's JSON array contains mismatched or incorrect types, the property value will be `nil` and a warning will be logged. This can help avoid runtime exceptions in your code.
+2. It lets you use supported non-JSON classes in arrays, namely NSData, NSDate and NSDecimalNumber. If you don't specify the item class, the array items will just be NSStrings, just as they are in the JSON.
+3. It lets you have _arrays of other models_, also known as _to-many relationships_. For example, a `Book` model class could have a property `authors` that's an NSArray of `Author` models. (In the document the property value will be a JSON array of document-ID strings.)
+
+To declare the item class of an array property, implement a class method named "_property_ItemClass" that returns the appropriate class object. For example:
+
+```objc
++ (Class) holidaysItemClass {return [NSDate class];}
++ (Class) authorsItemClass {return [Author class];}
+```
 
 ## Relationships Between Models
 
@@ -101,22 +119,6 @@ And in the implementation of `BlogComment` you simply declare the property as `@
 
 Note that the declaration uses `(assign)` instead of the more typical `(retain)`. This is because a relationship to another model doesn't retain it, to avoid creating reference-loops that can lead to memory leaks.
 
-### Relationships To Untitled Documents
-
-There's a slight gotcha with this. To save a model object that has a relationship, the document property has to be updated with the ID of the target document. But by default, documents are created "untitled", with no ID until the first time they're saved. In that case, the target document has to be saved first before you can save the source document that refers to it. This is awkward, and in the worst case leads to chicken-and-egg problems if you have two new documents that each refer to the other. Oops!
-
-The solution to this is to create new documents with an ID. It needs to be unique, though. There are three ways to ensure this:
-
- * Get an ID from the server by calling -[CBLManager generateUUIDs: 1]
- * Create an ID locally by calling `CFUUIDCreate()`
- * Use a pre-existing ID that you know will be unique to the database (for example, an ISBN or employee number)
-
-Once you have the ID, you can create the model like this:
-
-    [MyModel modelForDocument: [db documentWithID: someUniqueID]]
-
-If you instantiate your models like this, you won't have any trouble with saving relationships.
-
 ### Dynamic Subclassing and the CBLModelFactory
 
 So far, if you declare a property's type as being `BlogPost*`, the instantiated object will be a BlogPost. But what if BlogPost has subclasses? In a tumblr-style app, maybe there are different types of posts, like text / image / video, differentiated by the value of a `type` property, and you want these to be instantiated as subclasses like `TextPost`, `ImagePost` and `VideoPost`. How do you tell the property which class to instantiate for which document when the property type doesn't narrow it down to one class?
@@ -134,3 +136,6 @@ uses the factory to decide at runtime which class to instantiate based on the do
 will always create a `BlogPost` object, even if the document's `type` indicates that it should get an `ImagePost` or `VideoPost`, which is probably not what you want.
 
 **NEXT: [[The REST API|Guide:-REST]]**
+
+[ISO8601]: http://www.w3.org/TR/NOTE-datetime
+[BASE64]: https://tools.ietf.org/html/rfc4648
