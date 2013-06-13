@@ -90,7 +90,7 @@ It's possible to declare the type (class) of the items of an NSArray-valued prop
 2. It lets you use supported non-JSON classes in arrays, namely NSData, NSDate and NSDecimalNumber. If you don't specify the item class, the array items will just be NSStrings, just as they are in the JSON.
 3. It lets you have _arrays of other models_, also known as _to-many relationships_. For example, a `Book` model class could have a property `authors` that's an NSArray of `Author` models. (In the document the property value will be a JSON array of document-ID strings.)
 
-To declare the item class of an array property, implement a class method named "_property_ItemClass" that returns the appropriate class object. For example:
+To declare the item class of an array property, implement a class method whose name is of the form "<em>property</em>ItemClass" that returns the appropriate class object. For example:
 
 ```objc
 + (Class) holidaysItemClass {return [NSDate class];}
