@@ -12,7 +12,7 @@ h2. Guidebook
 # [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]
 # [[Working With Documents|Guide:-Documents]]
 # [[Views And Queries|Guide:-Views]]
-# [[Replication|Guide:-Replication]]
+# [[Replication|Guide:-Replication]] (including validation, authentication, conflict resolution)
 # [[Data Models|Guide:-Models]]
 # [[The REST API|Guide:-REST]]
 # [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]
