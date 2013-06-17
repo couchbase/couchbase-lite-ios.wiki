@@ -8,9 +8,19 @@ h2. Theory
 
  * [[Couchbase Lite In The Wild]] — a list of shipping apps
 
-h2. Practice
+h2. Guidebook
 
- * [[The Guide To Couchbase Lite|Guide:-Introduction]] — _**NEW!** Comprehensive guide!_
+ 1. [[Introduction|Guide:-Introduction]]
+ 2. [[Couchbase Lite's Data Model|Guide:-Data-Model]]
+ 3. [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]
+ 4. [[Working With Documents|Guide:-Documents]]
+ 5. [[Views And Queries|Guide:-Views]]
+ 6. [[Replication|Guide:-Replication]]
+ 7. [[Data Models|Guide:-Models]]
+ 8. [[The REST API|Guide:-REST]]
+ 9. [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]
+
+h2. Practice
 
  * "API Documentation":http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html
 
