@@ -89,6 +89,8 @@ Note that the example design block first checks whether the revision is deleted 
 
 But how could you make that check, since it requires looking at the _current_ value of the `completed` property, before the deletion? You can get the currently active revision from the context's `currentRevision` property. This is very useful for enforcing immutable properties, or other restrictions on what changes can be made to a property. (The context also has some convenience methods like `changedKeys` and `disallowChangesTo:` that can be useful for this.)
 
+You can optionally define schema for your documents using the powerful [JSON-Schema](http://json-schema.org) format and have them programmatically validated; see the page on [[Validation With JSON Schema]].
+
 ## Filtered Replications
 
 It's pretty common to want to replicate only a subset of documents, especially when pulling from a huge cloud database down to a limited mobile device. For this purpose, Couchbase Lite (like CouchDB) supports user-defined filter functions in replications. A filter function is registered with a name; it takes a document's contents as a parameter and simply returns true or false to indicate whether it should be replicated.
