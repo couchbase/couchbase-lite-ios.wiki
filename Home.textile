@@ -1,45 +1,33 @@
 h2. Theory
 
  * [[Why Couchbase Lite?]]
-
  * [[Couchbase Lite vs iCloud]]
-
  * [[FAQ]]
-
  * [[Couchbase Lite In The Wild]] — a list of shipping apps
 
 h2. Guidebook
 
- 1. [[Introduction|Guide:-Introduction]]
- 2. [[Couchbase Lite's Data Model|Guide:-Data-Model]]
- 3. [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]
- 4. [[Working With Documents|Guide:-Documents]]
- 5. [[Views And Queries|Guide:-Views]]
- 6. [[Replication|Guide:-Replication]]
- 7. [[Data Models|Guide:-Models]]
- 8. [[The REST API|Guide:-REST]]
- 9. [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]
+# [[Introduction|Guide:-Introduction]]
+# [[Couchbase Lite's Data Model|Guide:-Data-Model]]
+# [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]
+# [[Working With Documents|Guide:-Documents]]
+# [[Views And Queries|Guide:-Views]]
+# [[Replication|Guide:-Replication]]
+# [[Data Models|Guide:-Models]]
+# [[The REST API|Guide:-REST]]
+# [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]
 
 h2. Practice
 
  * "API Documentation":http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html
-
  * [[Building Couchbase Lite]]
-
  * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
-
  * [[Asynchronous Operations]]
-
  * [[Authentication For Sync|Authentication]]
-
  * [[JavaScript Views]]
-
  * [[Pre-Installing Databases]]
-
  * [[Enabling Logging|Logging]]
-
  * [[Tools For Working With Couchbase Lite|Tools-for-Couchbase-Lite]]
-
  * [[Diagnosing Exceptions]]
 
 h2. Demo Apps
@@ -53,9 +41,6 @@ h2. Demo Apps
 h2. Developing Couchbase Lite
 
  * [[Internal Object Design And Schema|Object-Design-And-Schema]]
-
  * [[Replication Algorithm]]
-
  * [[Coding Style]]
-
  * [[How To Run (And Write) Unit Tests|Running-Tests]]
