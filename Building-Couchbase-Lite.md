@@ -12,8 +12,11 @@ If you'd rather be l33t and build it yourself, read on...
 
  1. Use Git to clone the Couchbase Lite repository to your local disk. For example: "`git clone git://github.com/couchbase/couchbase-lite-ios.git`"
  2. In that directory run "`git submodule init`" and then "`git submodule update`". This will clone some external Git repositories into the vendor/ subdirectory.
- 3. Open CouchbaseLite.xcodeproj, and build the "CBL iOS" and/or "CBL Mac" schemes. (Or to build an optimized but less-debuggable version, use the Xcode "Archive" command instead of "Build".)
- 4. You should now have a "CouchbaseLite.framework" in your build output directory. (You can find this directory by looking at the last line of output of the build log in Xcode)
+ 3. Open CouchbaseLite.xcodeproj.
+ 4. Select the "CBL iOS" or "CBL Mac" scheme.
+ 4. The next step depends on whether you want an optimized or a debug build:
+    * For an optimized build, choose "Archive" from the "Product" menu. Then use the Organizer window's Archives tab to find the archive and the `CouchbaseLite.framework` it contains.
+    * For a debug build, choose the "Build" command instead. Finding the framework can be tricky as it's buried deep in the build directory, whose location varies depending on your Xcode preferences. Look at the build log in the log navigator pane and the last line of output should include its path.
 
 In the future you can update to the latest Couchbase Lite by running "`git pull`" in the Couchbase Lite directory, then building the project again.
 
