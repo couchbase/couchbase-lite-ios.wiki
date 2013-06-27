@@ -22,6 +22,7 @@ h2. Practice
  * "API Documentation":http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html
  * [[Building Couchbase Lite]]
  * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
+ * [[Document Design]]
  * [[Asynchronous Operations]]
  * [[Authentication For Sync|Authentication]]
  * [[JavaScript Views]]
