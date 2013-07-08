@@ -2,7 +2,7 @@
 
 # 8. The REST API
 
-Couchbase Lite supports an _optional_ HTTP-based API interface. This API is compatible with Apache CouchDB's and allows access to nearly all TouchDB functionality through HTTP requests. This is useful for a couple of reasons:
+Couchbase Lite supports an _optional_ HTTP-based REST API interface. This API is compatible with Apache CouchDB's and allows access to nearly all TouchDB functionality through HTTP requests. This is useful for a couple of reasons:
 
 1. To support embedded web-apps that access the REST APU through AJAX (these are commonly called "CouchApps"). These can easily be packaged up into native apps using a host like PhoneGap.
 2. To enable apps written in other languages like C#, which have CouchDB APIs available that can communicate with the REST API.
@@ -27,7 +27,7 @@ You don't need to know the details of the hostname, and shouldn't hardcode it as
 If you want external clients to be able to connect to the REST API, to enable peer-to-peer replication, you'll need to instantiate a CBLListener object.
 
     #import <CouchbaseLiteListener/CBLListener.h>
-    
+
     CBLManager* manager = [CBLManager sharedInstance];
     _listener = [[CBLListener alloc] initWithManager: manager port: 0];
     _listener.readOnly = YES;  // Do this to prevent writes to your databases
