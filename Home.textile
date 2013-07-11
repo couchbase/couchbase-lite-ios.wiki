@@ -20,7 +20,6 @@ h2. Guidebook
 h2. Practice
 
  * "API Documentation":http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html
- * [[Building Couchbase Lite]]
  * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
  * [[Document Design]]
  * [[Asynchronous Operations]]
@@ -41,6 +40,7 @@ h2. Demo Apps
 
 h2. Developing Couchbase Lite
 
+ * [[Building Couchbase Lite]]
  * [[Internal Object Design And Schema|Object-Design-And-Schema]]
  * [[Replication Algorithm]]
  * [[Coding Style]]
