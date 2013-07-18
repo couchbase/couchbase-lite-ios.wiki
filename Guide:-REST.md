@@ -4,7 +4,7 @@
 
 Couchbase Lite supports an _optional_ HTTP-based REST API interface. This API is compatible with Apache CouchDB's and allows access to nearly all TouchDB functionality through HTTP requests. This is useful for a couple of reasons:
 
-1. To support embedded web-apps that access the REST APU through AJAX (these are commonly called "CouchApps"). These can easily be packaged up into native apps using a host like PhoneGap.
+1. To support embedded web-apps that access the REST API through AJAX (these are commonly called "CouchApps"). These can easily be packaged up into native apps using a host like PhoneGap.
 2. To enable apps written in other languages like C#, which have CouchDB APIs available that can communicate with the REST API.
 3. To support peer-to-peer replication between apps on two devices, over WiFi.
 
