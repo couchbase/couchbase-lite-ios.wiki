@@ -99,7 +99,7 @@ It's pretty common to want to replicate only a subset of documents, especially w
 
 Filter functions are run on the _source_ database. In a pull, that would be the remote CouchDB server, so that server must have the appropriate filter function. CouchDB filters are written in JavaScript (usually) and stored in design documents. The [API documentation][FILTER_API] on the CouchDB wiki has details. This does mean that if you don't have admin access to the server, you are restricted to the set of already existing filter functions.
 
-To use an existing remote filter function in a pull replication, set the replication's `filter` property to the filter's full name, which which is the design document name, a slash, and then the filter name:
+To use an existing remote filter function in a pull replication, set the replication's `filter` property to the filter's full name, which is the design document name, a slash, and then the filter name:
 
 	pull.filter = @"grocery/sharedItems";
     
