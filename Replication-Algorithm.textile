@@ -2,7 +2,7 @@ by Jens Alfke
 
 h2. Introduction
 
-Couchbase Lite's replication protocol is compatible with CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
+Couchbase Lite's replication protocol is compatible with Apache CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
 
 bq. Note: If you want to follow along, this algorithm is implemented in Couchbase Lite's @CBLReplicator@ and its subclasses @CBLPusher@ and @CBLPuller@ (plus a number of helper classes.)
 

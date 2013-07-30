@@ -2,10 +2,9 @@ It is now possible to write map/reduce functions in JavaScript. This page explai
 
 ## Pros:
 
-* You can reuse existing map/reduce functions from a CouchDB app.
 * You can reuse them between iOS and Android versions of a mobile app.
 * Syntax is slightly simpler than Objective-C.
-* The functions can be stored in a 'canned' database packaged with the app, and can be updated without having to recompile the app's main code. (Yes, this is legal on iOS too.)
+* The functions can be stored in a 'canned' database packaged with the app, and can be updated without having to recompile the app's main code.
 * The functions can be stored in a design document in a server-side database and replicated down to clients (but see the corresponding 'Con' point below!)
 
 ## Cons:
@@ -26,4 +25,4 @@ The functionality is available as a plug-in `CBLViewCompiler` that you register 
 [CBLView setCompiler: [[CBLJSViewCompiler alloc] init]];
 ```
 
-That's it. Couchbase Lite will now recognize JavaScript map/reduce functions stored in design documents just like CouchDB does.
+That's it. Couchbase Lite will now recognize JavaScript map/reduce functions stored in design documents.

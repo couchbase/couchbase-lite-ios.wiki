@@ -14,15 +14,14 @@ Think of it this way: If [Apache CouchDB](http://couchdb.apache.org) is MySQL, a
 
 **Document-oriented** means:
 
-* Like other modern databases (Couchbase, CouchDB, MongoDB...) it stores records in flexible [JSON](http://json.org) format instead of requiring predefined schemas or normalization.
+* Like other NoSQL databases it stores records in flexible [JSON](http://json.org) format instead of requiring predefined schemas or normalization.
 * Records/documents can have arbitrary-sized binary attachments, like multimedia content.
 * Your application's data format can evolve over time without any need for explicit migrations.
 * Map/reduce indexing allows fast lookups without needing to use special query languages.
 
 **Syncable** means:
 
-* Any two copies of a database can be brought into sync via an efficient, reliable, proven REST-based [[protocol|Replication-Algorithm]] pioneered by Apache CouchDB.
-* Interoperates with CouchDB, BigCouch and PouchDB, and with hosted services like [Cloudant](http://cloudant.com) and [IrisCouch](http://iriscouch.com).
+* Any two copies of a database can be brought into sync via an efficient, reliable, proven REST-based [[protocol|Replication-Algorithm]].
 * Sync can be on-demand or continuous (with a latency of a few seconds).
 * The sync engine supports intermittent and unreliable network connections.
 * Conflicts can be detected and resolved, with app logic in full control of merging.
@@ -38,13 +37,13 @@ The native APIs are Objective-C (iOS, Mac) and Java (Android), but an optional i
 
 2011: **Couchbase, Inc.** began merging CouchDB into **Membase**, an insanely fast scaleable NoSQL database, to produce a high-end document database server.
 
-2011: Couchbase ported CouchDB to mobile platforms. The resulting product, **Couchbase Mobile**, worked but was deemed too large and slow-launching due to its reliance on interpreted languages (Erlang and JavaScript.)
+2011: Couchbase ported CouchDB to mobile platforms. The resulting product, **Couchbase Mobile**, was reliable but was deemed too large and slow-launching due to its reliance on interpreted languages (Erlang and JavaScript.)
 
-2012: As an R&D project, Couchbase Labs developed a new database called **TouchDB**. It used SQLite -- already built into the OS -- as its underlying data store, and added a CouchDB-compatible document model and replication protocol written in native code. This proved very successful, and TouchDB was enthusiastically adopted by developers and used in [[several commercial apps|Couchbase-Lite-In-The-Wild]].
+2012: As an R&D project, Couchbase Labs developed a new database called **TouchDB**. It used SQLite -- already built into the OS -- as its underlying data store, and added a NoSQL document model and replication protocol written in native code. This proved very successful, and TouchDB was enthusiastically adopted by developers and used in [[several commercial apps|Couchbase-Lite-In-The-Wild]].
 
-2012: Couchbase shipped its flagship **Couchbase Server 2** database. It kept the high performance of Membase, and added CouchDB's map/reduce query engine; but CouchDB's replication-enabling features like revision histories were stripped out to preserve performance.
+2012: Couchbase shipped its flagship **Couchbase Server 2** database. It kept the high performance of Membase, and added CouchDB's map/reduce query engine.
 
-2013: Couchbase is turning TouchDB into a product, under the official name **Couchbase Lite**. It's being made even smaller and faster. And from the other direction, we're building a server-side gateway component to Couchbase Server to re-enable replication capabilities.
+2013: Future versions of TouchDB will are named **Couchbase Lite**. It's being made even smaller and faster. And from the other direction, we're building a server-side gateway component to Couchbase Server to re-enable replication capabilities.
 
 ## Why Use Couchbase Lite?
 

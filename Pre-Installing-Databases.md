@@ -1,7 +1,7 @@
 In some use cases you may want to install a database along with your app, instead of pulling it from a server on the first launch.
 
 Pros:
-* Generally faster to download as a zipped-up part of the app, rather than through the CouchDB replication protocol.
+* Generally faster to download as a zipped-up part of the app, rather than through the replication protocol.
 * Shifts bandwidth from your servers to Apple's :)
 * May improve the first-launch user experience to not have a lengthy "Downloading additional data..." screen.
 
@@ -18,13 +18,13 @@ Cons:
 
 ### Set Up The Database
 
-This is largely self-explanatory, but keep in mind that Couchbase Lite keeps a history of every document, and those take up space. 
+This is largely self-explanatory, but keep in mind that Couchbase Lite keeps a history of every document, and those take up space.
 
 If you're creating the database locally, then to make it as small as possible you should ideally populate it by PUTting every document once, rather than updating documents multiple times. (If you've done this, you'll be able to tell because every document's revision ID will start with `1-`.)
 
 If instead you're starting with a snapshot of a live database from a server, then create a new local database and replicate the source database into it. If you didn't start the replication with an empty local database, call `-compact` on it afterwards to get rid of any older revision/attachment data.
 
-(By the way, when I say "create the database" I mean with Couchbase Lite, not CouchDB. The two have entirely different file formats, and Couchbase Lite can't read CouchDB database files. The Couchbase Lite Xcode project has a target called TouchServ that builds a small Mac app that does nothing but run the REST API; this is a useful tool for creating databases and running replications locally on your development machine.)
+The Couchbase Lite Xcode project has a target called TouchServ that builds a small Mac app that does nothing but run the REST API; this is a useful tool for creating databases and running replications locally on your development machine.
 
 ### Extract & Build The Database
 
@@ -36,16 +36,16 @@ Add these to your Xcode project. If you're adding the attachments folder, make s
 
 When your app launches, after creating a `CouchDatabase` instance for its database, it should check whether the database exists. If not, it should copy it from the app bundle. The code looks like this:
 
-    
+
     CBLManager* dbManager = [[CBLManager sharedInstance] init];
-    CBLDatabase* database = [dbManager databaseNamed: @"Catalog" 
+    CBLDatabase* database = [dbManager databaseNamed: @"Catalog"
                                                error: &error];
     if (!database) {
         NSString* cannedDbPath = [[NSBundle mainBundle] pathForResource: @"Catalog"
                                                                  ofType: @"touchdb"];
         NSString* cannedAttPath = [[NSBundle mainBundle] pathForResource: @"Catalog attachments"
                                                                   ofType: @""];
-        BOOL ok = [dbManager replaceDatabaseNamed: @"Catalog" 
+        BOOL ok = [dbManager replaceDatabaseNamed: @"Catalog"
                                  withDatabaseFile: cannedDbPath
                                   withAttachments: cannedAttPath
                                             error: &error];
@@ -54,4 +54,4 @@ When your app launches, after creating a `CouchDatabase` instance for its databa
                                                    error: &error];
         NSAssert(database, @"Failed to open database");
     }
-    
+

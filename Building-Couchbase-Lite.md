@@ -2,7 +2,7 @@
 
 If you'd rather, you can download pre-built libraries. This is probably the best path unless you want to troubleshoot by stepping into the framework code, or want to make changes to Couchbase Lite itself.
 
-Our build-bot runs hourly, 24/7/365, and generates [builds of the latest commits](http://files.couchbase.com/developer-previews/mobile/ios/CouchbaseLite/). These have not been QA'd at all: if it compiles and links, it goes up there. _Caveat Emptor._ We'll have separate downloads of known-good releases shortly.
+Our build-bot runs hourly, 24/7/365, and generates builds of the latest commits. These have not been QA'd at all: if it compiles and links, it goes up there. _Caveat Emptor._ We'll have separate downloads of known-good releases shortly.
 
 Once you've got the library, skip down to "Linking Couchbase Lite Into Your Own App".
 

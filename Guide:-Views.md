@@ -4,7 +4,7 @@
 
 The basic document API will get you pretty far, but real apps need to work with multiple documents. In a typical app, the top-level UI is probably going to show either all the documents or a relevant subset of them -- in other words, the results of a query.
 
-As described above in the [Data Model](Guide:-Data-Model) section, querying a Couchbase Lite (or CouchDB) database involves first creating a **view** which indexes the keys you're interested in, and then running a **query** to get the results of the view for the key or range of keys you're interested in. The view is persistent, like a SQL index.
+As described above in the [Data Model](Guide:-Data-Model) section, querying a Couchbase Lite database involves first creating a **view** which indexes the keys you're interested in, and then running a **query** to get the results of the view for the key or range of keys you're interested in. The view is persistent, like a SQL index.
 
 Since there's no fixed schema for the view engine to refer to, and since the interesting bits of a document that we want it to index could be located anywhere in the document (including nested values inside of arrays and sub-objects), the view engine has to let us pick through each document to identify the relevant key (or keys) and values. That's what the view's **map function** is for: it's an app-defined function that's given a document's contents and returns (or 'emits') zero or more key/value pairs. It's those pairs that get indexed, ordered by key, and can then be queried efficiently, again by key.
 
@@ -66,7 +66,7 @@ This is a block that takes two parameters:
 
  * An NSDictionary -- this is the contents of the document being indexed.
  * A function (well, a block) called `emit` that takes parameters `key` and `value`. This is the function your code calls to emit a key/value pair into the view's index.
- 
+
 Once you get that, the example map block is pretty straightforward: it looks for a `created_at` property in the document, and if it's present it emits it as the key, with the entire document contents as the value. (Emitting the document as the value is fairly common; it makes it slightly faster to read the document at query time, at the expense of some disk space.)
 
 The view index will then consist of the dates of all documents, sorted in order. This is useful for displaying the documents ordered by date (which Grocery Sync does), or for finding all documents created within a certain range of dates.
@@ -108,7 +108,7 @@ To create a CBLLiveQuery you just ask a regular query object for a live copy of 
 (Don't forget to remove the observer when cleaning up!) The observation method might look like:
 
 	- (void) observeValueForKeyPath: (NSString*)keyPath ofObject: (id)object
-	                         change: (NSDictionary*)change context: (void*)context 
+	                         change: (NSDictionary*)change context: (void*)context
 	{
 	    if (object == self.liveQuery) {
 			for (CBLQueryRow* row in [object rows]) {
@@ -129,8 +129,6 @@ And what's even better than a live query? A live query that automatically acts a
 If you want more control over the label, or want to use a fancier cell with more than just text, you can implement the `CBLUITableDelegate` protocol and set that object as the table source's delegate. This gives you a number of optional methods you can implement that will allow you to substitute your own UITableCell, handle errors, etc. See the class documentation for details.
 
 ## View and Query Design
-
-Here are some tips on running view queries. For a more detailed introduction, see the [_Finding Your Data With Views_][GUIDE_VIEWS] chapter of the _CouchDB Definitive Guide_. Exhaustive docs (at the REST API level) are given in the [HTTP View API][WIKI_VIEW_API] chapter of the CouchDB wiki.
 
 ### All Matching Results
 
@@ -180,7 +178,7 @@ The way you specify beginnings and ends of compound-key ranges can be a bit unin
 
 The minimum key with a given first element is just a length-1 array with that element. (This is just like the way that the word "A" sorts before any other word starting with "A".)
 
-The maximum key is ... what the hell is that empty NSDictionary doing there? It turns out that [CouchDB defines a sorting/collation order][COLLATION] for all JSON types, and JSON objects (aka dictionaries) sort after everything else. So an empty dictionary is kind of like a "Z" on steroids: it's a placeholder that sorts after any string, number, or array. It looks weird at first, but it's a useful idiom used in queries to represent the end of a range.
+The maximum key is ... what the hell is that empty NSDictionary doing there? Couchbase Lite defines a sorting/collation order for all JSON types, and JSON objects (aka dictionaries) sort after everything else. So an empty dictionary is kind of like a "Z" on steroids: it's a placeholder that sorts after any string, number, or array. It looks weird at first, but it's a useful idiom used in queries to represent the end of a range.
 
 **NEXT: [[Replication|Guide:-Replication]]**
 

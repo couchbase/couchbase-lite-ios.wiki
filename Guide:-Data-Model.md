@@ -18,9 +18,7 @@
 <tr><td>DELETE		</td><td> DELETE</td></tr>
 </table>
 
-Trust me: Couchbase Lite's API will make much more sense if you understand how it structures its data. If you already know CouchDB you can safely skip this, but if your database knowledge is based on SQL, or key-value stores like Berkeley DB, you'll find that it's different from what you're used to -- as you'll see, it's sort of like each of those, and sort of like a version control system like Git, and sort of like a web server.
-
-Note: Everything in this section applies equally to CouchDB.
+Trust me: Couchbase Lite's API will make much more sense if you understand how it structures its data. If you already know Couchbase Server you can safely skip this, but if your database knowledge is based on SQL, or key-value stores like Berkeley DB, you'll find that it's different from what you're used to -- as you'll see, it's sort of like each of those, and sort of like a version control system like Git, and sort of like a web server.
 
 ## Documents
 
@@ -40,7 +38,7 @@ Unlike relational databases, Couchbase Lite databases don't contain tables. They
 
 ## Revisions
 
-One significant difference from other databases is document **versioning**. Couchbase Lite, like CouchDB, uses a technique called [Multiversion Concurrency Control][MVCC] (MVCC) to manage conflicts between multiple writers. This is exactly the same technique used by version-control systems like Git or Subversion, and by [WebDAV][WEBDAV]. Every document has an additional magic field called `_rev`, for "revision ID". This is assigned automatically when the document is saved -- every time it's updated, it gets a different and unique revision ID.
+One significant difference from other databases is document **versioning**. Couchbase Lite uses a technique called [Multiversion Concurrency Control][MVCC] (MVCC) to manage conflicts between multiple writers. This is exactly the same technique used by version-control systems like Git or Subversion, and by [WebDAV][WEBDAV]. Every document has an additional magic field called `_rev`, for "revision ID". This is assigned automatically when the document is saved -- every time it's updated, it gets a different and unique revision ID.
 
 The tricky bit is that, in order to save an update to an existing document, _you have to include its current revision ID_. If the revision ID you provide isn't the current one, the update is rejected. When this happens, it means some other client snuck in and updated the document before you; so you'll need to fetch the new version, reconcile any changes, incorporate the newer revision ID, and try again.
 
@@ -52,15 +50,13 @@ This is a very misunderstood feature: it does _not_ mean that Couchbase Lite is 
 
 ## Views And Queries
 
-Querying is probably the hardest thing about Couchbase Lite for SQL jockeys to get used to. In SQL you use a complex query language to specify exactly what data you want, then run the query and get back the data. In Couchbase Lite it's more of a two-stage process, based on a popular technique called "[map/reduce][MAPREDUCE]". 
+Querying is probably the hardest thing about Couchbase Lite for SQL jockeys to get used to. In SQL you use a complex query language to specify exactly what data you want, then run the query and get back the data. In Couchbase Lite it's more of a two-stage process, based on a popular technique called "[map/reduce][MAPREDUCE]".
 
 First you define a **view** that uses a _map function_ to extract information out of every document. The map function is written in the same language as your app -- most likely Objective-C or Java -- so it's very flexible. The result of applying the map function to the database is an ordered set of key/value pairs -- for example, a map function might grind through an address-book database and produce a set of mappings from names to phone numbers. The view's output is stored persistently in the database and updated incrementally as documents change. It's very much like the type of index a SQL database creates internally to optimize queries.
 
 The second step is querying the view to get actual data. You give a range of keys, and get back all the key/value pairs in that range, sorted by key. Optionally, you can use the view's "reduce" function to aggregate values together, or group matching values into one. It's very simple compared to the baroque possibilities of SQL `SELECT` statements -- the power of views comes both from the flexibility of the map and reduce functions, and from the ability to use compound (array) keys to sort the results in interesting ways.
 
 Remember: a view is not a _query_, it's an _index_. Views are persistent, and need to be updated (incrementally) whenever documents change, so having large numbers of them can be expensive. Instead, it's better to have a smaller number of views that can be queried in interesting ways.
-
-[Note: One difference from CouchDB is that CouchDB map/reduce functions are written in JavaScript, or sometimes in Erlang, and their source code is stored in a "design document" in the database. Couchbase Lite doesn't include an interpreter, so it instead uses native functions, which of course don't make sense to store in the database itself.]
 
 ## The Changes Feed
 
@@ -78,16 +74,9 @@ Although any one replication involves only two databases, it's possible to set u
 
 ### Conflicts
 
-One important aspect of replication is the way it deals with conflicts. A database prevents local conflicts in a document by using multiversion concurrency control: an attempt to add a conflicting change to a document is rejected. However, there's no way to enforce this across multiple independent databases on different servers and devices. (Well, there are ways, but they involve distributed locking, which scales very poorly and doesn't support offline clients at all.) The result is that the same document (as identified by its ID) can be updated with different data on different instances of Couchbase Lite or CouchDB. The conflict probably won't be detected until one database replicates to the other. What happens then? It's too late to prevent the conflict. And Couchbase Lite itself doesn't know how to reconcile it by merging the two documents together; that requires knowledge of the application schema. What it does instead is simply keep both revisions, and leave it up to the application to review them and merge them together later.
+One important aspect of replication is the way it deals with conflicts. A database prevents local conflicts in a document by using multiversion concurrency control: an attempt to add a conflicting change to a document is rejected. However, there's no way to enforce this across multiple independent databases on different servers and devices. (Well, there are ways, but they involve distributed locking, which scales very poorly and doesn't support offline clients at all.) The result is that the same document (as identified by its ID) can be updated with different data on different instances of Couchbase Lite. The conflict probably won't be detected until one database replicates to the other. What happens then? It's too late to prevent the conflict. And Couchbase Lite itself doesn't know how to reconcile it by merging the two documents together; that requires knowledge of the application schema. What it does instead is simply keep both revisions, and leave it up to the application to review them and merge them together later.
 
 It's actually not obvious that both revisions are present; when the app GETs a document by its ID, it would be confusing if it got two copies! Instead, Couchbase Lite somewhat arbitrarily chooses one revision as the "winner" (it's the one whose revision ID is lexicographically higher) and treats that one as the document's default value. However, there are API calls to detect the conflict state and to fetch the document's revision tree, which really is a tree now that it's branched. The application can then fetch the "losing" revision by its revision ID, compare the two, and then update the document with the appropriate merged contents, resolving the conflict.
-
-## More Information
-
-Since Couchbase Lite's data model, to the extent described above, is identical to CouchDB's, you can learn more about it by reading about CouchDB. Two books I can recommend are:
-
-* [_CouchDB: The Definitive Guide_][GUIDE], which is available in book form from O'Reilly or online for free
-* [_Getting Started With CouchDB_][GETTINGSTARTED], available from O'Reilly.
 
 **NEXT: [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]**
 

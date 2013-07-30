@@ -41,7 +41,7 @@ Generally you can get away with just observing `.completed`:
 
 Your observation method might look like this:
 
-	- (void) observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object 
+	- (void) observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object
 	                         change:(NSDictionary *)change context:(void *)context
 	{
 	    if (object == pull || object == push) {
@@ -93,17 +93,17 @@ You can optionally define schema for your documents using the powerful [JSON-Sch
 
 ## Filtered Replications
 
-It's pretty common to want to replicate only a subset of documents, especially when pulling from a huge cloud database down to a limited mobile device. For this purpose, Couchbase Lite (like CouchDB) supports user-defined filter functions in replications. A filter function is registered with a name; it takes a document's contents as a parameter and simply returns true or false to indicate whether it should be replicated.
+It's pretty common to want to replicate only a subset of documents, especially when pulling from a huge cloud database down to a limited mobile device. For this purpose, Couchbase Lite supports user-defined filter functions in replications. A filter function is registered with a name; it takes a document's contents as a parameter and simply returns true or false to indicate whether it should be replicated.
 
 ### Filtered Pull
 
-Filter functions are run on the _source_ database. In a pull, that would be the remote CouchDB server, so that server must have the appropriate filter function. CouchDB filters are written in JavaScript (usually) and stored in design documents. The [API documentation][FILTER_API] on the CouchDB wiki has details. This does mean that if you don't have admin access to the server, you are restricted to the set of already existing filter functions.
+Filter functions are run on the _source_ database. In a pull, that would be the remote server, so that server must have the appropriate filter function. This does mean that if you don't have admin access to the server, you are restricted to the set of already existing filter functions.
 
 To use an existing remote filter function in a pull replication, set the replication's `filter` property to the filter's full name, which is the design document name, a slash, and then the filter name:
 
 	pull.filter = @"grocery/sharedItems";
-    
-Filtered pulls should be used with care, because CouchDB incurs a lot of overhead in calling a JavaScript function for every document. This can really slow down replication for large databases. Make sure your function is as efficient as possible; parsing date strings is a common cause of slowdown.
+
+Filtered pulls are how Couchbase Lite can encode the list of [channels](https://github.com/couchbaselabs/sync_gateway/wiki/Channels-Access-Control-and-Data-Routing-w-Sync-Function) it would like Sync Gateway to replicate, although in the case of Sync Gateway, the implementation is based on indexes, not filters.
 
 ### Filtered Push
 
@@ -124,15 +124,13 @@ Filter functions can be made more general-purpose by taking parameters. For exam
 
 To specify parameters, set the `filterParams` property of the replication object. Its value is a dictionary that maps parameter names to values. The dictionary must be JSON-compatible, so the values can be any type allowed by JSON.
 
-CouchDB-based filter functions access the parameters through the HTTP request object (the `query` property of the `req` argument to the function).
-
 Couchbase Lite filter blocks get the parameters as a `params` dictionary passed to the block.
 
 ### Deleting documents with Filtered Replications
 
 Deleting documents can be tricky in the context of filtered replications.  For example, let's assume you have a document that has a `worker_id` field, and you setup a filtered replication to only pull documents when the `worker_id` equals a certain value.
 
-When one of these documents is deleted, it will not get sync'd in the pull replication!  Since the filter function will look for a document with a specific `worker_id`, and the deleted document won't contain any `worker_id`, it will fail the filter function and therefore not be sync'd.  
+When one of these documents is deleted, it will not get sync'd in the pull replication!  Since the filter function will look for a document with a specific `worker_id`, and the deleted document won't contain any `worker_id`, it will fail the filter function and therefore not be sync'd.
 
 This can be fixed by deleting documents in a different way.  Since a document is considered deleted as long as it has the special `_deleted` field, it is possible to delete the document while still retaining the `worker_id` field.  Instead of using the DELETE verb, you will instead want to use the PUT verb.  You will definitely need to set the `_deleted` field, in order for the document to be considered deleted.  You can then either retain the field(s) that you need for filtered replication, like the `worker_id` field, or you can retain all of the fields in the original document.
 
@@ -140,7 +138,7 @@ This can be fixed by deleting documents in a different way.  Since a document is
 
 It's likely that the remote database Couchbase Lite replicates with will require authentication; particularly for a push, since the server is unlikely to accept anonymous writes! In this case the replicator will need to log into the remote server on your behalf.
 
-**SECURITY TIP:** CouchDB only supports HTTP "Basic" auth, not the more secure Digest auth. Since Basic auth sends the password in easily-readable form, it is _only_ safe to use it over an HTTPS (SSL) connection, or over an isolated network you're confident has full security. So before configuring authentication, please make sure the remote database URL has the `https:` scheme.
+**SECURITY TIP:** Since Basic auth sends the password in easily-readable form, it is _only_ safe to use it over an HTTPS (SSL) connection, or over an isolated network you're confident has full security. So before configuring authentication, please make sure the remote database URL has the `https:` scheme.
 
 You'll need to register login credentials for the replicator to use. There are several ways to do this, and most of them use the standard credential mechanism provided by the Foundation framework.
 
@@ -148,7 +146,7 @@ You'll need to register login credentials for the replicator to use. There are s
 
 The simplest but least-secure way to store credentials is to use the standard syntax for embedding them in the URL of the remote database, for example
 
-	https://frank:s33kr1t@example.cloudant.com/database/
+	https://frank:s33kr1t@sync.example.com/database/
 
 This URL specifies a username `frank` and password `s33kr1t`. If you use this as the remote URL when creating a replication, Couchbase Lite will know to use the included credentials. The drawback of course is that the password is easily readable by anything with access to your app's data files. (This is less of a big deal on a sandboxed platform like iOS than it is on Android or Mac OS.)
 
@@ -156,7 +154,7 @@ This URL specifies a username `frank` and password `s33kr1t`. If you use this as
 
 The better way to store credentials is in the `NSURLCredentialStore`, which is a Cocoa system API that can store credentials either in memory or in the secure (encrypted) Keychain. They will then get used automatically when there’s a connection to the matching server.
 
-Here’s an example of how to register a credential for a database on Cloudant.com. First create a [credential object][NSURLCREDENTIAL] containing the username and password, as well as an indication of the persistence with which they should be stored:
+Here’s an example of how to register a credential for a remote database. First create a [credential object][NSURLCREDENTIAL] containing the username and password, as well as an indication of the persistence with which they should be stored:
 
     NSURLCredential* cred;
     cred = [NSURLCredential credentialWithUser: @"frank"
@@ -166,10 +164,10 @@ Here’s an example of how to register a credential for a database on Cloudant.c
 Then create a "[protection space][NSURLPROTECTIONSPACE]", which defines the URLs that the credential applies to:
 
     NSURLProtectionSpace* space;
-    space = [[[NSURLProtectionSpace alloc] initWithHost: @"example.cloudant.com"
+    space = [[[NSURLProtectionSpace alloc] initWithHost: @"sync.example.com"
                                                    port: 443
                                                protocol: @"https"
-                                                  realm: @"Cloudant Private Database"
+                                                  realm: @"My Database"
                                    authenticationMethod: NSURLAuthenticationMethodDefault]
              autorelease];
 
@@ -188,19 +186,15 @@ The Keychain is a secure place to store secrets: it's encrypted with a key deriv
 
 If you need to figure out the actual realm string for the server, you can use `curl` or an equivalent HTTP client tool to examine the "WWW-Authenticate" response header for an auth failure:
 
-    $ curl -i -X POST http://example.cloudant.com/dbname/
+    $ curl -i -X POST http://sync.example.com/dbname/
     HTTP/1.1 401 Unauthorized
-    WWW-Authenticate: Basic realm="Cloudant Private Database"
-
-    $ curl -i -X PUT https://example.iriscouch.com/dbname
-    HTTP/1.1 401 Unauthorized
-    WWW-Authenticate: Basic realm="administrator"
+    WWW-Authenticate: Basic realm="My Database"
 
 ### OAuth
 
-[OAuth](http://oauth.net) is a complex and confusing protocol that, among other things, allows a user to use an identity from one site (such as Google or Facebook) to authenticate to another site (such as a CouchDB server) _without_ having to trust the relying site with the user's password.
+[OAuth](http://oauth.net) is a complex and confusing protocol that, among other things, allows a user to use an identity from one site (such as Google or Facebook) to authenticate to another site (such as a Sync Gateway server) _without_ having to trust the relying site with the user's password.
 
-CouchDB supports OAuth version 1 (but _not_ yet the newer OAuth 2) for client authentication, so if this has been configured in your upstream database, you can replicate with it by providing OAuth tokens:
+Sync Gateway supports OAuth version 1 (but _not_ yet the newer OAuth 2) for client authentication, so if this has been configured in your upstream database, you can replicate with it by providing OAuth tokens:
 
 	replication.OAuth = @{ @"consumer_secret": consumerSecret,
 		 				   @"consumer_key": consumerKey,
@@ -223,9 +217,9 @@ Replication is a bit like merging branches in a version control system (or pushi
  5. On device B, update 'doc' differently, producing new revision '2-baz'. (No, this does not cause an error. The different revision 2 is in a different copy of the database on device A, and device B has no way of knowing about it yet.)
  6. Now push mydatabase from device A to device B again. (Transferring in the other direction would lead to similar results.)
  7. On device B, mydatabase now has _two_ current revisions of 'doc': both '2-bar' and '2-baz'.
- 
+
 (You might ask why the replicator allows the two conflicting revisions to coexist, when a regular PUT doesn't. The reason is that if the replicator were to give up and fail with a 409 Conflict error, the app would be in a bad state. It wouldn't be able to resolve the conflict because it doesn't have easy access to both revisions, since the other one is on the other device. By accepting conflicting revisions, the replicator allows apps to resolve the conflicts by operating only on local data.)
- 
+
 What happens on device B now when the app tries to get the contents of 'doc'? For simplicity, Couchbase Lite preserves the illusion that one document ID maps to one current revision. It does this by choosing one of the conflicting revisions, '2-baz' as the "winner" which will be returned by default from API calls. So if the app on device B doesn't look too close, it will think that only this revision exists, and the one from device A will be ignored.
 
 ### Detecting & Resolving Conflicts
@@ -236,7 +230,7 @@ There are two ways to detect a conflict:
 * or create a view that finds all conflicts, by having its map function look for a `_conflicts` property and emit a row if it's present.
 
 In either case, once a conflict is detected, you resolve it by deleting the revisions you don't want, and optionally putting a revision containing the merged contents. So in the example, if the app wants to keep one revision it can just delete the other one. But more likely it'll need to merge parts of each revision, so it can do so, delete revision '2-bar' and put the new merged copy as a child of '2-baz'.
- 
+
 
 ## Further Reading
 
@@ -260,7 +254,7 @@ In either case, once a conflict is detected, you resolve it by deleting the revi
 * How to [design your data model for replication](http://wiki.apache.org/couchdb/How_to_design_for_replication)
 * The "[Conflict Management](http://guide.couchdb.org/draft/conflicts.html)" chapter of the _Definitive Guide_
 * How to [handle conflicts during replication](http://wiki.apache.org/couchdb/Replication_and_conflicts)
- 
+
 **NEXT: [[Model Objects|Guide:-Models]]**
 
 

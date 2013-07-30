@@ -2,15 +2,13 @@
 
 # 8. The REST API
 
-Couchbase Lite supports an _optional_ HTTP-based REST API interface. This API is compatible with Apache CouchDB's and allows access to nearly all TouchDB functionality through HTTP requests. This is useful for a couple of reasons:
+Couchbase Lite supports an _optional_ HTTP-based REST API interface. This API is similar to Apache CouchDB's and allows access to nearly all Couchbase Lite functionality through HTTP requests. This is useful for a couple of reasons:
 
 1. To support embedded web-apps that access the REST API through AJAX (these are commonly called "CouchApps"). These can easily be packaged up into native apps using a host like PhoneGap.
-2. To enable apps written in other languages like C#, which have CouchDB APIs available that can communicate with the REST API.
+2. To enable apps written in other languages like C#, which have client libararies available that can communicate with the REST API.
 3. To support peer-to-peer replication between apps on two devices, over WiFi.
 
 The HTTP API follows the architectural style known as REST (Representational State Transfer), in which resources identified by URLs act as "objects" and the basic HTTP verbs act as "methods". This maps very well to the fundamental create / read / update / delete (CRUD) operations of a database. It's also similar to the read-write extension of HTTP, [WebDAV][WEBDAV].
-
-I won't go into the exact details of the API, because it's documented elsewhere. The [API reference][RESTAPI] on the CouchDB wiki is the best place to dive in, and the book [_CouchDB: The Definitive Guide_][GUIDE] covers much of it in tutorial style.
 
 ## Enabling The REST API
 
@@ -18,7 +16,7 @@ The code that handles this API isn't in the core Couchbase Lite library, for siz
 
 Once you've done this, you can call the method `-internalURL` on the top-level `CBLManager` instance, or on any `CBLDatabase` instance, to get its equivalent URL. You can then derive other entities' URLs relative to it and send them requests.
 
-One interesting difference from CouchDB is at the very top level of the URLs: the scheme itself. CouchDB of course uses the `http:` or `https:` schemes. Couchbase Lite doesn't communicate with your app over TCP sockets because it's already built into the app; instead it fakes it by registering a fake hostname (which ends with `.cblite.`). As long as your app uses the platform-standard URL access API (`NSURLConnection` on iOS or Mac OS), it can make HTTP requests using this fake hostname and they'll be routed directly to the Couchbase Lite thread.
+Couchbase Lite doesn't communicate with your app over TCP sockets because it's already built into the app; instead it fakes it by registering a fake hostname (which ends with `.couchbase.`). As long as your app uses the platform-standard URL access API (`NSURLConnection` on iOS or Mac OS), it can make HTTP requests using this fake hostname and they'll be routed directly to the Couchbase Lite thread.
 
 You don't need to know the details of the hostname, and shouldn't hardcode it as it might change (and has changed twice already!) Instead, the `internalURL` property of a `CBLDatabase` or the `CBLManager` gives you the URL to use.
 

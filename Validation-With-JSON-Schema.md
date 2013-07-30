@@ -42,9 +42,9 @@ Note the call to `-selfValidate:` -- this is very useful during development, to 
 
 ### Handling Deletions
 
-Document deletion is an important special case that all validators need to handle. To Couchbase Lite (and to CouchDB) a deletion is just a special revision (sometimes called a "tombstone") that contains a property `"_deleted": true`. Typically a deletion revision has _no other properties_.
+Document deletion is an important special case that all validators need to handle. To Couchbase Lite a deletion is just a special revision (sometimes called a "tombstone") that contains a property `"_deleted": true`. Typically a deletion revision has _no other properties_.
 
-Your schema needs to recognize a "tombstone" as a special case, otherwise it'll inadvertently prevent all deletions. You do this by giving the top level of the schema a `type` property whose value is an array -- meaning that values can have any of the given types -- and make one element of the array a schema definition specifying an object with a required `_deleted` property whose value must be `true`. 
+Your schema needs to recognize a "tombstone" as a special case, otherwise it'll inadvertently prevent all deletions. You do this by giving the top level of the schema a `type` property whose value is an array -- meaning that values can have any of the given types -- and make one element of the array a schema definition specifying an object with a required `_deleted` property whose value must be `true`.
 
 **Sample schema TBD**
 
@@ -61,4 +61,4 @@ Some examples:
 Cases like these still need to be checked with custom logic. `CBLValidationContext` has some convenience methods for this, like `changedKeys` and `enumerateChanges:`.
 
 [JSON-SCHEMA]: http://json-schema.org
-[JSON-SCHEMA-03]: http://tools.ietf.org/html/draft-zyp-json-schema-03 
+[JSON-SCHEMA-03]: http://tools.ietf.org/html/draft-zyp-json-schema-03

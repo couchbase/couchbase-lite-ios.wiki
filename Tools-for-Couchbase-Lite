@@ -1,5 +1,5 @@
 ## NETWORK TRAFFIC ANALYSIS
-* [mitmproxy](http://mitmproxy.org/) - "an SSL-capable man-in-the-middle proxy" 
+* [mitmproxy](http://mitmproxy.org/) - "an SSL-capable man-in-the-middle proxy"
 
 > mitmproxy is a nifty command-line tool that lets you see (and/or intercept and modify) all the http traffic from your actual iOS device. It decodes GZIPped responses automatically for you and lets you edit them on the fly .
 
@@ -11,7 +11,7 @@
 
 ## INTERACTIVE ACCESS
 
-* [Graphical HTTP Client](http://www.uresk.net/httpclient/) — No-frills GUI for constructing HTTP requests and viewing the responses. Very useful for experimenting with the CouchDB REST API.
+* [Graphical HTTP Client](http://www.uresk.net/httpclient/) — No-frills GUI for constructing HTTP requests and viewing the responses. Very useful for experimenting with the REST API.
 
 * [httpie](https://github.com/jkbr/httpie) is a command-line tool for sending HTTP requests. It makes it ridiculously easy to add query parameters to the URL and to send JSON bodies. Once you try it, you'll never go back to `curl`.
 
@@ -25,8 +25,3 @@
 > PhoneDisk indeed seems to have broken for viewing database files (after investigating a bit more it does look like there was an update to the backup API in iOS 5.1 that may have caused this..)
 
 * [iExplorer](http://www.macroplant.com/iexplorer/) works as a perfect replacement instead (and it also happens to be free).
-
-## TESTING TOUCHDB
-* TouchServ
-
-> Mostly I’ve just been using it for testing Couchbase Lite — I can start it up and then run the CouchDB unit tests against it. It’s also good for testing P2P Couchbase Lite replication, since I need two copies of Couchbase Lite running for that.

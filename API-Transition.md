@@ -2,7 +2,7 @@
 
 Couchbase Lite (aka "TouchDB 1.5") introduces a new public API. More precisely, it _adds_ a public API: TouchDB 1.0 didn't have one (in the Objective-C sense), only a REST interface, so you used CouchCocoa to talk to it. Now you don't need CouchCocoa anymore — it's been folded into Couchbase Lite.
 
-The good news: your app will be smaller and faster.  
+The good news: your app will be smaller and faster.
 The bad news: you'll need to change some of your code.
 
 ### The main things you need to know
@@ -15,7 +15,7 @@ The bad news: you'll need to change some of your code.
 
 ## Why Change The API?
 
-CouchCocoa existed before TouchDB, so relying on it made it easier for developers to switch from the old CouchDB-based mobile framework, and it made it easier to build TouchDB initially. But it clearly added complexity to the build process and significant runtime overhead, as every call went through this pipeline:
+CouchCocoa existed before TouchDB, so relying on it made it easier for developers to switch from the old Erlangf-based mobile framework, and it made it easier to build TouchDB initially. But it clearly added complexity to the build process and significant runtime overhead, as every call went through this pipeline:
 
     app -> CouchDatabase -> RESTOperation -> NSURLConnection -> CFNetwork ->
      -> TDRouter -> TD_Database
@@ -119,7 +119,7 @@ You no longer call `-create` or `-ensureCreated` on a database object. Instead, 
     database = [[CBLManager sharedInstance] createDatabaseNamed: @"grocery-sync"
                                                           error: &error];
 
-Like `-ensureCreated:`, this call succeeds even if the database already exists.  
+Like `-ensureCreated:`, this call succeeds even if the database already exists.
 Also please note that unlike CouchDatabase, CBLDatabase is not subclassable anymore. You should prefer using delegation instead of inheritance.
 
 ### Replications
@@ -136,14 +136,14 @@ Replication is the one operation that's still asynchronous, since it commonly ta
 
 ### CouchDesignDocument —> CBLView
 
-Couchbase Lite doesn't really use design documents; the `CouchDesignDocument` class was a holdover from CouchDB. Instead, views are represented as `CBLView` objects that are vended by the database:
+Couchbase Lite doesn't really use design documents; the `CouchDesignDocument` class was a holdover from the 1st generation Erlang implementation. Instead, views are represented as `CBLView` objects that are vended by the database:
 
     CBLView* view = [db viewNamed: @"byDate"];
     [view setMapBlock: MAPBLOCK({
         id date = [doc objectForKey: @"created_at"];
         if (date) emit(date, doc);
     }) reduceBlock: nil version: @"1"];
-    
+
     CBLLiveQuery* query = [[view query] asLiveQuery];
 
 The methods for defining validation and filter functions are now in `CBLDatabase` too.
@@ -178,7 +178,7 @@ There are probably other changes I haven't remembered to write down here. Hopefu
 
 #### Can I still use the REST API? I want to run JavaScript code in a UIWebView that talks to Couchbase Lite.
 
-Sure. Just link the `TouchDBListener` framework into your app too. It includes the REST implementation.
+Sure. Just link the `CouchbaseLiteListener` framework into your app too. It includes the REST implementation.
 
 #### I want to talk to remote CouchDB servers directly. Can I still use CouchCocoa?
 

@@ -4,7 +4,7 @@ NoSQL document design is a lot less cut-and-dried than relational schema design,
 
 If you read much about SQL databases you're learn about the importance of [normalization][NORMALIZATION], splitting apart data to eliminate redundancy and make rows more independent. By contrast, in document-oriented databases it’s pretty common to _denormalize_ data, storing the equivalent of multiple relational rows in a single document. There are several reasons for this:
 
-* In CouchDB-like databases you don’t have transactions, so about the only way to update multiple items atomically is to put them in the same document.
+* In JSON document databases you don’t have transactions, so about the only way to update multiple items atomically is to put them in the same document.
 * The JSON structure of documents makes it more convenient to store collections of data in one place.
 * It’s faster to fetch smaller numbers of documents.
 * Map/reduce can pick lots of values out of a single document and index them separately, so you don’t need each one to be in its own row as you do in a relational db.

@@ -18,7 +18,7 @@ This table stores document ID strings so they can be represented more compactly 
 
 h3. Table: "revs"
 
-Each row in this table is a revision of a document. It's equivalent to CouchDB's "by-sequence" B-tree.
+Each row in this table is a revision of a document. It's used to model the sequence of updates, so that replication can proceed from any point when it connects to a peer.
 
 | *Column* | *Type* | *Description* |
 | sequence | integer | Sequence number (this is the primary key; it is set to auto-increment without reusing any values) |
@@ -57,7 +57,7 @@ Each row in this table is a view definition.
 | version | text | Version ID of view definition function; must be changed if the function's semantics change |
 | lastsequence | integer | The last sequence number in "docs" that has been indexed by this view (foreign key) |
 
-Unlike in CouchDB, view definitions are not stored in the database as source code. They are native functions, represented by function pointers or their equivalent. The client must register each function with its named view when the database is opened.
+View definitions are not stored in the database as source code. They are native functions, represented by function pointers or their equivalent. The client must register each function with its named view when the database is opened.
 
 h3. Table: "maps"
 
@@ -80,7 +80,7 @@ Stores persistent state of replications to/from other databases. The Replicator 
 
 h3. Table: "localdocs"
 
-Stores local documents. As in CouchDB these are not replicated, don't show up in views, and don't store previous revisions. They are distinguished by having a document ID prefixed with "_local/". Their main defined purpose is to store state information for replications.
+Stores local documents. These are not replicated, don't show up in views, and don't store previous revisions. They are distinguished by having a document ID prefixed with "_local/". Their main defined purpose is to store state information for replications.
 
 | *Column* | *Type* | *Description* |
 | docid | text | Document ID (primary key) |
