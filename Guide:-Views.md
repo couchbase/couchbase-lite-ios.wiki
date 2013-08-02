@@ -79,7 +79,9 @@ IMPORTANT: The view index itself is persistent, but the `defineViewNamed:version
 
 Now that we've created the view, querying it is very much like querying `_all_docs`, except that we get the `CBLQuery` object from the view not the database:
 
-    CBLQuery* query = [[db viewNamed: @"byDate"] query];
+```
+CBLQuery* query = [[db viewNamed: @"byDate"] query];
+```
 
 Every call to `query` creates a new CBLQuery object, ready for you to customize -- there are a number of properties you can set to specify key ranges, ordering, etc, as described later in the "View and Query Design" section. Then you run the query (i.e. start enumerating its `rows` property) exactly as described above under "Getting All Documents".
 
