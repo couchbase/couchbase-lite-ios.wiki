@@ -29,6 +29,7 @@ h2. Practice
  * [[Enabling Logging|Logging]]
  * [[Tools For Working With Couchbase Lite|Tools-for-Couchbase-Lite]]
  * [[Diagnosing Exceptions]]
+ * [[LiteServ With SSL]]
 
 h2. Demo Apps
 
