@@ -41,7 +41,7 @@ Then add the following to the `applicationDidFinishLaunching` method:
     CBLManager* server = [CBLManager sharedInstance];
     if (server.error) [self failed: server.error];
     NSError* error;
-    self.database = [server databaseNamed: @"my-database" error: &error];  // db name must be lowercase!
+    self.database = [server createDatabaseNamed: @"my-database" error: &error];  // db name must be lowercase!
     if (![self.database ensureCreated: &error]) [self failed: error];
 
 * The call to `[self failed:]` is a placeholder for your actual error handling/reporting code -- if Couchbase Lite is crucial to your app, you may have no option but to put up a fatal-error alert and then exit.
