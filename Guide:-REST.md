@@ -27,11 +27,20 @@ If you want external clients to be able to connect to the REST API, to enable pe
     #import <CouchbaseLiteListener/CBLListener.h>
 
     CBLManager* manager = [CBLManager sharedInstance];
-    _listener = [[CBLListener alloc] initWithManager: manager port: 0];
+    _listener = [CBLListener alloc];
+    [_listener initWithManager: manager port: 0];
     _listener.readOnly = YES;  // Do this to prevent writes to your databases
     _listener.passwords = @{@"naomi": @"letmein"};
-    BOOL ok = [_listener start];
-    UInt16 actualPort = _listener.port;  // the actual TCP port it's listening on
+    NSError* error;
+    if ([_listener start:&error])
+    {
+        if (error) {
+            NSLog(@"%@", error.localizedDescription);
+            return;
+        }
+        NSLog(@"%@", manager.internalURL);
+        UInt16 actualPort = _listener.port;  // the actual TCP port it's listening on
+    }
 
 Congratulations, you're now running a real live HTTP server. Other devices can connect to it and replicate with your databases. You will definitely want to lock this down to prevent anything malicious from reading or changing your app's data! Note how the above snippet makes the listener read-only, so remote clients can only pull from, not push to, your databases; it then sets a username and password, which implicitly disables anonymous access.
 
