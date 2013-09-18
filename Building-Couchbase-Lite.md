@@ -49,6 +49,4 @@ The "Grocery Sync iOS Demo" and "CBL Mac Demo" targets build some simple demo ap
   3. Set the phase's destination to "Frameworks".
   4. Press the "+" button below the phases' file list and select CouchbaseLite.framework to add it.
 
-### Next: [Using Couchbase Lite](Using-Couchbase Lite)
-
-[FMDB]: https://github.com/ccgus/fmdb
+### Next: [Using Couchbase Lite](https://github.com/couchbase/couchbase-lite-ios/wiki/Guide%3AAdding-Couchbase-Lite-To-Your-App#initializing-couchbase-lite-in-your-app)
