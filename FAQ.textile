@@ -136,7 +136,6 @@ A: Delete the CBLReplication model:
 ```
 [repl deleteDocument: &error];
 ```
-
 Alternatively, you can do:
 ```
 [db replicateWithURL: nil exclusively: YES];
