@@ -5,7 +5,7 @@ h2. Contents
 * Compatibility
 * Implementation & Design
 * Choices, Choices
-
+* Usage issues
 
 h2(#wtf). What Is This?
 
@@ -126,3 +126,19 @@ A: World-class, highly-flexible data sync capabilities that go way beyond what y
 h4. Q: Why would I use this instead of working directly with SQLite (or an adapter like FMDB)?
 
 A: As with the previous comparison to CoreData: the big reason is sync. If your users want to work with their data on multiple devices or platforms (including the Web), or have it transparently backed up, the replication capabilities in Couchbase Lite will make it very easy compared to the pain of implementing sync yourself, or trying to duct-tape your custom SQLite database to the iCloud APIs.
+
+h2(#wiki-usage-issues). Usage Issues
+
+Q: How do I cancel a persistent, continuous replication?
+
+A: Delete the CBLReplication model:
+
+```
+[repl deleteDocument: &error];
+```
+
+Alternatively, you can do:
+```
+[db replicateWithURL: nil exclusively: YES];
+```
+which will delete all replications involving that database.
