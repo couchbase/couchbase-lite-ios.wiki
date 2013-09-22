@@ -69,7 +69,7 @@ By default, query rows are returned in descending order of relevance (by a fairl
 ### Poor support for Asian text
 Full-text search relies heavily on _tokenizing_ -- breaking text into words -- and the [tokenizer we're using](https://github.com/illarionov/sqlite3-unicodesn) only supports languages that use space characters between words; that means it can't find word breaks in Asian languages, which typically aren't written with spaces. The result is that indexing won't work, unless spaces are explicitly inserted into the text to be indexed.
 
-(There do exist tokenizers for CJK languages; [here's a good discussion](http://www.quora.com/Natural-Language-Processing/Which-tools-do-you-recommend-for-CJK-language-word-segmentation-and-stemming).
+(There do exist tokenizers for CJK languages; [here's a good discussion](http://www.quora.com/Natural-Language-Processing/Which-tools-do-you-recommend-for-CJK-language-word-segmentation-and-stemming).)
 
 ### Can't configure language-specific stemming
-"Stemming" means ignoring grammatical variations in words, like pluralization and verb tenses, for purposes of matching, so that a query for "dog" can match "dogs", and "searching" can match "searches". The current tokenizer we use has language-specific stemming rules for many Western languages, but the language has to be specified when the FTS data table is created, and Couchbase Lite has no API for that yet.
+_Stemming_ means ignoring grammatical variations in words, like pluralization and verb tenses, for purposes of matching, so that a query for "dog" can match "dogs", and "searching" can match "searches". The current tokenizer we use has language-specific stemming rules for many Western languages, but the language has to be specified when the FTS data table is created, and Couchbase Lite has no API for that yet.
