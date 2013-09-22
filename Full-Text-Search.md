@@ -66,17 +66,10 @@ By default, query rows are returned in descending order of relevance (by a fairl
 
 ## Issues
 
-### Poor support for non-ASCII text
-Full-text search relies heavily on _tokenizing_ -- breaking text into words -- and the [tokenizer available in SQLite](http://sqlite.org/fts3.html#tokenizer) on iOS and Mac OS has almost no Unicode support:
+### Poor support for Asian text
+Full-text search relies heavily on _tokenizing_ -- breaking text into words -- and the [tokenizer we're using](https://github.com/illarionov/sqlite3-unicodesn) only supports languages that use space characters between words; that means it can't find word breaks in Asian languages, which typically aren't written with spaces. The result is that indexing won't work, unless spaces are explicitly inserted into the text to be indexed.
 
-* It treats any non-ASCII Unicode character as part of a word. That means non-ASCII punctuation, notably typographic "curly" quotes, will get stuck to the word it's next to, making the word not matchable.
-* It's only case-insensitive for ASCII letters.
-* It doesn't know how to ignore diacritical marks like accents.
-* It doesn't know how to find word breaks in languages like Japanese and Thai that don't put spaces between words.
+(There do exist tokenizers for CJK languages; [here's a good discussion](http://www.quora.com/Natural-Language-Processing/Which-tools-do-you-recommend-for-CJK-language-word-segmentation-and-stemming).
 
-(There _are_ better tokenizers available in SQLite, called `icu` and `unicode61`, but Apple chose not to include them in their built-in SQLite library, at least not as of iOS 7 and OS X 10.8.)
-
-The solution to this will probably be to implement a smarter tokenizer and plug it into SQLite. The [sqlite3-unicodesn](https://github.com/illarionov/sqlite3-unicodesn) library looks like a good fit for this.
-
-### No stemming
-"Stemming" means ignoring grammatical variations in words, like pluralization and verb tenses, for purposes of matching, so that a query for "dog" can match "dogs", and "searching" can match "searches". In SQLite stemming is done by tokenizer. There is a simple stemming tokenizer available, but we're not using it; it's pretty limited and only supports English. If we get a better tokenizer it will probably support better stemming, and then we can add an indexing-time option to enable stemming.
+### Can't configure language-specific stemming
+"Stemming" means ignoring grammatical variations in words, like pluralization and verb tenses, for purposes of matching, so that a query for "dog" can match "dogs", and "searching" can match "searches". The current tokenizer we use has language-specific stemming rules for many Western languages, but the language has to be specified when the FTS data table is created, and Couchbase Lite has no API for that yet.
