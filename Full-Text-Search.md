@@ -4,20 +4,18 @@ Couchbase Lite has some fairly simple but useful support for full-text search, i
 
 ## Indexing Text
 
-Any view can index text instead of the regular JSON keys. To do so, you make the `map` function emit a special text object as the key. This is a JSON object with a `type` property whose value is `"Text"`, and a `text` property whose value is the string to be indexed.
+Any view can index text instead of the regular JSON keys. To do so, you make its map block emit a special key created by the `CBLTextKey()` function, whose parameter is the string to be indexed.
 
 ### Example:
 
     [[db viewNamed: @"blogText"] setMapBlock: MAPBLOCK({
         if ([doc[@"type"] == "blog") {
             NSString* body = stripHTMLTags(doc[@"body"]);
-            emit(@{@"type": @"Text", @"text": body}, doc[@"title"]);
+            emit(CBLTextKey(body), doc[@"title"]);
         }
     }) reduceBlock: NULL version: @"1"];
 
 Note: Don't emit both full-text keys and regular JSON keys in the same view! Use separate views instead.
-
-(Yes, technically dictionaries are valid JSON map keys. But they're almost never used because their sort order is ambiguous, being dependent on the order in which their properties are compared.)
 
 ## Searching For Text
 
