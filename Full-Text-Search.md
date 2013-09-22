@@ -4,12 +4,15 @@ Couchbase Lite has some fairly simple but useful support for full-text search, i
 
 ## Indexing Text
 
-Any view can index text instead of the regular JSON keys. To do so, you make the `map` function emit a special text object as the key. This is a JSON object with a `type` property whose value is `"Text"`, and a `text` property whose value is the string to be indexed. For example:
+Any view can index text instead of the regular JSON keys. To do so, you make the `map` function emit a special text object as the key. This is a JSON object with a `type` property whose value is `"Text"`, and a `text` property whose value is the string to be indexed.
 
-    [[db viewNamed: @"headlines"] setMapBlock: MAPBLOCK({
-        NSString* headline = doc[@"headline"];
-        if (headline)
-            emit(@{@"type": @"Text", @"text": headline}, doc[@"date"]);
+### Example:
+
+    [[db viewNamed: @"blogText"] setMapBlock: MAPBLOCK({
+        if ([doc[@"type"] == "blog") {
+            NSString* body = stripHTMLTags(doc[@"body"]);
+            emit(@{@"type": @"Text", @"text": body}, doc[@"title"]);
+        }
     }) reduceBlock: NULL version: @"1"];
 
 Note: Don't emit both full-text keys and regular JSON keys in the same view! Use separate views instead.
@@ -32,6 +35,12 @@ The query language is defined by the SQLite Full-Text Search (FTS) extension, an
 * The word `NEAR` (in all caps) between terms is like `AND` but also requires that the matches be near each other.
 * Multiple terms or expressions can be wrapped in parentheses for grouping.
 
+### Example:
+
+    CBLQuery* query = [[db viewNamed: @"blogText"] query];
+    query.fullTextQuery = @"Couchbase NEAR (Lite OR mobile)";
+    query.fullTextSnippets = YES;   // enables snippets; see next example
+
 ## Getting The Results
 
 A full-text `CBLQuery` returns its results as instances of `CBLFullTextQueryRow`, a subclass of `CBLQueryRow` with some extra accessors.
@@ -43,6 +52,13 @@ A full-text `CBLQuery` returns its results as instances of `CBLFullTextQueryRow`
 * `-snippetWithWordStart:wordEnd:` returns an brief substring of the full text that includes the matched terms (or as many as fit). It's intended to be shown in a compact search-results list in your app's UI. The `wordStart` and `wordEnd` strings can be used to highlight the matched terms: they're inserted before and after every appearance of a matched term. For instance, you could use `[` and `]`, or `<b>` and `</b>` if you're displaying results as HTML. (**Note:** To enable snippets, you have to set the query's `fullTextSnippets` property.)
 
 By default, query rows are returned in descending order of relevance (by a fairly simple/naïve definition of "relevance".) If you don't care about this ranking, you can make the search a bit faster by setting the query's `fullTextRanking` property to `NO`.
+
+### Example
+
+    for (CBLFullTextQueryRow* row in [query rows]) {
+        NSLog(@"Title: %@", row.value)  // the map fn emits the post title as the value
+        NSLog(@"Text:  %@", [row snippetWithWordStart: @"[" wordEnd: @"]"]);
+    }
 
 ## Limitations
 
