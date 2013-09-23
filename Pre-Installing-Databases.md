@@ -28,7 +28,7 @@ The Couchbase Lite Xcode project has a target called TouchServ that builds a sma
 
 ### Extract & Build The Database
 
-The local database will by default be in the `Application Support` directory tree of the app you used to create it. The main database file has a `.touchdb` extension. If your database has attachments, you'll also need the "_databasename_ attachments" directory that's adjacent to it.
+The local database will by default be in the `Application Support` directory tree of the app you used to create it. The main database file has a `.cblite` extension. If your database has attachments, you'll also need the "_databasename_ attachments" directory that's adjacent to it.
 
 Add these to your Xcode project. If you're adding the attachments folder, make sure that in the Add Files sheet you select the "Create folder references for any added folders" radio button, so that the folder structure will be preserved; otherwise the individual attachment files will all be added as top-level bundle resources.
 
@@ -42,7 +42,7 @@ When your app launches, after creating a `CouchDatabase` instance for its databa
                                                error: &error];
     if (!database) {
         NSString* cannedDbPath = [[NSBundle mainBundle] pathForResource: @"Catalog"
-                                                                 ofType: @"touchdb"];
+                                                                 ofType: @"cblite"];
         NSString* cannedAttPath = [[NSBundle mainBundle] pathForResource: @"Catalog attachments"
                                                                   ofType: @""];
         BOOL ok = [dbManager replaceDatabaseNamed: @"Catalog"
