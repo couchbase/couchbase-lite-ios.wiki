@@ -10,7 +10,7 @@ Any view can index points and rectangles instead of the regular JSON keys. To do
 
 * `CBLGeoPointKey(double x, double y)` returns a key representing a point.
 * `CBLGeoRectKey(double x0, double y0, double x1, double y1)` returns a key representing a rectangle, whose range of x values is [x0, x1) and ditto for y.
-* `CBLGeoJSONKey(NSDictionary*)` takes a parsed [GeoJSON](http://geojson.org) object and makes it a key. The object must currently represent a point or a rectangle.
+* `CBLGeoJSONKey(NSDictionary*)` takes a parsed [GeoJSON](http://geojson.org) object and makes it a key. The object must currently represent a point or a polygon. (In the latter case only its bounding box is indexed.)
 
 Note: Don't emit both geo keys and regular JSON keys in the same view! Use separate views instead.
 
@@ -56,3 +56,9 @@ The returned `CBLQueryRow`s will have two extra properties set:
 
 ### Performance
 The query implementation is, to be blunt, a hack -- it's just storing coordinates as SQL columns and querying them. This is not going to be very efficient compared to a real geo-querying database like an R-tree. It's probably good enough for small data sets, though.
+
+### Limited GeoJSON support
+The only GeoJSON types the indexer understands are points and polygons. There are a handful of others it should be able to parse too, like MultiPoint, LineString, MultiPolygon...
+
+### Input shape isn't available from query
+If you index a GeoJSON shape, the indexer doesn't store it fully, just its bounding box, so the CBLQueryRow can only tell you the bounding box. (Of course you can fetch the document and re-derive the shape from that.)
