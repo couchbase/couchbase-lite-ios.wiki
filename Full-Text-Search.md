@@ -1,6 +1,6 @@
 Couchbase Lite has some fairly simple but useful support for full-text search, i.e. the kind of search you do in Spotlight or Google.
 
-**As of this writing (September 21, 2013) full-text search is still experimental. You'll need to check out the `fulltext` branch to use it.**
+>**As of this writing (September 23, 2013) full-text search is still experimental. You'll need to check out the `fulltext` branch to use it.**
 
 ## Indexing Text
 
@@ -15,7 +15,7 @@ Any view can index text instead of the regular JSON keys. To do so, you make its
         }
     }) reduceBlock: NULL version: @"1"];
 
-Note: Don't emit both full-text keys and regular JSON keys in the same view! Use separate views instead.
+>Note: Don't emit both full-text keys and regular JSON keys in the same view! Use separate views instead.
 
 ## Searching For Text
 
@@ -58,13 +58,15 @@ By default, query rows are returned in descending order of relevance (by a fairl
         NSLog(@"Text:  %@", [row snippetWithWordStart: @"[" wordEnd: @"]"]);
     }
 
+## Querying with the REST API
+
+To perform a full-text query using the REST API, add the search string as the query parameter `?full_text` to the view query's URL. (Remember to URL-encode any special characters and punctuation, including spaces.) Additionally, if you want snippets in the result, add the query parameter `?snippets=true`.
+
+The rows in the response will not have a `key` property but will have a `matches` property that indicates where the matches occurred in the indexed text. Its value is an array of objects; each object has a `range` property of the form `[byte_offset, byte_length]` and a `term` property that's a number indicating which search term matched.
+
+If you specified the `?snippets` option, each row will also have a `snippet` property containing a snippet of the full text containing the match(es).
+
 ## Limitations
-
-* You can't combine key-based and full-text queries in the same view. A view's `emit` calls should either emit regular keys or the special text objects, not some of each.
-* For this reason, the key-based properties of `CBLQuery` have no effect in a full-text search: `startKey`, `endKey`, `startKeyDocID`, `endKeyDocID`, `keys`.
-* Full-text queries don't support reducing. They don't call the reduce block, and the reduce-based properties have no effect: `mapOnly`, `groupLevel`.
-
-## Issues
 
 ### Poor support for Asian text
 Full-text search relies heavily on _tokenizing_ -- breaking text into words -- and the [tokenizer we're using](https://github.com/illarionov/sqlite3-unicodesn) only supports languages that use space characters between words; that means it can't find word breaks in Asian languages, which typically aren't written with spaces. The result is that indexing won't work, unless spaces are explicitly inserted into the text to be indexed.
@@ -73,3 +75,8 @@ Full-text search relies heavily on _tokenizing_ -- breaking text into words -- a
 
 ### Can't configure language-specific stemming
 _Stemming_ means ignoring grammatical variations in words, like pluralization and verb tenses, for purposes of matching, so that a query for "dog" can match "dogs", and "searching" can match "searches". The current tokenizer we use has language-specific stemming rules for many Western languages, but the language has to be specified when the FTS data table is created, and Couchbase Lite has no API for that yet.
+
+### Not Combinable With Other Offers
+* You can't combine key-based and full-text queries in the same view. A view's `emit` calls should either emit regular keys or the special text objects, not some of each.
+* For this reason, the key-based properties of `CBLQuery` have no effect in a full-text search: `startKey`, `endKey`, `startKeyDocID`, `endKeyDocID`, `keys`.
+* Full-text queries don't support reducing. They don't call the reduce block, and the reduce-based properties have no effect: `mapOnly`, `groupLevel`.
