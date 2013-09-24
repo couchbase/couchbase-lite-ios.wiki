@@ -64,6 +64,8 @@ To perform a full-text query using the REST API, add the search string as the qu
 
 The rows in the response will not have a `key` property but will have a `matches` property that indicates where the matches occurred in the indexed text. Its value is an array of objects; each object has a `range` property of the form `[byte_offset, byte_length]` and a `term` property that's a number indicating which search term matched.
 
+>Note: The `range` values are measured in _bytes_, not characters. They assume UTF-8 encoding.
+
 If you specified the `?snippets` option, each row will also have a `snippet` property containing a snippet of the full text containing the match(es).
 
 ## Limitations
