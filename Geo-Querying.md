@@ -79,6 +79,6 @@ The only GeoJSON types the indexer understands are points and polygons. There ar
 Only bounding boxes are intersected. That means there may be false positives with non-rectangular polygons. If this is important to you, you'll need to do your own math to verify actual intersection.
 
 ### Not Combinable With Other Offers
-* You can't combine key-based and full-text queries in the same view. A view's `emit` calls should either emit regular keys or the special text objects, not some of each.
-* For this reason, the key-based properties of `CBLQuery` have no effect in a full-text search: `startKey`, `endKey`, `startKeyDocID`, `endKeyDocID`, `keys`.
-* Full-text queries don't support reducing. They don't call the reduce block, and the reduce-based properties have no effect: `mapOnly`, `groupLevel`.
+* You can't combine key-based and geo-queries in the same view. A view's `emit` calls should either emit regular keys or the special geo objects, not some of each.
+* For this reason, the key-based properties of `CBLQuery` have no effect in a geo-query: `startKey`, `endKey`, `startKeyDocID`, `endKeyDocID`, `keys`.
+* Geo-queries don't support reducing. They don't call the reduce block, and the reduce-based properties have no effect: `mapOnly`, `groupLevel`.
