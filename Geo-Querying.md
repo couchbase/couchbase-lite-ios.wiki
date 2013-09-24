@@ -1,8 +1,10 @@
-Couchbase Lite has some preliminary support for geometric/geographical querying, which is very useful for working with real-world locations.
+Couchbase Lite has some basic support for geometric/geographical querying, which is very useful for working with real-world locations.
 
-At its simplest, geo-querying involves a data set of 2D points and/or rectangles, and querying to find which of those intersect or lie within a given rectangle. That's all Couchbase Lite supports for now. Once you have that, you can build more complex features on top of it, like polygonal shapes or computing distances.
+At its simplest, geo-querying involves a data set of 2D points and/or rectangles, and querying to find which of those touch or lie within a given rectangle. That's all Couchbase Lite supports for now. Once you have that, you can build more complex features on top of it, like polygonal shapes or computing distances.
 
-**As of this writing (September 22, 2013) geo-querying is still experimental. You'll need to check out the [inaccurately-named] `fulltext` branch to use it.**
+The implementation uses SQLite's [R*tree](http://en.wikipedia.org/wiki/R*_tree) extension, which provides fast searches even for large data sets.
+
+**As of this writing (September 23, 2013) geo-querying is still experimental. You'll need to check out the [inaccurately-named] `fulltext` branch to use it.**
 
 ## Indexing geometries
 
@@ -12,7 +14,7 @@ Any view can index points and rectangles instead of the regular JSON keys. To do
 * `CBLGeoRectKey(double x0, double y0, double x1, double y1)` returns a key representing a rectangle, whose range of x values is [x0, x1) and ditto for y.
 * `CBLGeoJSONKey(NSDictionary*)` takes a parsed [GeoJSON](http://geojson.org) object and makes it a key. The object must currently represent a point or a polygon. (In the latter case only its bounding box is indexed.)
 
-Note: Don't emit both geo keys and regular JSON keys in the same view! Use separate views instead.
+>Note: Don't emit both geo keys and regular JSON keys in the same view! Use separate views instead.
 
 ### Example
 Using individual `x` and `y` properties:
@@ -40,10 +42,16 @@ To query a geo view, set the `CBLQuery`'s `boundingBox` property. Its value is a
 
 ## Getting The Results
 
-The returned `CBLQueryRow`s will have two extra properties set:
+The query will find all indexed shapes whose _bounding boxes_ are contained in, or intersect, the query's bounding box. 
+
+>Note: This test will be accurate for points and rectangles, but not for polygons. If your map function emitted any polygons, you'll need to do some math to test whether they actually intersect your query's bounding box, and skip the ones that don't.
+
+The returned `CBLQueryRow`s will have no `key` properties but will have two extra properties set:
 
 * `boundingBox` is the emitted bounding box as a native `CBLGeoRect`. (If the `map()` call's key was a point instead of a rect, the result will be an empty rect whose min and max coords are equal.)
-* `geometry` is the emitted shape in GeoJSON form, either a rectangle or a point.
+* `geometry` is the original emitted shape in GeoJSON form.
+
+>Note: The coordinates in the `boundingBox` may be slightly inaccurate due to floating-point roundoff error. This is because SQLite stores the coordinates as 32-bit floats. (It does guarantee that the roundoff pushes the edges of the box outwards, not inwards.) The `geometry` does preserve the exact input coordinates.
 
 ### Example:
     for (CBLQueryRow* row in [query rows]) {
@@ -52,13 +60,18 @@ The returned `CBLQueryRow`s will have two extra properties set:
               row.value, bbox.min.x, bbox.min.y, bbox.max.x, bbox.max.y);
     }
 
-## Issues
+## Querying with the REST API
 
-### Performance
-The query implementation is, to be blunt, a hack -- it's just storing coordinates as SQL columns and querying them. This is not going to be very efficient compared to a real geo-querying database like an R-tree. It's probably good enough for small data sets, though.
+To perform a geo-query using the REST API, specify the bounding box by adding the query parameter `?bbox` to the view query's URL. The value of the parameter should be a JSON array of four numbers in the order `[x0, y0, x1, y1]`.
+
+The rows in the response will not have a `key` property but will have a `geometry` property whose value is the GeoJSON shape that was indexed, and a `bbox` property that's the bounding box of the shape in the form `[x0, y0, x1, y1]`.
+
+>Note: As noted above, the coordinates in the `bbox` may have slight roundoff error.
+
+## Limitations
 
 ### Limited GeoJSON support
 The only GeoJSON types the indexer understands are points and polygons. There are a handful of others it should be able to parse too, like MultiPoint, LineString, MultiPolygon...
 
-### Input shape isn't available from query
-If you index a GeoJSON shape, the indexer doesn't store it fully, just its bounding box, so the CBLQueryRow can only tell you the bounding box. (Of course you can fetch the document and re-derive the shape from that.)
+### No fancy intersection tests
+Only bounding boxes are intersected. That means there may be false positives with non-rectangular polygons. If this is important to you, you'll need to do your own math to verify actual intersection.
