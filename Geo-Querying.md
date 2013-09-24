@@ -18,6 +18,7 @@ Any view can index points and rectangles instead of the regular JSON keys. To do
 
 ### Example
 Using individual `x` and `y` properties:
+
     [[db viewNamed: @"places"] setMapBlock: MAPBLOCK({
         if ([doc[@"type"] isEqualToString: @"place"]) {
             emit(CBLGeoPointKey([doc[@"lat"] doubleValue], [doc[@"lon"] doubleValue]),
@@ -26,6 +27,7 @@ Using individual `x` and `y` properties:
     }) reduceBlock: NULL version: @"1"];
 
 Using a GeoJSON property:
+
     [[db viewNamed: @"places"] setMapBlock: MAPBLOCK({
         if ([doc[@"type"] isEqualToString: @"place"]) {
             emit(CBLGeoJSONKey(doc[@"geoJSON"]), doc[@"name"]);
