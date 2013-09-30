@@ -1,37 +1,23 @@
-h2. Theory
 
- * [[Why Couchbase Lite?]]
- * [[Couchbase Lite vs iCloud]]
- * [[FAQ]]
- * [[Couchbase Lite In The Wild]] — a list of shipping apps
+This is the place to discuss development and contribution to Couchbase Lite for iOS. You'll find pages about coding style and running the tests. There are also pages about experimental features (either things that are still in the design phase, or things that are checked in on a branch.) As the features become adopted into the product, their content will move to [official documentation](http://docs.couchbase.com/couchbase-lite/cbl-ios/). So think of this wiki as the cutting edge for contributors.
 
-h2. Guidebook
+h2. Get Started
 
-# [[Introduction|Guide:-Introduction]]
-# [[Couchbase Lite's Data Model|Guide:-Data-Model]]
-# [[Adding Couchbase Lite To Your App|Guide:Adding-Couchbase-Lite-To-Your-App]]
-# [[Working With Documents|Guide:-Documents]]
-# [[Views And Queries|Guide:-Views]]
-# [[Replication|Guide:-Replication]] (including validation, authentication, conflict resolution)
-# [[Data Models|Guide:-Models]]
-# [[The REST API|Guide:-REST]]
-# [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]
+The best resource for getting started is "the Couchbase mobile portal":http://mobile.couchbase.com
 
-h2. Practice
 
- * "API Documentation":http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html
- * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
- * [[Document Design]]
- * [[Asynchronous Operations]]
- * [[Authentication For Sync|Authentication]]
- * [[JavaScript Views]]
- * [[Pre-Installing Databases]]
- * [[Enabling Logging|Logging]]
- * [[Tools For Working With Couchbase Lite|Tools-for-Couchbase-Lite]]
- * [[Diagnosing Exceptions]]
- * [[LiteServ With SSL]]
+
+h2. Community
+
+* [[Couchbase Lite In The Wild]] — a list of shipping apps
+* "Mailing list":https://groups.google.com/forum/#!forum/mobile-couchbase
+* [[Sign the Contributor License Agreement]]
+
+
 
 h2. Demo Apps
+
+The "official demo starts here.":http://docs.couchbase.com/couchbase-lite/cbl-ios/#getting-started-in-5-minutes
 
  * "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo -- The classic demo, a syncable shopping list for iOS. Shows how to display documents in a table view and how to configure replication.
 
@@ -46,3 +32,15 @@ h2. Developing Couchbase Lite
  * [[Replication Algorithm]]
  * [[Coding Style]]
  * [[How To Run (And Write) Unit Tests|Running-Tests]]
+
+
+
+h2. Remnants
+
+* "API Documentation":http://couchbase.github.com/couchbase-lite-ios/docs/html/annotated.html
+* [[Couchbase Lite vs iCloud]]
+* [[FAQ]]
+* [[How Couchbase Lite Differs From CouchDB|Guide:-Differences-From-CouchDB]]
+* [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
+* "Enabling Logging":http://docs.couchbase.com/couchbase-lite/cbl-ios/#logging
+* [[LiteServ With SSL]]
