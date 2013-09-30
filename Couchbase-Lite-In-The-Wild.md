@@ -18,6 +18,8 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 
 ## Android
 
+Please add your Android links as well, we are sending the Android wiki here.
+
 ## Mac OS
 
 ## Other Platforms
