@@ -3,27 +3,13 @@ This is the place to discuss development and contribution to Couchbase Lite for 
 
 h2. Get Started
 
-The best resource for getting started is "the Couchbase mobile portal":http://mobile.couchbase.com
+The best resource for getting started is "the Couchbase mobile portal, with examples, code, etc":http://mobile.couchbase.com
 
-
-
-h2. Community
+h2. Community and Contributing
 
 * [[Couchbase Lite In The Wild]] — a list of shipping apps
-* "Mailing list":https://groups.google.com/forum/#!forum/mobile-couchbase
+* "Mailing list":https://groups.google.com/forum/#!forum/mobile-couchbase for getting started and feedback on your first patch
 * [[Sign the Contributor License Agreement]]
-
-
-
-h2. Demo Apps
-
-The "official demo starts here.":http://docs.couchbase.com/couchbase-lite/cbl-ios/#getting-started-in-5-minutes
-
- * "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo -- The classic demo, a syncable shopping list for iOS. Shows how to display documents in a table view and how to configure replication.
-
- * "Tunes":https://github.com/couchbaselabs/tunes-demo-mac -- An iTunes library browser for Mac OS. Shows how to use grouping and reduce functions to drill down into hierarchically-structured data.
-
- * "TouchWiki":https://github.com/couchbaselabs/TouchWiki-iOS -- A wiki client for iOS. A larger demo that shows how to model documents as Objective-C classes, how to save local drafts of changes, and has a fairly sophisticated replication UI.
 
 h2. Developing Couchbase Lite
 
@@ -32,6 +18,19 @@ h2. Developing Couchbase Lite
  * [[Replication Algorithm]]
  * [[Coding Style]]
  * [[How To Run (And Write) Unit Tests|Running-Tests]]
+
+h2. Demo Apps
+
+ The "official demo starts here.":http://docs.couchbase.com/couchbase-lite/cbl-ios/#getting-started-in-5-minutes
+
+<!--
+
+
+ * "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo -- The classic demo, a syncable shopping list for iOS. Shows how to display documents in a table view and how to configure replication.
+
+ * "Tunes":https://github.com/couchbaselabs/tunes-demo-mac -- An iTunes library browser for Mac OS. Shows how to use grouping and reduce functions to drill down into hierarchically-structured data.
+
+ * "TouchWiki":https://github.com/couchbaselabs/TouchWiki-iOS -- A wiki client for iOS. A larger demo that shows how to model documents as Objective-C classes, how to save local drafts of changes, and has a fairly sophisticated replication UI.
 
 
 
@@ -44,3 +43,5 @@ h2. Remnants
 * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
 * "Enabling Logging":http://docs.couchbase.com/couchbase-lite/cbl-ios/#logging
 * [[LiteServ With SSL]]
+
+-->
