@@ -14,7 +14,7 @@ Returns list of all sync sessions this database has, ordered by remote.
 
 ### POST /mydb/_sync
 
-It would be nice if this is idempotent: eg the docid is derived from the sync options somehow. I think we do that already. - CA
+It would be nice if this is idempotent: eg the docid is derived from the sync options somehow. I think we do that already.
 
 Create a new sync session. Redirects to the sync session url. Here are some of the options in the JSON object:
 
