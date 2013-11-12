@@ -1,3 +1,4 @@
+<!--
 ## Not Building Couchbase Lite ##
 
 If you'd rather, you can download pre-built libraries. This is probably the best path unless you want to troubleshoot by stepping into the framework code, or want to make changes to Couchbase Lite itself.
@@ -7,7 +8,7 @@ Our build-bot runs hourly, 24/7/365, and generates builds of the latest commits.
 Once you've got the library, skip down to "Linking Couchbase Lite Into Your Own App".
 
 If you'd rather be l33t and build it yourself, read on...
-
+-->
 ## Building The Framework ##
 
  1. Use Git to clone the Couchbase Lite repository to your local disk. For example: "`git clone git://github.com/couchbase/couchbase-lite-ios.git`"
@@ -18,7 +19,7 @@ If you'd rather be l33t and build it yourself, read on...
     * For an optimized build, choose "Archive" from the "Product" menu. Then use the Organizer window's Archives tab to find the archive and the `CouchbaseLite.framework` it contains.
     * For a debug build, choose the "Build" command instead. Finding the framework can be tricky as it's buried deep in the build directory, whose location varies depending on your Xcode preferences. Look at the build log in the log navigator pane and the last line of output should include its path.
 
-In the future you can update to the latest Couchbase Lite by running "`git pull`" in the Couchbase Lite directory, then building the project again.
+In the future you can update to the latest Couchbase Lite by running "`git pull`" in the Couchbase Lite directory, then `git submodule update`, then building the project again.
 
 ## Building The Demo Apps ##
 
