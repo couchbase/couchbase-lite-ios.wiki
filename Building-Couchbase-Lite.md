@@ -30,7 +30,8 @@ In the future, you can update to the latest sources by running "`git pull`" in t
 
 The regular iOS build does _not_ include a 64-bit ARM binary, because we couldn't figure out a way to add that while retaining Xcode 4 compatibility in the project. So until we drop Xcode 4, you have to build a separate 64-bit framework for your 64-bit iOS apps.
 
-<img src="https://f.cloud.github.com/assets/43241/1503543/7a83792c-48ac-11e3-852b-b8a4ed4210cb.png" width=400 float=right>
+<img src="https://f.cloud.github.com/assets/43241/1503543/7a83792c-48ac-11e3-852b-b8a4ed4210cb.png" width=500 align=right>
+
 1. Open the project and select the "CBL iOS" scheme, as above.
 2. Choose "Edit Scheme" from the scheme pop-up.
 3. Choose "Archive" from the list on the left of the scheme sheet.
