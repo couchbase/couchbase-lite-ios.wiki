@@ -11,15 +11,33 @@ If you'd rather be l33t and build it yourself, read on...
 -->
 ## Building The Framework ##
 
+### Checking Out The Code
+
  1. Use Git to clone the Couchbase Lite repository to your local disk. For example: "`git clone git://github.com/couchbase/couchbase-lite-ios.git`"
  2. In that directory run "`git submodule init`" and then "`git submodule update`". This will clone some external Git repositories into the vendor/ subdirectory.
+
+In the future, you can update to the latest sources by running "`git pull`" in the Couchbase Lite directory, then `git submodule update`.
+
+### Building
+
  3. Open CouchbaseLite.xcodeproj.
  4. Select the "CBL iOS" or "CBL Mac" scheme.
- 4. The next step depends on whether you want an optimized or a debug build:
+ 5. The next step depends on whether you want an optimized or a debug build:
     * For an optimized build, choose "Archive" from the "Product" menu. Then use the Organizer window's Archives tab to find the archive and the `CouchbaseLite.framework` it contains.
     * For a debug build, choose the "Build" command instead. Finding the framework can be tricky as it's buried deep in the build directory, whose location varies depending on your Xcode preferences. Look at the build log in the log navigator pane and the last line of output should include its path.
 
-In the future you can update to the latest Couchbase Lite by running "`git pull`" in the Couchbase Lite directory, then `git submodule update`, then building the project again.
+### 64-Bit iOS
+
+The regular iOS build does _not_ include a 64-bit ARM binary, because we couldn't figure out a way to add that while retaining Xcode 4 compatibility in the project. So until we drop Xcode 4, you have to build a separate 64-bit framework for your 64-bit iOS apps.
+
+1. Open the project and select the "CBL iOS" scheme, as above.
+2. Choose "Edit Scheme" from the scheme pop-up.
+3. Choose "Archive" from the list on the left of the scheme sheet.
+4. Change the "Build Configuration" pop-up from "Release" to "Release 64bit".
+5. Press "OK".
+6. Choose "Archive" from the "Product" menu.
+
+Note: The configuration change you make in step 4 is persistent, so if you want to build a 32-bit framework later on you'll have to follow similar steps to change the configuration back to "Release".
 
 ## Building The Demo Apps ##
 
