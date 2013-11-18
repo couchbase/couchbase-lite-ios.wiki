@@ -28,12 +28,12 @@ Your code isn't ready to compile yet, though! There are some changes you'll need
 
 ## Initializing Couchbase Lite
 
-The boilerplate code for initialization has changed. Instead of using `CouchTouchDBServer`, you use `CBLDatabaseManager`, like so:
+The boilerplate code for initialization has changed. Instead of using `CouchTouchDBServer`, you use `CBLManager`, like so:
 
     // Open the database, creating it on the first run:
     NSError* error;
-    CBLDatabase* db = [[CBLDatabaseManager sharedInstance] createDatabaseNamed: @"grocery-sync"
-                                                                       error: &error];
+    CBLDatabase* db = [[CBLManager sharedInstance] createDatabaseNamed: @"grocery-sync"
+                                                                 error: &error];
     if (!db)
         [self showAlert: @"Couldn't open database" error: error fatal: YES];
 
@@ -80,7 +80,7 @@ There is no more design-document class. Instead you access views through `-[CBLD
 
 ## Other Changes
 
-* `CouchServer` becomes `CBLDatabaseManager` (since there really isn't any server involved.)
+* `CouchServer` becomes `CBLManager` (since there really isn't any server involved.)
 * `CouchReplication` and `CouchPersistentReplication` are finally unified into a single `CBLReplication` class. All replications are initially created as non-persistent; to make one persistent, set its `persistent` property.
 
 ## Anything Else?
