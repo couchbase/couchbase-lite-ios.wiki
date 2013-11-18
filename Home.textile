@@ -8,6 +8,7 @@ The best resource for getting started is "the Couchbase mobile portal, with exam
 
 h2. Tech Notes
 
+* [[Beta 3 Changes]]
 * "Enabling Logging":http://docs.couchbase.com/couchbase-lite/cbl-ios/#logging
 * [[LiteServ With SSL]]
 * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
