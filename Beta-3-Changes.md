@@ -8,6 +8,7 @@ A list-in-progress of changes from beta 1 to beta 3 (there was no beta 2.)
 * Database compaction now "prunes" the oldest revisions once a document's revision history grows beyond a maximum length.
 * Pull replications can now optionally poll, by checking the server periodically rather than leaving an open socket connection. (There's no high-level API for this; set the `"poll"` property of a CBLReplication to a numeric value denoting the poll interval in milliseconds.)
 * CBLModel now supports all remaining scalar property types (added support for 64-bit integers and 32-bit floats.)
+* Made concurrency more flexible, by allowing Couchbase Lite to run on a dispatch queue and adding a way to call it from any thread.
 * Added a double-clickable app version of LiteServ to make it easier to run.
 * Support for 64-bit iOS apps (requires a [custom build](https://github.com/couchbase/couchbase-lite-ios/wiki/Building-Couchbase-Lite#64-bit-ios) for now.)
 
@@ -52,6 +53,7 @@ or which were never downloaded by a pull replication.
 #### CBLReplication
 
 * Added `.network`, to configure whether a replication is allowed to run over cell connections.
+* `.doc_ids` lets you specify a set of documents to sync (this property existed before but didn't do anything.)
 
 #### CBLQuery
 
