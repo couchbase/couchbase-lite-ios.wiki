@@ -1,4 +1,4 @@
-A list-in-progress of changes from beta 1 to beta 3 (there was no beta 2.)
+A list-in-progress of changes from beta 1 to beta 2.
 
 ### New Features
 
