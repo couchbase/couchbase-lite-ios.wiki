@@ -1,4 +1,4 @@
-We've gone through an in-depth API review recently, in preparation for implementing a native Java API in the Android version of Couchbase Lite, and in anticipation of other potential languages like C#. This gave us a chance to make some naming simpler and more consistent, and remove some questionably-useful old methods.
+We've gone through an in-depth API review recently, in preparation for implementing a native Java API in the Android version of Couchbase Lite, and in anticipation of other potential languages like C#. This gave us a chance to make some naming simpler and more consistent, and remove some questionably-useful old methods. (We even have a language-neutral [API spec](https://github.com/couchbaselabs/couchbase-lite-api/blob/master/README.md).)
 
 Updating your code to new APIs is never pleasant, but we'll try to make it as smooth as we can. For the time being (in beta 2) the old method and property names are still available, but marked as deprecated. Xcode will issue warnings for these, and the warning messages will tell you what name to use instead.
 
