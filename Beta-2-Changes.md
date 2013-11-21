@@ -2,8 +2,8 @@ A list-in-progress of changes from beta 1 to beta 2.
 
 ### New Features
 
-* Support for [[Full Text Search]].
-* Support for basic [[Geo Querying]].
+* Experimental support for [[Full Text Search]].
+* Experimental support for basic [[Geo Querying]].
 * The replicator can now sync specific sets of documents, using the `CBLReplication.doc_ids` property (which already existed but didn't do anything before.)
 * Database compaction now "prunes" the oldest revisions once a document's revision history grows beyond a maximum length.
 * Pull replications can now optionally poll, by checking the server periodically rather than leaving an open socket connection. (There's no high-level API for this; set the `"poll"` property of a CBLReplication to a numeric value denoting the poll interval in milliseconds.)
