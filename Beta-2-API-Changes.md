@@ -4,6 +4,7 @@ Updating your code to new APIs is never pleasant, but we'll try to make it as sm
 
 ### CBLAttachment
 
+* Removed initializer. You no longer create CBLAttachment objects directly; instead they're created by the `setAttachmentNamed...` methods of CBLModel and CBLNewRevision.
 * `body` --> `content`
 * `bodyURL` --> `contentURL`
 * `updateBody:contentType:error` is deprecated: instead you should explicitly create a new revision and change the content of the attachment in it.
