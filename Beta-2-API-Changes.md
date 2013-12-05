@@ -36,7 +36,7 @@ In a few cases we weren't able to support the old naming, so you'll get unavoida
 
 ### CBLModel
 
-* `addAttachment:named:` --> setAttachmentNamed:withContentType:content:`. 
+* `addAttachment:named:` --> `setAttachmentNamed:withContentType:content:`. 
 
 ### CBLQuery _et al_
 
@@ -50,11 +50,6 @@ In a few cases we weren't able to support the old naming, so you'll get unavoida
 
 * Note: CBLLiveQuery still has a `rows` property even though it was removed from CBLQuery. This is the correct way to get the result of a live query.
 * Added `lastError` to get the status of the last query refresh.
-
-#### CBLQueryEnumerator
-
-Added `stale`.
-Added `reset`.
 
 #### CBLQueryRow
 
