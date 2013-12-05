@@ -2,6 +2,8 @@ We've gone through an in-depth API review recently, in preparation for implement
 
 Updating your code to new APIs is never pleasant, but we'll try to make it as smooth as we can. For the time being (in beta 2) the old method and property names are still available, but marked as deprecated. Xcode will issue warnings for these, and the warning messages will tell you what name to use instead.
 
+**Note:** This page only describes pre-existing APIs that changed. For a list of _new_ APIs in beta 2, see [[Beta 2 Changes]].
+
 ### CBLAttachment
 
 * Removed initializer. You no longer create CBLAttachment objects directly; instead they're created by the `setAttachmentNamed...` methods of CBLModel and CBLNewRevision.
