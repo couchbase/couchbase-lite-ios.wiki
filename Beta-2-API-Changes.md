@@ -19,6 +19,7 @@ Updating your code to new APIs is never pleasant, but we'll try to make it as sm
 * `queryAllDocuments` --> `createAllDocumentsQuery`
 * `defineValidation:asBlock:` --> `setValidationNamed:asBlock:`
 * `defineFilter:asBlock:` --> `setFilterNamed:asBlock:`
+* Validation blocks no longer have a `BOOL` return type; to reject the revision, call `[context reject]` instead of returning `NO`.
 
 ### CBLDocument
 
@@ -35,7 +36,7 @@ Updating your code to new APIs is never pleasant, but we'll try to make it as sm
 
 ### CBLQuery _et al_
 
-* `stale` --> `staleness`
+* `stale` --> `indexUpdateMode`
 * `rows` --> `rows:` (Now takes an "out" `NSError*` parameter.)
 * Removed `rowsIfChanged`
 * `runAsync:` completion block now takes an additional parameter of type `NSError*`
@@ -60,6 +61,7 @@ Added `reset`.
 * `create_target` --> `createTarget`
 * `query_params` --> `filterParams`
 * `doc_ids` --> `documentIDs`
+* `mode` --> `status`
 * `error` --> `lastError`
 * `completed` --> `completedChangesCount`
 * `total` --> `changesCount`
