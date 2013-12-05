@@ -28,6 +28,7 @@ There's a separate page detailing the [[Beta 2 API Changes]].
 
 #### CBLDatabase
 
+* Added `existingDocumentWithID:`. Unlike `documentWithID:` this method immediately loads the document from the database, and returns `nil` if no such document exists.
 * Added `-replaceUUIDs` as a temporary fix for copied databases (see bug #145)
 * Added `-replicationToURL:`, `-replicationFromURL:` and `-replicationsWithURL:exclusively:`, which don't automatically start the replication(s). Deprecated the methods these replaced.
 * Added `.maxRevTreeDepth` to control the behavior of pruning during compaction (see above).
@@ -55,12 +56,18 @@ or which were never downloaded by a pull replication.
 * Added `-startPersistentReplications` method to give explicit control over when to start persistent replications.
 * Added `.dispatchQueue` to allow Couchbase Lite to be scheduled on a GCD dispatch queue rather than a thread.
 
+#### CBLQuery
+
+* Added `.allDocsMode` to configure what `-queryAllDocuments` queries return. (This replaces the `.includeDeleted` property.) This allows for finding conflicted documents. `CBLQueryRow.conflictingRevisions` indicates the conflicts.
+* Added several properties and methods to `CBLQuery` and `CBLQueryRow` for full-text search and geo-queries. (These are in categories, declared in the headers `CBLQuery+FullTextSearch.h` and `CBLQuery+Geo.h`.)
+* Added `-[CBLQueryEnumerator reset]`, to restart the enumeration. (This doesn't re-evaluate the query; it just moves the cursor so the next call to `-nextRow` will start from the beginning.)
+* Added `CBLQueryEnumerator.stale`, which lets you check whether a query's results are still up-to-date with the database.
+
 #### CBLReplication
 
 * Added `.network`, to configure whether a replication is allowed to run over cell connections.
 * `.doc_ids` lets you specify a set of documents to sync (this property existed before but didn't do anything.)
 
-#### CBLQuery
+#### CBLRevision
 
-* Added `.allDocsMode` to configure what `-queryAllDocuments` queries return. (This replaces the `.includeDeleted` property.) This allows for finding conflicted documents. `CBLQueryRow.conflictingRevisions` indicates the conflicts.
-* Added several properties and methods to `CBLQuery` and `CBLQueryRow` for full-text search and geo-queries. (These are in categories, declared in the headers `CBLQuery+FullTextSearch.h` and `CBLQuery+Geo.h`.)
+* The `.parentRevision` property is now available for saved revisions, so you can use it to walk up the revision tree to find a revision's ancestors. This is very useful in conflict resolution.
