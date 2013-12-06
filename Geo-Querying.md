@@ -64,7 +64,7 @@ The returned `CBLQueryRow`s will have no `key` properties but will have two extr
 
 ## Querying with the REST API
 
-To perform a geo-query using the REST API, specify the bounding box by adding the query parameter `?bbox` to the view query's URL. The value of the parameter should be a JSON array of four numbers in the order `[x0, y0, x1, y1]`. (Remember to URL-encode the JSON.)
+To perform a geo-query using the REST API, specify the bounding box by adding the query parameter `?bbox` to the view query's URL. The value of the parameter should be the four coordinate values separated with commas, in the order `x0,y0,x1,y1`.
 
 The rows in the response will not have a `key` property but will have a `geometry` property whose value is the GeoJSON shape that was indexed, and a `bbox` property that's the bounding box of the shape in the form `[x0, y0, x1, y1]`.
 
