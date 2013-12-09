@@ -1,6 +1,4 @@
-Couchbase Lite has some fairly simple but useful support for full-text search, i.e. the kind of search you do in Spotlight or Google.
-
->**As of this writing (September 23, 2013) full-text search is still experimental. You'll need to check out the `fulltext` branch to use it.**
+Couchbase Lite (beta 2 or later) has some fairly simple but useful support for full-text search, i.e. the kind of search you do in Spotlight or Google.
 
 ## Indexing Text
 
