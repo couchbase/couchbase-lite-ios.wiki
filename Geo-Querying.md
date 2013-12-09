@@ -1,10 +1,8 @@
-Couchbase Lite has some basic support for geometric/geographical querying, which is very useful for working with real-world locations.
+Couchbase Lite (beta 2 or later) has some basic support for geometric/geographical querying, which is very useful for working with real-world locations.
 
 At its simplest, geo-querying involves a data set of 2D points and/or rectangles, and querying to find which of those touch or lie within a given rectangle. That's all Couchbase Lite supports for now. Once you have that, you can build more complex features on top of it, like polygonal shapes or computing distances.
 
 The implementation uses SQLite's [R*tree](http://en.wikipedia.org/wiki/R*_tree) extension, which provides fast searches even for large data sets.
-
->**As of this writing (September 23, 2013) geo-querying is still experimental. You'll need to check out the [inaccurately-named] `fulltext` branch to use it.**
 
 ## Indexing geometries
 
