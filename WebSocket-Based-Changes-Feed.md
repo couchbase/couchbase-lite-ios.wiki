@@ -21,6 +21,8 @@ Once the connection is open, the server sends textual messages. The messages are
       {"seq":1023,"id":"beer_Iowa_Pale_Ale","changes":[{"rev":"1-db962c6d93c3f1720cc7d3b6e50ac9df"}]}
     ]
 
-(The current server implementation sends only one notification per message, but this could change. Clients should accept any number.)
+(The current server implementation sends at most one notification per message, but this could change. Clients should accept any number.)
+
+An empty array is a special case: it denotes that at this point the feed has finished sending the backlog of existing revisions, and will now wait until new revisions are created. It thus indicates that the client has "caught up" with the current state of the database.
 
 The `websocket` mode behaves like the `continuous` mode: after the backlog of notifications is sent, the connection remains open and new notifications are sent as they occur.
