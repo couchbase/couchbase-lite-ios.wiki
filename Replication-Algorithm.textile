@@ -47,9 +47,9 @@ h3. Performance
 
 — Also for efficiency, the number of revisions passed in a single @_revs_diff@ or @_bulk_docs@ call should be large. This means the implementation should group together revisions arriving from previous steps until a sufficient number have arrived or sufficient time has elapsed.
 
-— From my limited testing, the performance bottleneck in the current algorithm seems to be in fetching the new revisions from the source. I think this is due to the overhead of handling many separate HTTP requests. It should be possible to speed up replication by introducing a new API call that fetches revisions in bulk. (The @_all_docs@ call can fetch a list of revisions, but currently can't be told to include revision histories.)
+— From my limited testing, the performance bottleneck in the current algorithm seems to be in fetching the new revisions from the source. I think this is due to the overhead of handling many separate HTTP requests. In the Couchbase Sync Gateway I've sped up replication by introducing a new nonstandard API call, @_bulk_get@, that fetches revisions in bulk as nested MIME multipart bodies. (The standard @_all_docs@ call can fetch a list of revisions, but currently can't be told to include revision histories.)
 
-- A limited case of the above-mentioned bulk-get optimization is possible with the current API: revisions of generation 1 (revision ID starts with "@1-@") can be fetched in bulk via @_all_docs@, because by definition they have no revision histories. Unfortunately @_all_docs@ can't include attachment bodies, so if it returns a document whose JSON indicates it has attachments, those will have to be fetched separately. Nonetheless, this optimization can help significantly, and is currently implemented in Couchbase Lite.
+- A limited case of the above-mentioned bulk-get optimization is possible with the standard API: revisions of generation 1 (revision ID starts with "@1-@") can be fetched in bulk via @_all_docs@, because by definition they have no revision histories. Unfortunately @_all_docs@ can't include attachment bodies, so if it returns a document whose JSON indicates it has attachments, those will have to be fetched separately. Nonetheless, this optimization can help significantly, and is currently implemented in Couchbase Lite.
 
 h2. API Calls Used
 
