@@ -20,7 +20,7 @@ h2. Community and Contributing
 
 * [[Couchbase Lite In The Wild]] — a list of shipping apps
 * "Mailing list":https://groups.google.com/forum/#!forum/mobile-couchbase for getting started and feedback on your first patch
-* [Diagnosing exceptions](http://docs.couchbase.com/couchbase-lite/cbl-ios/#diagnosing-exceptions) to make your bug reports more useful
+* "Diagnosing exceptions":http://docs.couchbase.com/couchbase-lite/cbl-ios/#diagnosing-exceptions to make your bug reports more useful
 * [[Sign the Contributor License Agreement]]
 
 h2. Working On Couchbase Lite
