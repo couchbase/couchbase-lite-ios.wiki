@@ -5,8 +5,16 @@ Signing a document provides these benefits:
 * Any later modification of the document can be detected, as it'll invalidate the signature.
 
 Thus a signature serves as a form of authentication. Why do we need this when the Sync Gateway already supports several types of authentication?
-* It authenticates a _document_, not a _connection_. This is a very important distinction when documents are replicated, especially when the replication can involve more than one server. A document may be forwarded by an entity that didn't create it, so the fact that the replicator connection is authenticated does not authenticate the document. The document has to carry its own credentials.
+* It authenticates a _document_, not a _connection_. This is a very important distinction when documents are replicated, especially when they can pass between multiple servers. A document may be forwarded by an entity that didn't create it, so the fact that the replicator connection is authenticated does not authenticate the document. The document has to carry its own credentials.
 * Asymmetric keys allow for many types of identity and authentication. In the simplest case, an entity can create a key-pair and use the public key as its sole identification; this is useful even though it doesn't tie that entity to any external form of ID. More complex systems can use a hierarchical public-key infrastructure like X.509 or a "web of trust" like PGP.
+
+## Usage
+
+There are two main algorithms here: the signature algorithm takes a JSON object and a private key and produces a signature object, and the verification algorithm takes a JSON object and a signature object and determines whether or not the signature is valid for that object.
+
+Unlike some other JSON-signature systems, the object being signed doesn't need to be specially encoded. This is important because it doesn't get in the way of systems (like Couchbase Lite or CouchDB) that read the object.
+
+Another advantage is that the signature doesn't need to be contained in the signed object (or vice versa.) It is common for the signature to be contained -- and there's a special `(signed)` property defined for it -- but there are situations where this isn't practical. For example, some storage systems may require metadata such as a signature to be stored externally. In this case it's up to the application to have a way to find the signature of an object.
 
 ## Data Formats
 
@@ -53,6 +61,35 @@ There is no standard for canonical JSON encoding yet, but [the OLPC group has do
 
 Note: Non-integers are forbidden because different formatting libraries will convert them to textual form in different ways.
 
-Note: Integers are restricted to 48-bit, not 64-bit, because many JSON parsers convert numbers to double-precision floating point, which is a 64-bit value but only has about 50 bits of mantissa.
+Note: Integers are restricted to 48-bit, not 64-bit, because many JSON parsers convert numbers to double-precision floating point, which is a 64-bit value but only has about 50 bits of precision (mantissa).
 
 Note: The linked OLPC spec says "string are uninterpreted bytes" and "arbitrary [binary] content may be represented as a string -- this is untrue. The JSON specification states that "a string is a sequence of zero or more Unicode characters". The _encoding_ of a string must therefore be valid UTF-8 data.
+
+### Creating A JSON Signature
+
+1. Compute the canonical digest of the object being signed.
+2. Create an unfinished signature object with only `digest` and `key` properties.
+3. If desired, add `date` and `expires` properties.
+3. Add any other optional properties desired.
+4. Compute the canonical digest of the unfinished signature object.
+5. Generate a digital signature of the canonical digest from step 4, using the private key that matches the public key used in step 2.
+6. Add the base64-encoded signature as the `sig` property of the signature object.
+
+Note: The purpose of removing underscore-prefixed properties from the canonical form is to exclude those properties from the signature. 
+
+### Verifying A JSON Signature
+
+1. If the signature contains a `date` property:
+  1. If that date is in the future, **fail (not valid yet, or else there's unacceptable clock skew.)**
+  2. If the signature also contains an `expires` property, add that number of seconds to the `date`. If the resulting time is in the past, **fail (signature expired).**
+1. Temporarily remove from the target object any properties that should not be considered part of its content; for instance, metadata like a date received (or the `(signed)` property itself, in the case of a signed object.)
+1. Compute the canonical digest of the target object, using the algorithm given in the signature's `digest` property.
+2. Compare this digest with the one contained in the `digest` property of the signature. If they aren't equal, **fail (the object does not match what was signed.)**
+3. Copy the signature object and remove the `sig` property from the copy.
+4. Compute the canonical digest of the copied signature object.
+5. Verify the digest against the signature contained in the `sig` property, using the public key contained in the `key` property. If verification fails, **fail (the signature itself has been altered.)**
+6. Otherwise **succeed: the signature is valid!**
+
+At any step:
+* If any value in the signature object is invalid (date not in ISO-8601 format, invalid base64, digest not expressed as 2-element array, etc.), then **fail (the signature is syntactically invalid).**
+* If any algorithm string is unrecognized or the program can't perform that algorithm, then **fail (not possible to verify the signature.)** It is not known whether the signature is valid, but the application should _not_ trust the signature or the object that was signed.
