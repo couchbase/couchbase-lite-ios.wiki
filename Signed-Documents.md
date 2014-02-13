@@ -2,11 +2,11 @@ This is a spec for digitally signing a JSON document. It's not tied to Couchbase
 
 Signing a document provides these benefits:
 * The enclosed public key can be used as an identifier of the entity that signed the document.
-* Any later modification of the document can be detected, as it'll invalidate the signature.
+* Any unauthorized modification of the document can be detected, as it'll invalidate the signature.
 
-Thus a signature serves as a form of authentication. Why do we need this when the Sync Gateway already supports several types of authentication?
-* It authenticates a _document_, not a _connection_. This is a very important distinction when documents are replicated, especially when they can pass between multiple servers. A document may be forwarded by an entity that didn't create it, so the fact that the replicator connection is authenticated does not authenticate the document. The document has to carry its own credentials.
-* Asymmetric keys allow for many types of identity and authentication. In the simplest case, an entity can create a key-pair and use the public key as its sole identification; this is useful even though it doesn't tie that entity to any external form of ID. More complex systems can use a hierarchical public-key infrastructure like X.509 or a "web of trust" like PGP.
+Thus a signature serves as a form of authentication. Why do we need this when servers like the Sync Gateway and CouchDB already supports several types of authentication?
+* The signature authenticates a _document_, not a _connection_. This is a very important distinction when documents are replicated, especially when they can pass between multiple servers. A document may be forwarded by an entity that didn't create it, so the fact that the replicator connection is authenticated does _not_ authenticate the document. The document has to carry its own credentials.
+* Public keys allow for many types of identity and authentication. In the simplest case, an entity can create a key-pair and use the public key as its sole identification; this is useful even though it doesn't tie that entity to any external form of ID. More complex systems can use a hierarchical public-key infrastructure like X.509 or a "web of trust" like PGP.
 
 ## Usage
 
@@ -21,8 +21,15 @@ Another advantage is that the signature doesn't need to be contained in the sign
 ### Algorithmic Blob
 
 This is a data blob, tagged with the identity of the algorithm that produced it. It's encoded as an array of two strings:
-1. A short string identifying the algorithm or algorithm family, e.g. "SHA1" for the SHA-1 algorithm.
+1. A short string identifying the algorithm or algorithm family, e.g. "SHA" for the SHA digest algorithms.
 2. The base64-encoded data blob.
+
+It's not necessary to use separate algorithm strings for every size variation of an algorithm, since the size can be determined by the length of the associated blob. For example, instead of "RSA-2048" and "RSA-4096", just "RSA" suffices since the associated key already determines the key size.
+
+#### Standard Format Strings
+
+* `SHA`: A SHA-family digest (SHA-1, SHA-256, etc.)
+* `RSA`: An RSA-format key or signature.
 
 ### Signature Object
 
@@ -79,17 +86,31 @@ Note: The purpose of removing underscore-prefixed properties from the canonical 
 
 ### Verifying A JSON Signature
 
-1. If the signature contains a `date` property:
-  1. If that date is in the future, **fail (not valid yet, or else there's unacceptable clock skew.)**
-  2. If the signature also contains an `expires` property, add that number of seconds to the `date`. If the resulting time is in the past, **fail (signature expired).**
 1. Temporarily remove from the target object any properties that should not be considered part of its content; for instance, metadata like a date received (or the `(signed)` property itself, in the case of a signed object.)
 1. Compute the canonical digest of the target object, using the algorithm given in the signature's `digest` property.
 2. Compare this digest with the one contained in the `digest` property of the signature. If they aren't equal, **fail (the object does not match what was signed.)**
 3. Copy the signature object and remove the `sig` property from the copy.
 4. Compute the canonical digest of the copied signature object.
 5. Verify the digest against the signature contained in the `sig` property, using the public key contained in the `key` property. If verification fails, **fail (the signature itself has been altered.)**
-6. Otherwise **succeed: the signature is valid!**
+1. If the signature contains a `date` property:
+  1. If that date is in the future, **fail (not valid yet, or else there's unacceptable clock skew.)**
+  2. If the signature also contains an `expires` property, add that number of seconds to the `date`. If the resulting time is in the past, **fail (signature expired).**
+6. **Succeed: the signature is valid!**
 
 At any step:
 * If any value in the signature object is invalid (date not in ISO-8601 format, invalid base64, digest not expressed as 2-element array, etc.), then **fail (the signature is syntactically invalid).**
 * If any algorithm string is unrecognized or the program can't perform that algorithm, then **fail (not possible to verify the signature.)** It is not known whether the signature is valid, but the application should _not_ trust the signature or the object that was signed.
+
+
+## Example
+
+```json
+{
+    "digest": ["SHA", "CVVhu8Ux+kv7dZHV+9gV7q5tWVA="],
+    "key": [
+        "RSA",
+        "MIIBCgKCAQEAyjt5YE/R0f8fkQS95RjV0KqogjtNIIMiv7EuxYZLXL0AxXHKH13VmUTUis9PjtlsW3CoBNldPUyj5Xmujn39AlIhTioUXtBOrySrfAiaqfo28ytavY2q2X75YzQwLbTt1mRaP4Vl/NyYFf1sx7EfBoC807VcXbSbajxf7T5E9o/zwBgTME6nvXy1OPT+LkOHPmoat9RM37rOhBhA1hLHG2zxeQum31Ck0TrKJrefgmITQQ/SQsX5d8b9vXwvYrc7enGU0EfxBL4Ni62+mPYuFkh6uYrvoTNZ0wqSnhljF8C8JsxwQZ7zUWvRFhpsR1Xk71XYGcis/ZxiWXOQ+7LvAQIDAQAB"
+    ],
+    "sig": "nBMh3nrOPwsQIrduAhHSaXIwtHQ74xFz0S4YN2IrSPhxUtTomuRSwO0vHHjHHZFKyReYJUikmVrJ7gkObdO325E07bRYfRG2phao1R1D/Jmj0rBEhAXaDbkfSd99URJjzsjxCagwRXU2JjrjNsih53dUJXKwYcyPpjgwhBy7Nzs8PjJCr4szA//ckLtSBI8G5pjY8eTrPR2udLIflwUgji51sxRvT6+GRFjqWH9JeLPoyvK6J1E3+xsCj397dUAcodCgomotnjghC/VywK/O7wDjgA9aj8/OyMhTyf3MPGjF05zQj2ggjo76Yuqz9Z7aHp5A9eJeARNKqTy2646gWQ=="
+}
+```
