@@ -1,4 +1,4 @@
-This is a spec for digitally signing a JSON document. It's not tied to Couchbase Lite (or the Couchbase Sync Gateway) though it was created for use with them. Nor do those products require signed documents.
+This is a specification for digitally signing a JSON document. It's not tied to Couchbase Lite (or the Couchbase Sync Gateway) though it was created for use with them. Nor do those products require signed documents.
 
 Signing a document provides these benefits:
 * The enclosed public key can be used as an identifier of the entity that signed the document.
@@ -7,6 +7,8 @@ Signing a document provides these benefits:
 Thus a signature serves as a form of authentication. Why do we need this when servers like the Sync Gateway and CouchDB already supports several types of authentication?
 * The signature authenticates a _document_, not a _connection_. This is a very important distinction when documents are replicated, especially when they can pass between multiple servers. A document may be forwarded by an entity that didn't create it, so the fact that the replicator connection is authenticated does _not_ authenticate the document. The document has to carry its own credentials.
 * Public keys allow for many types of identity and authentication. In the simplest case, an entity can create a key-pair and use the public key as its sole identification; this is useful even though it doesn't tie that entity to any external form of ID. More complex systems can use a hierarchical public-key infrastructure like X.509 or a "web of trust" like PGP.
+
+**History:** This is an evolution of an [earlier spec](http://wiki.apache.org/couchdb/SignedDocuments) that I first wrote in 2009. The data format has been simplified but the basic principles are the same. This in turn was heavily influenced by [SDSI](http://groups.csail.mit.edu/cis/sdsi.html), an experimental public-key infrastructure that used S-expressions as its universal data representation.
 
 ## Usage
 
