@@ -21,6 +21,7 @@ Another advantage is that the signature doesn't need to be contained in the sign
 ### Algorithmic Blob
 
 This is a data blob, tagged with the identity of the algorithm that produced it. It's encoded as an array of two strings:
+
 1. A short string identifying the algorithm or algorithm family, e.g. "SHA" for the SHA digest algorithms.
 2. The base64-encoded data blob.
 
@@ -29,7 +30,7 @@ It's not necessary to use separate algorithm strings for every size variation of
 #### Standard Format Strings
 
 * `SHA`: A SHA-family digest (SHA-1, SHA-256, etc.)
-* `RSA`: An RSA-format key or signature.
+* `RSA`: An RSA public key, encoded in ASN.1 BSAFE format
 
 ### Signature Object
 
