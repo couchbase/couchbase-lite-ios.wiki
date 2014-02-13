@@ -71,7 +71,7 @@ Note: Non-integers are forbidden because different formatting libraries will con
 
 Note: Integers are restricted to 48-bit, not 64-bit, because many JSON parsers convert numbers to double-precision floating point, which is a 64-bit value but only has about 50 bits of precision (mantissa).
 
-Note: The linked OLPC spec says "string are uninterpreted bytes" and "arbitrary [binary] content may be represented as a string -- this is untrue. The JSON specification states that "a string is a sequence of zero or more Unicode characters". The _encoding_ of a string must therefore be valid UTF-8 data.
+Note: The above-linked OLPC spec says "string are uninterpreted bytes" and "arbitrary [binary] content may be represented as a string" — this is untrue. The JSON specification states that "a string is a sequence of zero or more Unicode characters". The _encoding_ of a string must therefore be valid UTF-8 data. The only safe way to store binary blobs in JSON is to encode them somehow, typically as Base64.
 
 ### Creating A JSON Signature
 
