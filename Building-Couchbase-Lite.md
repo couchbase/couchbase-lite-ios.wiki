@@ -21,7 +21,7 @@ In the future, you can update to the latest sources by running "`git pull`" in t
 ### Building
 
  3. Open CouchbaseLite.xcodeproj.
- 4. Select the "CBL iOS" or "CBL Mac" scheme.
+ 4. Select the "Continuous iOS" or "CBL Mac" scheme, depending on which platform you want to build.
  5. The next step depends on whether you want an optimized or a debug build:
     * For an optimized build, choose "Archive" from the "Product" menu. Then use the Organizer window's Archives tab to find the archive and the `CouchbaseLite.framework` it contains.
     * For a debug build, choose the "Build" command instead. Finding the framework can be tricky as it's buried deep in the build directory, whose location varies depending on your Xcode preferences. Look at the build log in the log navigator pane and the last line of output should include its path.
