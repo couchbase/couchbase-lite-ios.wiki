@@ -32,7 +32,7 @@ The regular iOS build does _not_ include a 64-bit ARM binary, because we couldn'
 
 <img src="https://f.cloud.github.com/assets/43241/1503543/7a83792c-48ac-11e3-852b-b8a4ed4210cb.png" width=500 align=right>
 
-1. Open the project and select the "CBL iOS" scheme, as above.
+1. Open the project and select the "Continuous iOS" scheme, as above.
 2. Choose "Edit Scheme" from the scheme pop-up.
 3. Choose "Archive" from the list on the left of the scheme sheet.
 4. Change the "Build Configuration" pop-up from "Release" to "Release 64bit".
