@@ -16,7 +16,7 @@ I propose we add some additional properties to the Query class.
 
 ## Sorting
 
-The `sort` property specifies an in-memory sort of the query rows, by properties of those rows. Its value is an array of strings: the first string is the primary sort, the second the secondary sort, etc. The sort strings are interpreted as follows:
+The `sort` property would specify an in-memory sort of the query rows, by properties of those rows. Its value is an array of strings: the first string is the primary sort, the second the secondary sort, etc. The sort strings are interpreted as follows:
 * Each string is a [JSON-Path](http://goessner.net/articles/JsonPath/) expression relative to the QueryRow.
 * If a string omits the JSON-Path `$.` prefix, it will be implicitly inserted; so a string can start with a property name.
 * If a string is prefixed with a minus sign, the sort will be reversed (descending).
@@ -41,7 +41,7 @@ For example, the default sorting is `["$.key"]` or `["key"]`. To sort by descend
 
 ## Filtering
 
-The `filter` property specifies a predicate — a function that takes a row as input and returns a boolean. The filter is called on every row, and if it returns false the row is discarded. This happens before the query's `offset` and `limit` are applied; in other words, the offset and limit are relative to the filtered result set.
+The `filter` property would specify a predicate — a function that takes a row as input and returns a boolean. The filter is called on every row, and if it returns false the row is discarded. This happens before the query's `offset` and `limit` are applied; in other words, the offset and limit are relative to the filtered result set.
 
 ### Notes
 
@@ -49,11 +49,12 @@ The `filter` property specifies a predicate — a function that takes a row as i
 
 ### Platform API Issues
 
-The exact syntax of the filter function is of course language-dependent. In Objective-C it will be a block, in Java an interface with a single boolean-valued function, in C# an inline method (aka lambda).
+* The exact syntax of the filter function is of course language-dependent. In Objective-C it will be a block, in Java an interface with a single boolean-valued function, in C# an inline method (aka lambda).
+* Objective-C has an `NSPredicate` class, and C# has an `Expression` class, that each specify filters without using executable code; those would be good to support.
 
 ## Combining Queries
 
-Queries can be combined into aggregates using boolean operators. The API for this might look like
+Queries could be combined into aggregates using boolean operators. The API for this might look like
 
     Query combineQueries(Array<Query>, QueryAggregator)
 
