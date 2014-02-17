@@ -12,7 +12,7 @@ There's no reason Couchbase Lite couldn't do some of that too. I'm not talking a
 
 # The Proposal
 
-I propose we add some additional properties to the Query class.
+I propose we add some additional properties to the Query class, to allow custom _sorting_, _filtering_ and _set aggregation_.
 
 ## Sorting
 
