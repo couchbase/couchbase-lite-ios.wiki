@@ -18,6 +18,18 @@ Unlike some other JSON-signature systems, the object being signed doesn't need t
 
 Another advantage is that the signature doesn't need to be contained in the signed object (or vice versa.) It is common for the signature to be contained -- and there's a special `(signed)` property defined for it -- but there are situations where this isn't practical. For example, some storage systems may require metadata such as a signature to be stored externally. In this case it's up to the application to have a way to find the signature of an object.
 
+### Usage With Couch-Style Document Databases
+
+When signing documents belonging to a CouchDB-family database (also including Couchbase Lite and the Couchbase Sync Gateway) it's important to handle the document metadata correctly.
+
+The key point is that **the document ID and the parent revision ID must be signed**. If not, the document can be used for replay attacks. If the doc ID isn't signed, an attacker can change it to another ID and create a copy of the document. If signature doesn't include the parent revision ID, an attacker can re-post the document at any time, reverting it to an older version.
+
+
+Specifically:
+* When signing a document or verifying a signature, its `_id` property MUST be included in the JSON being signed.
+* The parent rev ID isn't stored in the document, so it needs to be explicitly added as a `parent_rev` property. This property MUST be stored in a signed Couch-type document (and included in the JSON being signed) and MUST be equal to the `_rev` property of the parent revision, unless this is a first-generation document with no parent revision, in which the property MUST be absent.
+* The only other metadata property that typically appears is `_attachments` -- in principle this would be good to sign, but I am not sure its exact contents will stay the same across replication (for example the `digest` properties might change format.) More research is needed.
+
 ## Data Formats
 
 ### Algorithmic Blob
