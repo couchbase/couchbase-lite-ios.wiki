@@ -59,7 +59,7 @@ A signature object has at least the following properties:
 Optional properties include:
 
 * `date`: A JSON-format timestamp identifying when the signature was generated.
-* `expires`: The number of seconds the signature remains valid after being generated.
+* `expires`: The number of **minutes** the signature remains valid after being generated.
 
 ### Signed Object
 
