@@ -10,6 +10,7 @@ The best resource for getting started is "the Couchbase mobile portal, with exam
 h2. Tech Notes
 
 * [[Beta 2 Changes]]
+* [[Beta 3 Changes]]
 * [[Full Text Search]]
 * [[Geo-Querying]]
 * "Enabling Logging":http://docs.couchbase.com/couchbase-lite/cbl-ios/#logging
