@@ -109,7 +109,7 @@ Note: The purpose of removing underscore-prefixed properties from the canonical 
 5. Verify the digest against the signature contained in the `sig` property, using the public key contained in the `key` property. If verification fails, **fail (the signature itself has been altered.)**
 1. If the signature contains a `date` property:
   1. If that date is in the future, **fail (not valid yet, or else there's unacceptable clock skew.)**
-  2. If the signature also contains an `expires` property, add that number of seconds to the `date`. If the resulting time is in the past, **fail (signature expired).**
+  2. If the signature also contains an `expires` property, add that number of minutes to the `date`. If the resulting time is in the past, **fail (signature expired).**
 6. **Succeed: the signature is valid!**
 
 At any step:
