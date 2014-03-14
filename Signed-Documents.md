@@ -92,10 +92,10 @@ Note: The above-linked OLPC spec says "string are uninterpreted bytes" and "arbi
 1. Compute the canonical digest of the object being signed.
 2. Create an unfinished signature object with only `digest` and `key` properties.
 3. If desired, add `date` and `expires` properties.
-3. Add any other optional properties desired.
-4. Compute the canonical digest of the unfinished signature object.
-5. Generate a digital signature of the canonical digest from step 4, using the private key that matches the public key used in step 2.
-6. Add the base64-encoded signature as the `sig` property of the signature object.
+4. Add any other optional properties desired.
+5. Compute the canonical digest of the unfinished signature object.
+6. Generate a digital signature of that canonical digest, using the private key that matches the public key used in step 2.
+7. Add the base64-encoded signature as the `sig` property of the signature object.
 
 Note: The purpose of removing underscore-prefixed properties from the canonical form is to exclude those properties from the signature. 
 
