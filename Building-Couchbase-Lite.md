@@ -23,27 +23,15 @@ In the future, you can update to the latest sources by running "`git pull`" in t
  3. Open CouchbaseLite.xcodeproj.
  4. Select the "Continuous iOS" or "CBL Mac" scheme, depending on which platform you want to build.
  5. The next step depends on whether you want an optimized or a debug build:
-    * For an optimized build, choose "Archive" from the "Product" menu. Then use the Organizer window's Archives tab to find the archive and the `CouchbaseLite.framework` it contains.
-    * For a debug build, choose the "Build" command instead. Finding the framework can be tricky as it's buried deep in the build directory, whose location varies depending on your Xcode preferences. Look at the build log in the log navigator pane and the last line of output should include its path.
-
-### 64-Bit iOS
-
-The regular iOS build does _not_ include a 64-bit ARM binary, because we couldn't figure out a way to add that while retaining Xcode 4 compatibility in the project. So until we drop Xcode 4, you have to build a separate 64-bit framework for your 64-bit iOS apps.
-
-<img src="https://f.cloud.github.com/assets/43241/1503543/7a83792c-48ac-11e3-852b-b8a4ed4210cb.png" width=500 align=right>
-
-1. Open the project and select the "Continuous iOS" scheme, as above.
-2. Choose "Edit Scheme" from the scheme pop-up.
-3. Choose "Archive" from the list on the left of the scheme sheet.
-4. Change the "Build Configuration" pop-up from "Release" to "Release 64bit".
-5. Press "OK".
-6. Choose "Archive" from the "Product" menu.
-
-Note: The configuration change you make in step 4 is persistent, so if you want to build a 32-bit framework later on you'll have to follow similar steps to change the configuration back to "Release".
-
-## Building The Demo Apps ##
-
-The "Grocery Sync iOS Demo" and "CBL Mac Demo" targets build some simple demo apps.
+    * For an optimized build:
+      1. Choose "Archive" from the "Product" menu.
+      2. Open the Organizer window's Archives tab to find the archive.
+      3. Right-click the archive and choose "Show In Finder".
+      4. Right-click the archive icon in the Finder and choose "Show Package Contents".
+      5. The framework will be inside the "Products" subfolder.
+    * For a debug build:
+      1. Choose "Build" from the "Product" menu.
+      2. Finding the framework can be tricky as it's buried deep in the build directory, whose location varies depending on your Xcode preferences. Look at the build log in the log navigator pane and the last line of output should include its path.
 
 ## Linking Couchbase Lite Into Your Own App ##
 
