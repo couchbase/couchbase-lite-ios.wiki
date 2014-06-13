@@ -19,17 +19,17 @@ It was originally known as TouchDB. In January 2013 we changed the name to Couch
 
 h4. Q: What does it run on?
 
-A: The reference Objective-C implementation runs on iOS 5+ and Mac OS X 10.7+. There is also a "Java port":https://github.com/couchbase/couchbase-lite-android for Android devices.
+A: The reference Objective-C implementation runs on iOS 6+ and Mac OS X 10.7+. There is also a "Java port":https://github.com/couchbase/couchbase-lite-android for Android devices.
 
-The Objective-C implementation was partially adapted to run in the "GNUstep":http://gnustep.org environment, which makes it portable to Linux, BSD, Solaris, etc. and even Microsoft Windows; but it hasn't been built or run in that environment for a while, so there would certainly be more work to do to bring it back up to speed.
+The Objective-C implementation was at one point adapted to run in the "GNUstep":http://gnustep.org environment, which is portable to Linux, BSD, Solaris, etc. and even Microsoft Windows; but it hasn't been built or run in that environment for a while, so there would certainly be more work to do to bring it back up to speed.
 
 h4. Q: How mature is it?
 
-A: It's passed the 1.0 milestone, and the released versions are ready to use in apps. As with any open source project, the latest commits do represent "bleeding-edge" functionality and should be usd with caution.
+A: It's passed the 1.0 milestone, and the released versions are ready to use in apps. As with any open source project, the latest commits do represent "bleeding-edge" functionality and should be used with caution.
 
 h4. Q: Is there a demo?
 
-A: There's a "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo app for iOS that implements a simple checklist that can sync with a server.
+A: The simplest is "Grocery Sync":https://github.com/couchbaselabs/iOS-Couchbase-Demo, which implements a simple checklist that can sync with a server. The "ToDo-Lite":https://github.com/couchbaselabs/ToDoLite-iOS app is more advanced, featuring multiple lists that can be shared between users. "CouchChat":https://github.com/couchbaselabs/CouchChat-iOS is a multi-user chat app.
 
 h4. Q: What's the license?
 
@@ -43,7 +43,7 @@ A: "Couchbase":http://couchbase.com
 
 h4. Q: Have any developers shipped apps using Couchbase Lite?
 
-A: Yes; you can see a list on the "[[Couchbase Lite In The Wild]]" page.
+A: Yes; you can see a partial list on the "[[Couchbase Lite In The Wild]]" page. A notable example is "Hub":https://itunes.apple.com/us/app/hub-family-organizer-shared/id614810693?mt=8 , a family organizer that was chosen by Apple as a "Best New Productivity App".
 
 h4. Q: Can I ask more questions?
 
@@ -54,7 +54,7 @@ h2(#wiki-performance). Performance & Size
 
 h4. Q: How big is Couchbase Lite?
 
-A: Right now (January 2013) it compiles to about 400k bytes of optimized ARM7 code.
+A: Version 1.0 compiles to about 500k bytes of optimized ARM7 code. (The framework you'll download or build is much larger because it contains a lot of linker metadata, as well as x86 code for the simulator, which don't get copied into your app.) 
 
 h4. Q: How long does it take to start up?
 
