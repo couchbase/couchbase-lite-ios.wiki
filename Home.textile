@@ -26,6 +26,8 @@ h2. Community and Contributing
 
 h2. Working On Couchbase Lite
 
+**Sprint status:** !https://badge.waffle.io/couchbase/couchbase-lite-ios.png?label=ready&title=Ready!:https://waffle.io/couchbase/couchbase-lite-ios
+
  * [[Building Couchbase Lite]]
  * [[Internal Object Design And Schema|Object-Design-And-Schema]]
  * [[Replication Algorithm]]
