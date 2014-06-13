@@ -58,7 +58,7 @@ A: Version 1.0 compiles to about 500k bytes of optimized ARM7 code. (The framewo
 
 h4. Q: How long does it take to start up?
 
-A: About 100ms to initialize the library and open a small database. That's a cold launch; if the app has been launched and quit recently, leaving stuff in cache, it's more like 60ms. This is on an iPad 2; older devices will be a bit slower.
+A: About 100ms to initialize the library and open a small database. That's a cold launch; if the app has been launched and quit recently, leaving stuff in cache, it's more like 60ms. (Measured on an iPad 2.)
 
 h4. Q: How fast is it?
 
@@ -66,9 +66,11 @@ A: Fast enough for the kinds of data sets mobile apps would be expected to use. 
 
 h4. Q: How much data can it handle?
 
-A: There aren't any hard limits in Couchbase Lite itself, nor to my knowledge in SQLite. The most likely practical limit is the available disk/flash storage on the device, and of course app responsiveness as query times increase (see above).
+A: There aren't any hard limits in Couchbase Lite itself, nor in the underlying SQLite database. The most likely practical limit is the available disk/flash storage on the device, and of course app responsiveness as query times increase (see above).
 
-I've heard that Android has a 2GB file size limit; but this should be less of a problem for Couchbase Lite, because the database file doesn't grow as fast (it doesn't need explicit compaction) and because it doesn't store attachments inside the database file.
+Very large amounts of JSON data in documents will become expensive to parse, and storing binary data is inefficient in JSON anyway, so large data should be stored as attachments. Attachment size is unlimited and read/write performance is about the same as regular files.
+
+Documents being replicated to the Couchbase Sync Gateway are restricted to 20MB of JSON and 20MB for each attachment, due to size limitations of Couchbase Server.
 
 
 
@@ -76,11 +78,11 @@ h2(#wiki-compatibility). Compatibility
 
 h4. Q: Is Couchbase Lite compatible with Apache CouchDB?
 
-A: In the ways that matter, yes. The REST API is compatible, although you talk to the engine in-process rather than over a socket. Some of the more server-centric features of CouchDB, like user accounts, aren't supported.
+A: In the ways that matter, yes. The data model and replication protocol are the same. The REST API is compatible, although you talk to the engine in-process rather than over a socket. Some of the more server-centric features of CouchDB, like user accounts, aren't supported.
 
 h4. Q: Can it replicate with Apache CouchDB servers?
 
-A: Yes, its replication protocol is entirely compatible. That's a very important goal. Apps using Couchbase Lite can sync with servers running Apache CouchDB, as well as with Couchbase Server via Sync Gateway.
+A: Yes, its replication protocol is entirely compatible. Apps using Couchbase Lite can sync with servers running Apache CouchDB, as well as with Couchbase Server via Sync Gateway.
 
 h4. Q: Can it replicate with Couchbase Server?
 
@@ -92,16 +94,16 @@ A: Yes. Revision trees are implemented, and preserved across replication.
 
 h4. Q: Does it have map/reduce based views?
 
-A: Yes, although for size reasons it doesn't include a JavaScript interpreter, so views are implemented in native code (e.g. as blocks in Objective-C.) The same goes for filter and validation functions. (It's possible to use JavaScript-based functions if you're willing to link in some extra code and libraries.)
+A: Yes, although views are implemented in native code (e.g. as blocks in Objective-C.) The same goes for filter and validation functions. (It's possible to use JavaScript-based functions if you're willing to link in some extra code and libraries.)
 
 h4. Q: Can't you access Couchbase Lite over HTTP?
 
-A: There's an experimental HTTP server extension called CouchbaseLiteListener. It's mostly there to enable Couchbase Lite-to-Couchbase Lite (P2P) replication as well as making testing easier, and to support PhoneGap style HTML5 development.
+A: The add-on CouchbaseLiteListener framework provides an HTTP listener. It's mostly there to enable Couchbase Lite-to-Couchbase Lite (P2P) replication as well as making testing easier, and to support PhoneGap style HTML5 development.
 
 
 h4. Q: What about CouchApps?
 
-A: CouchApps running in "PhoneGap":http://phonegap.com/ are definitely an interesting mobile platform. We have a "PhoneGap plugin":https://github.com/couchbaselabs/Couchbase-Lite-PhoneGap-Plugin showing how to combine Couchbase Lite with PhoneGap. Most CouchApps should be able to run with only minor modifications.
+A: CouchApps running in "PhoneGap":http://phonegap.com/ are definitely an interesting mobile platform. We have a "PhoneGap plugin":https://github.com/couchbaselabs/Couchbase-Lite-PhoneGap-Plugin showing how to combine Couchbase Lite with PhoneGap. Many CouchApps should be able to run with only minor modifications. The major compatibility issue is that Couchbase Lite's REST API doesn't support list or show functions.
 
 
 
@@ -115,29 +117,14 @@ Additionally, both Berkeley and Kyoto have GPL-like licenses that are less frien
 
 h2(#wiki-choices). Choices, Choices
 
-h4. Q: Why would I use this instead of earlier generations of Couchbase technology for mobile?
-
-A: Because it's a lot smaller, starts up a lot more quickly, and is easily embeddable into an app. Those are important factors for mobile app developers (and some desktop app developers too.) If you're working on server-side software they probably don't matter to you, or at least don't outweigh the drawbacks.
-
 h4. Q: Why would I use this instead of iOS's CoreData framework?
 
 A: World-class, highly-flexible data sync capabilities that go way beyond what you can get from iCloud. Another factor is that the API is (we think) simpler and easier to use than CoreData's.
 
+h4. Q: Why would I use this instead of Cloudant Sync?
+
+A: Cloudant Sync is actually based on a much older prototype version of Couchbase Lite (then called TouchDB). Cloudant forked the code in early 2013. Their version doesn't include the many performance and stability improvements that have gone into Couchbase Lite since then.
+
 h4. Q: Why would I use this instead of working directly with SQLite (or an adapter like FMDB)?
 
 A: As with the previous comparison to CoreData: the big reason is sync. If your users want to work with their data on multiple devices or platforms (including the Web), or have it transparently backed up, the replication capabilities in Couchbase Lite will make it very easy compared to the pain of implementing sync yourself, or trying to duct-tape your custom SQLite database to the iCloud APIs.
-
-h2(#wiki-usage-issues). Usage Issues
-
-Q: How do I cancel a persistent, continuous replication?
-
-A: Delete the CBLReplication model:
-
-```
-[repl deleteDocument: &error];
-```
-Alternatively, you can do:
-```
-[db replicateWithURL: nil exclusively: YES];
-```
-which will delete all replications involving that database.
