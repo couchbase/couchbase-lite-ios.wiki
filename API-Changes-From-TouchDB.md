@@ -1,6 +1,8 @@
 ## TL;DR
 
-Couchbase Lite (aka "TouchDB 1.5") introduces a new public API. More precisely, it _adds_ a public API: TouchDB 1.0 didn't have one (in the Objective-C sense), only a REST interface, so you used CouchCocoa to talk to it. Now you don't need CouchCocoa anymore — it's been folded into Couchbase Lite.
+This page describes the API changes from TouchDB (and CouchCocoa) to Couchbase Lite. If you weren't using TouchDB, there's nothing of interest here for you!
+
+Couchbase Lite introduces a new public API. More precisely, it _adds_ a public API: TouchDB didn't have one (in the Objective-C sense), only a REST interface, so you used CouchCocoa to talk to it. Now you don't need CouchCocoa anymore — it's been folded into Couchbase Lite.
 
 The good news: your app will be smaller and faster.
 The bad news: you'll need to change some of your code.
