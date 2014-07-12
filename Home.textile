@@ -13,7 +13,7 @@ h2. Tech Notes
 * [[Beta 3 Changes]]
 * [[Full Text Search]]
 * [[Geo-Querying]]
-* "Enabling Logging":http://docs.couchbase.com/couchbase-lite/cbl-ios/#logging
+* "Enabling Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
 * [[LiteServ With SSL]]
 * [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
 
