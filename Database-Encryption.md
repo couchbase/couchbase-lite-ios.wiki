@@ -55,3 +55,9 @@ Alternatively, you can pass a raw AES key in the form of an `NSData` object. It 
 Generally you retrieve attachments as `NSData` objects, but Couchbase Lite does provide one or two ways to get the path (or URL) of the file containing an attachment. If you're doing the latter, it won't work with an encrypted database, because the attachment files are encrypted. Instead, `CBLAttachment.contentURL` will be nil, and a `HEAD` call to an attachment URL in the REST API will not include a `Location:` header giving the path of the file.
 
 However, we've added a new way to read large attachments efficiently. `-[CBLAttachment openContentStream]` returns an `NSInputStream` object through which you can read the decrypted contents of the attachment. (Just make sure to close the stream when you're done.)
+
+## Database Encryption and Replication
+
+**Database encryption has nothing to do with replication.** The encryption only applies to data 'at rest' in your local database. The replicator still transfers documents in unencrypted form, so make sure you're using an SSL connection to the server. And the server will store documents unencrypted, so make sure the server itself is secure (which you're hopefully doing anyway.)
+
+(End-to-end encryption of documents — such that they're replicated in encrypted form and not readable on the server — is possible, but it's more complicated. We've done it experimentally but it's not something we support yet.)
