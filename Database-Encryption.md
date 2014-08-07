@@ -1,6 +1,6 @@
-**STATUS:** 7 August 2014: This feature is **experimental** and checked in on a branch. The feature set and API are subject to change. We make no claims about the durability or security of the data. Use at your own risk.
-
 You can optionally encrypt an entire database. The algorithm used is AES-256, which is highly secure. The database itself is encrypted using [SQLCipher](http://sqlcipher.net), a fork of SQLite, while attachments are individually encrypted in the filesystem.
+
+>**STATUS:** 7 August 2014: This feature is not yet available in released versions of Couchbase Lite. It is **experimental** and checked in on a branch. It's currently only implemented for iOS and OS X. The feature set and API are subject to change. We make no claims about the durability or security of the encrypted data. Use at your own risk.
 
 ## Why to use it
 
@@ -42,7 +42,9 @@ The encryption key is applied when the database is created, i.e. the first time 
 
 ### Using raw keys
 
-Typically you'll provide the key in the form of a password or passphrase contained in an `NSString`, as in the example. Alternatively, you can pass a raw AES key in the form of an `NSData` object. It must be exactly 32 bytes (256 bits) long. (Any 32 bytes will work as a valid key.)
+Typically you'll provide the key in the form of a password or passphrase contained in an `NSString`, as in the example. Behind the scenes, the passphrase will be converted into a 256-bit key using the [PBKDF2](https://en.wikipedia.org/wiki/Pbkdf2) algorithm.
+
+Alternatively, you can pass a raw AES key in the form of an `NSData` object. It must be exactly 32 bytes (256 bits) long. (Any 32 bytes will work as a valid key.)
 
 * **Do** call `SecRandomCopyBytes` to generate a random key.
 * **Don't** use a general-purpose random number generator like `random` -- it's not random enough for cryptography. 
@@ -50,6 +52,6 @@ Typically you'll provide the key in the form of a password or passphrase contain
 
 ### No more attachment file access
 
-Generally you retrieve attachments as `NSData` objects, but Couchbase Lite does have one or two ways to get the path (or URL) of the file containing an attachment. If you're doing the latter, it won't work with an encrypted database, because the attachment files are encrypted. Instead, `CBLAttachment.contentURL` will be nil, and a `HEAD` call to an attachment URL in the REST API will not include a `Location:` header giving the path of the file.
+Generally you retrieve attachments as `NSData` objects, but Couchbase Lite does provide one or two ways to get the path (or URL) of the file containing an attachment. If you're doing the latter, it won't work with an encrypted database, because the attachment files are encrypted. Instead, `CBLAttachment.contentURL` will be nil, and a `HEAD` call to an attachment URL in the REST API will not include a `Location:` header giving the path of the file.
 
 However, we've added a new way to read large attachments efficiently. `-[CBLAttachment openContentStream]` returns an `NSInputStream` object through which you can read the decrypted contents of the attachment. (Just make sure to close the stream when you're done.)
