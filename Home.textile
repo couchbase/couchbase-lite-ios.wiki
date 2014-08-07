@@ -9,13 +9,11 @@ The best resource for getting started is "the Couchbase mobile portal, with exam
 
 h2. Tech Notes
 
-* [[Beta 2 Changes]]
-* [[Beta 3 Changes]]
 * [[Full Text Search]]
 * [[Geo-Querying]]
 * "Enabling Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
 * [[LiteServ With SSL]]
-* [[Upgrading From TouchDB / CouchCocoa|Upgrading-From-CouchCocoa]]
+* [[Database Encryption]] (experimental!)
 
 h2. Community and Contributing
 
