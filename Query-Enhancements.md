@@ -1,68 +1,61 @@
-**This is a proposal, not an existing or planned feature. Although it might become one.**
+We're adding some new functionality to view queries for the next release after 1.0.2:
+* Sorting by criteria other than the key order (using `NSSortDescriptor`)
+* Filtering the result set (using `NSPredicate`)
+* String or array prefix matching, to find things like "keys starting with 'foo'" or "array keys whose first item is 2014".
+* `inclusiveEnd` and `inclusiveStart` properties (which default to `YES` but can be set to `NO`.)
 
-## The Problem
-
-Couchbase Lite map/reduce queries are less flexible than SQL queries. They correspond to an index lookup, and while SQL databases perform the same kinds of lookups, their query engines can also do a lot of post-processing.
-
-For example, it's often noted that a map/reduce query can't select a range of rows ordered by one key and then sort the results by a different key. The only sorting is by the keys emitted by the map function. (For example, you can't query for candy bars whose names start with "M", ordered by calorie count. The query will only return them in alphabetical order.)
-
-A SQL database will happily evaluate `SELECT FROM candy WHERE name like 'M*' ORDER BY calories`. It will use a by-`name` index lookup to find the results, and then sort them _in memory_ by the value of the `calories` column. There's no magic: it's not that the relational database has more advanced indexing, it's just doing some less-efficient post-processing for you.
-
-There's no reason Couchbase Lite couldn't do some of that too. I'm not talking about a query language, just the ability to add some additional parameters to a query to make it more flexible. Again, it's not rocket science, but it would make learning and using the database easier.
-
-# The Proposal
-
-I propose we add some additional properties to the Query class, to allow custom _sorting_, _filtering_ and _set aggregation_.
+None of these fundamentally alter the map/reduce indexing, and they're all things you could already do yourself, if awkwardly; but they make querying smoother and more intuitive, and they pave the way for future higher level interfaces like Core Data-style [fetch requests](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/CoreDataFramework/Classes/NSFetchRequest_Class/NSFetchRequest.html) or Couchbase's [N1QL](http://blog.couchbase.com/tag/n1ql) query language.
 
 ## Sorting
 
-The `sort` property would specify an in-memory sort of the query rows, by properties of those rows. Its value is an array of strings: the first string is the primary sort, the second the secondary sort, etc. The sort strings are interpreted as follows:
-* Each string is a [JSON-Path](http://goessner.net/articles/JsonPath/) expression relative to the QueryRow.
-* If a string omits the JSON-Path `$.` prefix, it will be implicitly inserted; so a string can start with a property name.
-* If a string is prefixed with a minus sign, the sort will be reversed (descending).
+The new property `CBLQuery.sortDescriptors` can be set to an `NSArray` of [`NSSortDescriptor`](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSSortDescriptor_Class/Reference/Reference.html) objects, overriding the default by-key ordering.
 
-The QueryRow is not a JSON object, but for purposes of these paths it's considered to have the following top-level properties:
-* `key`: The emitted key
-* `value`: The emitted value
-* `doc`: The document that emitted the row
+A sort descriptor primarily contains a [key-path](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/BasicPrinciples.html) string that specifies an Objective-C property to sort by. As used here, the sort descriptors are being used to sort `CBLQueryRow` objects, so the key-paths are interpreted relative to those objects. They should start with "value" to refer to the value, or "key" to refer to the key. A limited form of array indexing is supported, so you can refer to `key[1]` or `value[0]` if the key or value are arrays. (This only works with indexes from 0 to 3.)
 
-For example, the default sorting is `["$.key"]` or `["key"]`. To sort by descending `calories` property of the emitted value, with grams of fat as secondary sort, use `["-value.calories", "-value.fat"]`.
+For example, the key-path `value.year` would sort NSDictionary-based values by their `year` property, and the key-path `value[0]` would sort array-based values by their first element. If the value is a scalar like a number or string, you can just use `value` by itself to sort by it.
 
-### Notes
-
-* For consistency, the sort collation needs to be the same as that done by the indexer. This is mostly intuitive, except that string sorting is weird.
-* Reduced or grouped queries don't have `value` or `doc` available.
-* It would be nice to be able to omit the `key`/`value`/`doc` level in the path. We could add heuristics like assuming a top-level array index corresponds to the key (so `$[0]` --> `$.key[0]`) and a top-level key (other than the reserved ones above) is relative to the value (so `calories` --> `$.value.calories`). This seems a bit fragile, though.
-* This is obviously going to slow down large queries, and it requires Couchbase Lite to load all the query rows into memory ahead of time (which it actually does already, but in the future it might be nice to optimize that.) Exactly the same caveats apply to SQL queries, though.
-
-### Platform API Issues
-
-* Cocoa already has an `NSSortDescriptor` class that specifies exactly this kind of sorting, and a "keypath" syntax that's similar to JSON-Path. It would probably be best to use them on iOS and Mac OS.
+**REST API:** This feature is not available since it depends on Cocoa classes.
 
 ## Filtering
 
-The `filter` property would specify a predicate — a function that takes a row as input and returns a boolean. The filter is called on every row, and if it returns false the row is discarded. This happens before the query's `offset` and `limit` are applied; in other words, the offset and limit are relative to the filtered result set.
+The new property `CBLQuery.postFilter` can be set to an [`NSPredicate`](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSPredicate_Class/Reference/NSPredicate.html) that filters the resulting query rows. The predicate is called on every row returned from the query, and if it returns NO, the row is skipped instead of being added to the `CBLQueryEnumerator`.
 
-### Notes
+Since the predicate is called on the `CBLQueryRow` instance, it can operate only on properties of that object. Just as described in the previous section, key-paths are interpreted relative to the CBLQueryRow, so they should start with `value` to refer to the value, or `key` to refer to the key.
 
-* This makes offset-based queries more expensive because the underlying index query can't use any offset or limit: it has to start at the first result and pass everything through the filter, discarding the first `offset` rows and continuing until `limit` rows have passed. But use of `offset` is already discouraged as it scales badly, and the `limit` issue may not be serious as long as the filter can be run inline during the underlying index query.
+Since this filtering happens during querying (and after a query row has been expanded into an object tree) it's inherently much slower than B-tree based index lookups. Don't use it in place of intelligent map-reduce index and query design, or you'll get slow performance!
 
-### Platform API Issues
+**REST API:** This feature is not available since it depends on Cocoa classes.
 
-* The exact syntax of the filter function is of course language-dependent. In Objective-C it will be a block, in Java an interface with a single boolean-valued function, in C# an inline method (aka lambda).
-* Objective-C has an `NSPredicate` class, and C# has an `Expression` class, that each specify filters without using executable code; those would be good to support.
+## Prefix Matching
 
-## Combining Queries
+It's always been _possible_ to constrain a query to match a string or array prefix, but it's been awkward and unintuitive. The new `CBLQuery.prefixMatchLevel` property makes it a lot easier. It defaults to 0; for basic prefix matching, set it to 1.
 
-Queries could be combined into aggregates using boolean operators. The API for this might look like
+If your keys are strings, to match a prefix you'd set up the query like this:
+```objc
+// Find all keys that start with "f":
+query.startKey = query.endKey = @"f";
+query.prefixMatchLevel = 1;
+```
+Or if your keys are arrays, you can match all keys with the given first item:
+```objc
+// Find all keys whose first item is 2014:
+query.startKey = query.endKey = @[@2014];
+query.prefixMatchLevel = 1;
+```
 
-    Query combineQueries(Array<Query>, QueryAggregator)
+The cases where you'd need to set `prefixMatchLevel` to a value _greater_ than 1 are those where you're matching a prefix _inside_ an array. For example:
+```objc
+// Find all keys in 2014 whose product name starts with "f":
+query.startKey = query.endKey = [@2014, @"f"];
+query.prefixMatchLevel = 2;  // prefix match on "f...", not [2014, ...]
+```
 
-where `QueryAggregator` is an enumerated type specifying `AND` or `OR` (and possibly `AND NOT`?)
+**REST API:** This feature is available as the URL query-string property `prefix_match_level`.
 
-The effect is that the queries are run in parallel and the results merged together, with duplicate rows coalesced.
+## Non-Inclusive Start/End
 
-### Notes
+This one's easy. Setting the property `inclusiveEnd` to `NO` prevents a row whose key is equal to `endKey` from appearing in the result. Same thing for `inclusiveStart` and `startKey`.
 
-* The aggregate query can specify its own parameters like `startKey`, `endKey`, `sort`, `filter`, etc.
-* Aggregate queries can themselves be aggregated.
+(Those who know CouchDB will recognize `inclusiveEnd`, and this property has actually always existed inside Couchbase Lite but was accidentally left out of the public API in 1.0. The `inclusiveStart` property is new, though; for some reason CouchDB never added it.)
+
+**REST API:** These are available as the URL query-string properties `inclusive_start` and `inclusive_end`.
