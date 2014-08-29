@@ -128,13 +128,17 @@ RSA-2048, no date or expiration:
 }
 ```
 
-Curve25519, with date and one-hour expiration:
+Document with an embedded signature using Curve25519, with date and one-hour expiration:
 ```json
 {
-    "date":"2014-08-29T16:22:28Z",
-    "expires":59,
-    "digest_SHA": "LIf7ohS5NIajwHNUbmmfilKVgf0=",
-    "key_25519": "pMCp4Qr0rcoYrlJmJoCFM68Yoai/ybWXVc/DyfwyZEc=",
-    "sig":"ztTtQm6lrm+txY0CxayitsAZxBlc+snf7PQXklINQMXNROwKgSBM3UMoBWGiGx+SiIa16wG6sguqRX2a4AgzAw=="
+  "foo" : 1234,
+  "bar" : ["hi", "there"],
+  "(signed)" : {
+    "digest_SHA" : "LIf7ohS5NIajwHNUbmmfilKVgf0=",
+    "sig" : "r7d8KgAiQfHUXRCJiOFjBnPAF1\/59Cnk0Yvqx58xwOt1GnsMZ+jPxaPmTbgN+mTgFjBzi7dt4xwLtN3gPw9UgA==",
+    "key_25519" : "CvRaGuU\/Hlod4+wK4PR2EZTF3NMV5zZ6f7OZK4qARQ8=",
+    "expires" : 60,
+    "date" : "2014-08-29T22:44:48Z"
+  }
 }
 ```
