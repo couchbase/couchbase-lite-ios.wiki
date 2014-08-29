@@ -8,7 +8,11 @@ Thus a signature serves as a form of authentication. Why do we need this when se
 * The signature authenticates a _document_, not a _connection_. This is a very important distinction when documents are replicated, especially when they can pass between multiple servers. A document may be forwarded by an entity that didn't create it, so the fact that the replicator connection is authenticated does _not_ authenticate the document. The document has to carry its own credentials.
 * Public keys allow for many types of identity and authentication. In the simplest case, an entity can create a key-pair and use the public key as its sole identification; this is useful even though it doesn't tie that entity to any external form of ID. More complex systems can use a hierarchical public-key infrastructure like X.509 or a "web of trust" like PGP.
 
-**History:** This is an evolution of an [earlier spec](http://wiki.apache.org/couchdb/SignedDocuments) that I first wrote in 2009. The data format has been simplified but the basic principles are the same. This in turn was heavily influenced by [SDSI](http://groups.csail.mit.edu/cis/sdsi.html), an experimental public-key infrastructure that used S-expressions as its universal data representation.
+**History:**
+
+* 2009: Initial draft of an [earlier spec](http://wiki.apache.org/couchdb/SignedDocuments), heavily influenced by [SDSI](http://groups.csail.mit.edu/cis/sdsi.html), an experimental public-key infrastructure that used S-expressions as its universal data representation.
+* Feb/March 2014: Significant evolution/rewrite of the old spec. First appearance in the Couchbase Lite wiki.
+* August 2014: Simplified the data format by removing the use of nested arrays tagged with algorithm IDs. Added support for Curve25519 algorithm.
 
 ## Usage
 
@@ -32,34 +36,30 @@ Specifically:
 
 ## Data Formats
 
-### Algorithmic Blob
-
-This is a data blob, tagged with the identity of the algorithm that produced it. It's encoded as an array of two strings:
-
-1. A short string identifying the algorithm or algorithm family, e.g. "SHA" for the SHA digest algorithms.
-2. The base64-encoded data blob.
-
-It's not necessary to use separate algorithm strings for every size variation of an algorithm, since the size can be determined by the length of the associated blob. For example, instead of "RSA-2048" and "RSA-4096", just "RSA" suffices since the associated key already determines the key size.
-
-#### Standard Format Strings
+#### Standard Algorithms
 
 * `SHA`: A SHA-family digest (SHA-1, SHA-256, etc.)
 * `RSA`: An RSA public key, encoded in ASN.1 BSAFE format
+* `25519`: A [Curve25519](http://cr.yp.to/ecdh.html) public key
+
+Some algorithms have multiple key or output sizes; the size doesn't need to be specified in the algorithm name because it can easily be inferred from the size of the associated data.
+
+Note: Curve25519 isn't directly useable for digital signatures. Instead, the key is converted into an [ED25519](http://ed25519.cr.yp.to) key (as shown [here](https://github.com/trevp/ref10_extract/blob/master/ed25519/additions/curve_sigs.c)) for signing/verification. Since the signature algorithm cannot process more than 256 bytes, the input data is first converted to a SHA-256 digest.
 
 ### Signature Object
 
 This is a JSON object that acts as a digital signature of _some other JSON object_ (without specifying where that other object is.)
 
-A signature object has at least the following properties:
+A signature object has at least the following properties, each of which has a base64 string as its value:
 
-* `digest`: A cryptographic digest of the canonical encoding of the object being signed, encoded as an algorithmic blob.
-* `key`: The public key of the key-pair performing the signing, encoded as an algorithmic blob.
-* `sig`: The digital signature of the canonical encoding of the signature object _minus this field_. This is just a base64-encoded blob; the algorithm is implicitly the same as the one used for the `key` property.
+* `digest_SHA`: A cryptographic digest of the canonical encoding of the object being signed.
+* `key_RSA` or `key_25519`: The public key of the key-pair performing the signing.
+* `sig`: The digital signature of the canonical encoding of the signature object _minus this field_. (The algorithm doesn't need to be specified: it's implicitly the same as the one used for the `key` property.)
 
 Optional properties include:
 
-* `date`: A JSON-format timestamp identifying when the signature was generated.
-* `expires`: The number of **minutes** the signature remains valid after being generated.
+* `date`: A JSON-format (ISO-8601) timestamp identifying when the signature was generated. Example: `"2014-08-29T16:22:28Z"`
+* `expires`: The number of **minutes** the signature remains valid after being generated. (If missing, the signature never expires.)
 
 ### Signed Object
 
@@ -69,7 +69,7 @@ This is simply a JSON object that directly contains its signature as the value o
 
 ### Generating Canonical Digests
 
-Digest algorithms like SHA-1 operate on raw binary data, not abstract objects like JSON. There are many different ways to encode the same JSON object as data, which will all result in different digests. So for the signer and verifier to agree on the same digest of an object, we have to define a canonical encoding algorithm that always maps equivalent objects to identical data.
+Digest algorithms like SHA operate on raw binary data, not abstract objects like JSON. There are many different ways to encode the same JSON object as data, which will all result in different digests. So for the signer and verifier to agree on the same digest of an object, we have to define a canonical encoding algorithm that always maps equivalent objects to identical data.
 
 There is no standard for canonical JSON encoding yet, but [the OLPC group has documented one](http://wiki.laptop.org/go/Canonical_JSON) that's pretty reasonable:
 
@@ -119,13 +119,22 @@ At any step:
 
 ## Example
 
+RSA-2048, no date or expiration:
 ```json
 {
-    "digest": ["SHA", "CVVhu8Ux+kv7dZHV+9gV7q5tWVA="],
-    "key": [
-        "RSA",
-        "MIIBCgKCAQEAyjt5YE/R0f8fkQS95RjV0KqogjtNIIMiv7EuxYZLXL0AxXHKH13VmUTUis9PjtlsW3CoBNldPUyj5Xmujn39AlIhTioUXtBOrySrfAiaqfo28ytavY2q2X75YzQwLbTt1mRaP4Vl/NyYFf1sx7EfBoC807VcXbSbajxf7T5E9o/zwBgTME6nvXy1OPT+LkOHPmoat9RM37rOhBhA1hLHG2zxeQum31Ck0TrKJrefgmITQQ/SQsX5d8b9vXwvYrc7enGU0EfxBL4Ni62+mPYuFkh6uYrvoTNZ0wqSnhljF8C8JsxwQZ7zUWvRFhpsR1Xk71XYGcis/ZxiWXOQ+7LvAQIDAQAB"
-    ],
+    "digest_SHA": "CVVhu8Ux+kv7dZHV+9gV7q5tWVA=",
+    "key_RSA": "MIIBCgKCAQEAyjt5YE/R0f8fkQS95RjV0KqogjtNIIMiv7EuxYZLXL0AxXHKH13VmUTUis9PjtlsW3CoBNldPUyj5Xmujn39AlIhTioUXtBOrySrfAiaqfo28ytavY2q2X75YzQwLbTt1mRaP4Vl/NyYFf1sx7EfBoC807VcXbSbajxf7T5E9o/zwBgTME6nvXy1OPT+LkOHPmoat9RM37rOhBhA1hLHG2zxeQum31Ck0TrKJrefgmITQQ/SQsX5d8b9vXwvYrc7enGU0EfxBL4Ni62+mPYuFkh6uYrvoTNZ0wqSnhljF8C8JsxwQZ7zUWvRFhpsR1Xk71XYGcis/ZxiWXOQ+7LvAQIDAQAB",
     "sig": "nBMh3nrOPwsQIrduAhHSaXIwtHQ74xFz0S4YN2IrSPhxUtTomuRSwO0vHHjHHZFKyReYJUikmVrJ7gkObdO325E07bRYfRG2phao1R1D/Jmj0rBEhAXaDbkfSd99URJjzsjxCagwRXU2JjrjNsih53dUJXKwYcyPpjgwhBy7Nzs8PjJCr4szA//ckLtSBI8G5pjY8eTrPR2udLIflwUgji51sxRvT6+GRFjqWH9JeLPoyvK6J1E3+xsCj397dUAcodCgomotnjghC/VywK/O7wDjgA9aj8/OyMhTyf3MPGjF05zQj2ggjo76Yuqz9Z7aHp5A9eJeARNKqTy2646gWQ=="
+}
+```
+
+Curve25519, with date and one-hour expiration:
+```json
+{
+    "date":"2014-08-29T16:22:28Z",
+    "expires":59,
+    "digest_SHA": "LIf7ohS5NIajwHNUbmmfilKVgf0=",
+    "key_25519": "pMCp4Qr0rcoYrlJmJoCFM68Yoai/ybWXVc/DyfwyZEc=",
+    "sig":"ztTtQm6lrm+txY0CxayitsAZxBlc+snf7PQXklINQMXNROwKgSBM3UMoBWGiGx+SiIa16wG6sguqRX2a4AgzAw=="
 }
 ```
