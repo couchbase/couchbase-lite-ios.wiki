@@ -23,9 +23,15 @@ If you get a bunch of missing-symbol linker errors, it probably means you forgot
 
 ## Running Your App
 
-Just run it. It should behave the same way as before. The API has not changed, _except_ that the full-text index and geo-query features are not yet (re-)implemented.
+Just run it. It should behave the same way as before, except for the known issues listed below.
 
 **IMPORTANT NOTE:** ForestDB uses a different file format from SQLite (of course). The first time the app runs, it will find existing SQLite-based Couchbase Lite databases and migrate them to ForestDB format. **This will remove the old SQLite files.** If you later run the app with regular Couchbase Lite, you'll find that the data is gone. (Of course, that might just mean it gets pulled back down from the server.) If you have data in any app that you need to preserve, make sure it's backed up.
+
+## Known Issues
+
+* Don't use floating-point numbers in keys in views; for arcane reasons, they don't sort correctly.
+* Full-text search isn't yet implemented.
+* Geo-queries aren't yet implemented.
 
 ## Feedback
 
