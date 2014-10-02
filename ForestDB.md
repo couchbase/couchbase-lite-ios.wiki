@@ -5,7 +5,7 @@ The `forestdb` branch of couchbase-lite-ios uses Couchbase's new [ForestDB][FORE
 * Lower RAM footprint (data caches are shared between threads)
 * Database compaction is automatic and runs periodically in the background
 
-This is of course still experimental. ForestDB itself has just gone beta. We do plan to switch Couchbase Lite to use ForestDB, but we don't yet have a schedule for when that release will happen.
+This is still under development, roughly alpha quality. ForestDB itself has just gone beta. We do plan to switch Couchbase Lite to use ForestDB, but we don't yet have a schedule for when that release will happen.
 
 ## Building It
 
