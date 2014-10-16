@@ -1,4 +1,4 @@
-We're adding some new functionality to view queries for the next release after 1.0.2:
+Version 1.0.3 adds some new functionality to view queries:
 * Sorting by criteria other than the key order (using `NSSortDescriptor`)
 * Filtering the result set (using `NSPredicate`)
 * String or array prefix matching, to find things like "keys starting with 'foo'" or "array keys whose first item is 2014".
