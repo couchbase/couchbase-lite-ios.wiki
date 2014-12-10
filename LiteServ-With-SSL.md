@@ -31,9 +31,11 @@ Whether you created or imported the certificate, you'll need to assign it a name
 
 ## Run LiteServ
 
-When you start LiteServ, add the command-line arguments `--ssl` and the identity pref name, e.g.:
+When you start LiteServ, add the command-line arguments `--sslid` and the identity pref name, e.g.:
 
-    ./LiteServ --ssl jens.local
+    ./LiteServ --sslid jens.local
+
+(In version 1.0.3 or earlier, the flag is named `--ssl`.)
 
 ## Connecting Over SSL
 
