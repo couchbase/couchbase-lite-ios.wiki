@@ -58,7 +58,7 @@ The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in de
 ### Querying
 
 Then when a tag is given, the controller can perform a query:
-
+```objc
 - (void) queryForTag: (NSString*)tag {
     NSError* error;
     CBLQueryEnumerator* e = [self.tagQueryBuilder runQueryWithContext: @{@"TAG": tag}
@@ -69,7 +69,7 @@ Then when a tag is given, the controller can perform a query:
         [self handleError: error];
     }
 }
-
+```
 To create a query, we have to give a context dictionary that provides a value for each variable, in this case `TAG`.
 
 **Important:** The `$` prefix used in the predicate is not part of the variable name itself, and isn't used in the dictionary key. If you put it in by accident, you'll get a runtime exception complaining that the variable `TAG` doesn't have a value.
