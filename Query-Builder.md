@@ -18,3 +18,58 @@ Based on these attributes, the query builder will create a view and register its
 Often a query's predicate will depend on specific values that aren't known until runtime, such as a minimum or maximum property value. You can specify these as as placeholder variables; in a predicate string they're `$`-prefixed identifiers. When creating a query, you provide specific values for these variables.
 
 The best practice is to create query builders ahead of time, keeping references to them in global variables or long-lived instance variables. This reduces the overhead of parsing the attributes and creating the views. If you're creating a query builder each time you run a query, you're probably doing it wrong.
+
+## Example
+
+### Data model
+
+Let's assume a simple blog database that we want to search for posts tagged with a given keyword. The posts will look like this:
+
+```json
+{
+    "type": "post",
+    "title": "Introducing CBLQueryBuilder",
+    "author": "Jens Alfke",
+    "date": "2014-12-11",
+    "body": "Yo, 'sup. Check out this new class...",
+    "tags": ["couchbase lite", "iOS", "queries", "views", "API"]
+}
+```
+
+### Creating the query builder
+
+When the application's search controller object is initialized, it creates a query builder:
+
+```objc
+    self.tagQueryBuilder = [[CBLQueryBuilder alloc]
+            initWithDatabase: self.database
+                      select: @[@"title", @"body", @"author", @"date"]
+                       where: @"type == 'post' and tags contains $TAG"
+                     orderBy: @[@"-date"]
+                       error: &error];
+```
+
+We are limiting the search to documents whose `type` property is `"post"`, since there are likely to be other types of documents (comments, authors...) Also, we don't know the specific tag to search for, so we leave it as a variable `$TAG`.
+
+The syntax used in the `where:` parameter is Apple's predicate syntax, _not_ SQL or N1QL or any other query language. Apple has [documentation of the syntax](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html).
+
+The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in descending order of `date` property". This could also have been specified as an NSSortDescriptor object.e syntax used in the `where:` parameter is Apple's predicate syntax, _not_ SQL or N1QL or any other query language. Apple has [documentation of the syntax](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html).
+
+### Querying
+
+Then when a tag is given, the controller can perform a query:
+
+- (void) queryForTag: (NSString*)tag {
+    NSError* error;
+    CBLQueryEnumerator* e = [self.tagQueryBuilder runQueryWithContext: @{@"TAG": tag}
+                                                                error: &error];
+    if (e) {
+        [self displayRows: e.allObjects];
+    } else {
+        [self handleError: error];
+    }
+}
+
+To create a query, we have to give a context dictionary that provides a value for each variable, in this case `TAG`.
+
+**Important:** The `$` prefix used in the predicate is not part of the variable name itself, and isn't used in the dictionary key. If you put it in by accident, you'll get a runtime exception complaining that the variable `TAG` doesn't have a value.
