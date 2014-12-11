@@ -1,5 +1,7 @@
 The **CBLQueryBuilder** class provides a high-level interface for defining database queries, somewhat like Core Data's NSFetchRequest. Instead of thinking about map functions and key ranges, you provide "select", "where" and "order by" expressions; the query builder uses these to define a view and configure the query.
 
+CBLQueryBuilder does not make CBLView obsolete! It doesn't support everything you can do with map/reduce, so there are cases where you'll run into its limits and need to define your own view and queries. But it does take care of most common types of queries.
+
 **Compatibility:** CBLQueryBuilder is a new class in Couchbase Lite 1.1. (An earlier version was formerly available in version 1.0.3 as an unsupported 'extra', but not built into the library.) It is iOS/Mac specific, since it's based on Cocoa classes like NSPredicate and NSSortDescriptor. Comparable functionality will be available on other platforms too, with APIs that are idiomatic for those platforms.
 
 ## Overview
@@ -51,9 +53,9 @@ When the application's search controller object is initialized, it creates a que
 
 We are limiting the search to documents whose `type` property is `"post"`, since there are likely to be other types of documents (comments, authors...) Also, we don't know the specific tag to search for, so we leave it as a variable `$TAG`.
 
-The syntax used in the `where:` parameter is Apple's predicate syntax, _not_ SQL or N1QL or any other query language. Apple has [documentation of the syntax](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html).
+The language used in the `where:` parameter is [Apple's predicate syntax](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html), _not_ SQL or N1QL or any other query language.
 
-The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in descending order of `date` property". This could also have been specified as an NSSortDescriptor object.e syntax used in the `where:` parameter is Apple's predicate syntax, _not_ SQL or N1QL or any other query language. Apple has [documentation of the syntax](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html).
+The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in descending order of `date` property". This could also have been specified as an [NSSortDescriptor](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSSortDescriptor_Class/index.html) object.
 
 ### Querying
 
