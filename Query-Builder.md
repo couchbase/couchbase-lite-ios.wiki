@@ -130,9 +130,15 @@ Sorting is specified in Cocoa fashion, using an array of [NSSortDescriptor][NSSO
 
 # 4. Troubleshooting
 
+## Errors
+
 If the CBLQueryBuilder initializer returns nil, that means it can't support the specific query you asked for. In this case check the `localizedDescription` in the NSError returned via the final parameter; this should hopefully identify what it wasn't able to handle. (See above for some discussion of unsupported predicate features.)
 
-If the resulting query returns the wrong results, or runs too slowly, it can be helpful to look at the query builder's `explanation` property: this returns a string containing a human-readable multi-line description of how the query is implemented. It gives a pseudo-code listing of the underlying view's map function, and the values of some of the query properties like `startKey`. 
+If you need to enhance an existing query builder but find that you've exceeded the limits of what CBLQueryBuilder can handle, you can use the `explanation` property (see below) of the existing query as a guide to re-implement it using CBLView and CBLQuery, and then make modifications to the map function or the query setup to reach your goal.
+
+## Wrong Results
+
+If the resulting query returns the wrong results, it can be helpful to look at the query builder's `explanation` property: this returns a string containing a human-readable multi-line description of how the query is implemented. It gives a pseudo-code listing of the underlying view's map function, and the values of some of the query properties like `startKey`. 
 
 Here's the explanation of the query builder used in the previous example section:
 
@@ -150,13 +156,13 @@ query.prefixMatchLevel = 1;
 
 From this you can tell that the view index's key consists of an array containing a tag and a date, and the corresponding value contains the title, body and author. The query will return the rows from the index that start with the requested tag.
 
+## Performance
+
 The explanation can give you some clues for performance problems:
 
 * If the map function has no `if` test, it's going to emit a row or rows for _every document_ in the database. This is usually not what you want, unless the query genuinely applies to all documents. It's usually a side effect of specifying a predicate that can't be resolved during indexing and has to be deferred to a postFilter.
 * A `query.postFilter` predicate runs at query time; it's called on every row and can slow down the query if the result set is large.
 * Similarly, a `query.sortDescriptor` is also applied after the query completes (and after any postFilter), and can be slow if there are a lot of rows returned.
-
-The explanation string is also useful if you need to enhance an existing query builder but find that you've exceeded the limits of what CBLQueryBuilder can handle. You can use the explanation of the existing query to re-implement it using CBLView and CBLQuery, and then make modifications to the map function or the query setup to reach your goal.
 
 [KEYPATH]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/BasicPrinciples.html
 [NSEXPRESSION]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSExpression_Class/index.html
