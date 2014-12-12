@@ -137,6 +137,7 @@ If the resulting query returns the wrong results, or runs too slowly, it can be 
 Here's the explanation of the query builder used in the previous example section:
 
 ```
+// view "builder-+nWvuTVG43pphUMxD0HgzuDYhYU=":
 view.map = {
     if (type == "post")
         for (i in tags)
