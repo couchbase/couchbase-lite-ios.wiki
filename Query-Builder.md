@@ -156,6 +156,8 @@ query.prefixMatchLevel = 1;
 
 From this you can tell that the view index's key consists of an array containing a tag and a date, and the corresponding value contains the title, body and author. The query will return the rows from the index that start with the requested tag.
 
+If the explanation looks incorrect, it's possible CBLQueryBuilder hasn't translated your input correctly. Please [file an issue][ISSUES] and we'll investigate.
+
 ## Performance
 
 The explanation can give you some clues for performance problems:
@@ -169,3 +171,4 @@ The explanation can give you some clues for performance problems:
 [NSPREDICATE]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
 [AGGREGATION]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/CollectionOperators.html
 [NSSORTDESC]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSSortDescriptor_Class/index.html
+[ISSUES]: https://github.com/couchbase/couchbase-lite-ios/labels/f:%20Query
