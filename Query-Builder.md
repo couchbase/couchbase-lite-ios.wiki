@@ -53,9 +53,9 @@ When the application's search controller object is initialized, it creates a que
 
 We are limiting the search to documents whose `type` property is `"post"`, since there are likely to be other types of documents (comments, authors...) Also, we don't know the specific tag to search for, so we leave it as a variable `$TAG`.
 
-The language used in the `where:` parameter is [Apple's predicate syntax](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html), _not_ SQL or N1QL or any other query language.
+The language used in the `where:` parameter is [Apple's predicate syntax][NSPREDICATE], _not_ SQL or N1QL or any other query language.
 
-The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in descending order of `date` property". This could also have been specified as an [NSSortDescriptor](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSSortDescriptor_Class/index.html) object.
+The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in descending order of `date` property". This could also have been specified as an [NSSortDescriptor][NSSORTDESC] object.
 
 ## Querying
 
@@ -100,7 +100,7 @@ The basics of creating the predicate are pretty simple:
 * String comparisons are, by default, case and diacritic sensitive. You can modify an operator using the key characters c and d within square braces to specify case and diacritic insensitivity respectively, for example `firstName BEGINSWITH[cd] $FIRST_NAME`.
 * You can see if a value matches multiple candidates using `IN` (for example, `dept IN $departments`, where `$departments` is an array supplied at query time.)
 
-See the [Apple documentation](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html) for details.
+See the [Apple documentation][NSPREDICATE] for details.
 
 ### Unsupported predicate features
 
@@ -109,3 +109,56 @@ A number of NSPredicate features aren't supported, either because they can't be 
 * You can't combine sub-predicates using `OR` or `NOT` (only `AND`.)
 * You can't use multiple inequality tests against variables, for example `date >= $SINCE and price < $MAXPRICE`.
 * You can't use the string operators `CONTAINS`, `ENDSWITH`, `LIKE` or `MATCHES` with a variable.
+
+## Values ("select")
+
+The `select:` parameter is an array describing the values that you want from a query: it directly determines what each `CBLQueryRow`'s `value` property will contain.
+
+Each item in the array can be an `NSString` or an `NSExpression`.
+
+An NSString simply represents a property name or [key path][KEYPATH], relative to the document. So `@"price"` denotes the value of the `price` property, and `@"address.city"` denotes the `city` sub-property of the JSON object in the `address` property. Key paths also support some [aggregation operators][AGGREGATION] that can be used with array-valued document properties.
+
+An [NSExpression][NSEXPRESSION] is an object similar to an NSPredicate (in fact, expressions appear as child nodes in a predicate's tree.) It represents an expression that can be evaluated at map time from the properties of the document. Like a predicate, it can be parsed from a string or constructed as an object tree.
+
+When you iterate over the result rows, each one's `value` property will correspond to the builder's `select:` parameter -- it will be an array whose elements correspond one-to-one. The exception is if you only specified a single value; in that case the row's value property will simply be that value, not an array.
+
+## Sort Descriptors
+
+You can optionally specify an ordering for the query result rows. If you don't care about the order, leave the `orderBy:` parameter nil; this can make the query faster.
+
+Sorting is specified in Cocoa fashion, using an array of [NSSortDescriptor][NSSORTDESC] objects. The first one represents the primary sort order, the second one would be a secondary order, etc. As above, the key paths in the sort descriptors are interpreted relative to the document.
+
+# 4. Troubleshooting
+
+If the CBLQueryBuilder initializer returns nil, that means it can't support the specific query you asked for. In this case check the `localizedDescription` in the NSError returned via the final parameter; this should hopefully identify what it wasn't able to handle. (See above for some discussion of unsupported predicate features.)
+
+If the resulting query returns the wrong results, or runs too slowly, it can be helpful to look at the query builder's `explanation` property: this returns a string containing a human-readable multi-line description of how the query is implemented. It gives a pseudo-code listing of the underlying view's map function, and the values of some of the query properties like `startKey`. 
+
+Here's the explanation of the query builder used in the previous example section:
+
+```
+view.map = {
+    if (type == "post")
+        for (i in tags)
+            emit([i, date], [title, body, author]);
+};
+query.startKey = [$TAG];
+query.endKey = [$TAG];
+query.prefixMatchLevel = 1;
+```
+
+From this you can tell that the view index's key consists of an array containing a tag and a date, and the corresponding value contains the title, body and author. The query will return the rows from the index that start with the requested tag.
+
+The explanation can give you some clues for performance problems:
+
+* If the map function has no `if` test, it's going to emit a row or rows for _every document_ in the database. This is usually not what you want, unless the query genuinely applies to all documents. It's usually a side effect of specifying a predicate that can't be resolved during indexing and has to be deferred to a postFilter.
+* A `query.postFilter` predicate runs at query time; it's called on every row and can slow down the query if the result set is large.
+* Similarly, a `query.sortDescriptor` is also applied after the query completes (and after any postFilter), and can be slow if there are a lot of rows returned.
+
+The explanation string is also useful if you need to enhance an existing query builder but find that you've exceeded the limits of what CBLQueryBuilder can handle. You can use the explanation of the existing query to re-implement it using CBLView and CBLQuery, and then make modifications to the map function or the query setup to reach your goal.
+
+[KEYPATH]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/BasicPrinciples.html
+[NSEXPRESSION]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSExpression_Class/index.html
+[NSPREDICATE]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
+[AGGREGATION]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/CollectionOperators.html
+[NSSORTDESC]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSSortDescriptor_Class/index.html
