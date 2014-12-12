@@ -33,6 +33,8 @@ h3. Steps
 # Collect a group of revisions fetched by the previous step, and store them into the target database using the "@_bulk_docs@":http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API API, with the "@new_edits:false@":http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API#Posting_Existing_Revisions JSON property to preserve their revision IDs.
 # After a group of revisions is stored, save a checkpoint: update the _last source sequence ID_ value in the target database. It should be the latest sequence ID for which its revision and all prior to it have been added to the target. (Even if some revisions are rejected by a target validation handler, they still count as 'added' for this purpose.)
 
+There's also a "ladder diagram":http://cl.ly/image/1v013o210345 which shows these steps along with the interaction between the replicator and source/target db's.
+
 h3. Notes
 
 — The replication algorithm does not have to run on either the source's or target's server. It could be run from anywhere with read access to the source and write access to the target. However, it's nearly always run by either the source or target server (and Couchbase Lite only supports those modes). Replication run by the source is commonly called a "push", and by the target is called a "pull". An implementation run by the source or target server may optimize by using lower-level APIs to operate on the local database; for example, it might listen for internal change notifications rather than reading the @_changes@ feed.
