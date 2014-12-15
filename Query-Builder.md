@@ -116,11 +116,33 @@ The `select:` parameter is an array describing the values that you want from a q
 
 Each item in the array can be an `NSString` or an `NSExpression`.
 
-An NSString simply represents a property name or [key path][KEYPATH], relative to the document. So `@"price"` denotes the value of the `price` property, and `@"address.city"` denotes the `city` sub-property of the JSON object in the `address` property. Key paths also support some [aggregation operators][AGGREGATION] that can be used with array-valued document properties.
+An NSString simply represents a property name or [key path][KEYPATH], relative to the document. So `@"price"` denotes the value of the `price` property, and `@"address.city"` denotes the `city` sub-property of the JSON object in the `address` property. Key paths also support some [aggregation operators][AGGREGATION] that can be used with array-valued document properties. (This is not the same as aggregation of multiple rows, aka reducing, which is described below.)
 
 An [NSExpression][NSEXPRESSION] is an object similar to an NSPredicate (in fact, expressions appear as child nodes in a predicate's tree.) It represents an expression that can be evaluated at map time from the properties of the document. Like a predicate, it can be parsed from a string or constructed as an object tree.
 
 When you iterate over the result rows, each one's `value` property will correspond to the builder's `select:` parameter -- it will be an array whose elements correspond one-to-one. The exception is if you only specified a single value; in that case the row's value property will simply be that value, not an array.
+
+### Computing aggregates, or, reducing
+
+You can compute an aggregate numeric value, such as an average, by specifying a value as an NSExpression that invokes one of the supported reduce functions: `count`, `sum`, `min`, `max`, `average`, `median`, `stddev`. For example:
+
+```objc
+    NSExpression* avg = [NSExpression expressionWithFormat: @"average(price)"];
+    CBLQueryBuilder* b = [[CBLQueryBuilder alloc] initWithDatabase: db
+                                                            select: @[avg]
+                                                             where: @"type == 'book'"
+                                                           orderBy: nil
+                                                             error: &error];
+```
+
+(You can't just use the string literal `@"average(price)"` in the `where:` parameter; it has to be parsed into an NSExpression.)
+
+Behind the scenes this creates a view with a map function that emits `doc.price`, and a reduce function that computes the average of the values. The query will return one row whose value is the average. You'd run it like so:
+
+```objc
+    CBLQueryEnumerator* e = [b runQueryWithContext: nil error: &error];
+    double average = [[e.nextObject value] doubleValue];
+```
 
 ## Sort Descriptors
 
