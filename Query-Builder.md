@@ -124,7 +124,7 @@ When you iterate over the result rows, each one's `value` property will correspo
 
 ### Computing aggregates, or, reducing
 
-You can compute an aggregate numeric value, such as an average, by specifying a value as an NSExpression that invokes one of the supported reduce functions: `count`, `sum`, `min`, `max`, `average`, `median`, `stddev`. For example:
+You can compute an aggregate numeric value across all rows, such as an average, by specifying a value as an NSExpression that invokes one of the supported reduce functions: `count`, `sum`, `min`, `max`, `average`, `median`, `stddev`. For example:
 
 ```objc
     NSExpression* avg = [NSExpression expressionWithFormat: @"average(price)"];
