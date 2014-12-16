@@ -1,4 +1,4 @@
-The **CBLQueryBuilder** class provides a high-level interface for defining database queries, somewhat like Core Data's NSFetchRequest. Instead of thinking about map functions and key ranges, you provide "select", "where" and "order by" expressions; the query builder uses these to define a view and configure the query.
+The **CBLQueryBuilder** class provides a medium-level interface for defining database queries, somewhat like Core Data's NSFetchRequest. Instead of thinking about map functions and key ranges, you provide "select", "where" and "order by" expressions; the query builder uses these to define a view and configure the query. However, it's not as high-level as a full query language like SQL or [N1QL][N1QL].
 
 CBLQueryBuilder does not make CBLView obsolete! It doesn't support everything you can do with map/reduce, so there are cases where you'll run into its limits and need to define your own view and queries. But it does take care of most common types of queries.
 
@@ -15,11 +15,13 @@ A CBLQueryBuilder defines a query or a family of related queries (since it can c
 
 (This may look something like a SQL `SELECT` statement, but the details are different.)
 
-Based on these attributes, the query builder will create a view and register its map function. You don't need to worry about this. The query builder will create a pre-configured CBLQuery object for you, and all you need to do is run it and use the result.
+Based on these attributes, the query builder will create a view and register its map function (or reuse an existing compatible view.) You don't need to worry about this. You just ask the query builder to create a pre-configured CBLQuery object for you, and all you need to do is run it and use the result.
 
 Often a query's predicate will depend on specific values that aren't known until runtime, such as a minimum or maximum property value. You can specify these as as placeholder variables; in a predicate string they're `$`-prefixed identifiers. When creating a query, you provide specific values for these variables.
 
-The best practice is to create query builders ahead of time, keeping references to them in global variables or long-lived instance variables. This reduces the overhead of parsing the attributes and creating the views. If you're creating a query builder each time you run a query, you're probably doing it wrong.
+**The best practice is to create a query builder once, ahead of time**, keeping a reference to it in a global variable or long-lived instance variable. This reduces the overhead of parsing the attributes and creating the view. If you're creating a query builder each time you run a query, you're probably doing it wrong.
+
+
 
 # 2. Example
 
@@ -53,7 +55,9 @@ When the application's search controller object is initialized, it creates a que
 
 We are limiting the search to documents whose `type` property is `"post"`, since there are likely to be other types of documents (comments, authors...) Also, we don't know the specific tag to search for, so we leave it as a variable `$TAG`.
 
-The language used in the `where:` parameter is [Apple's predicate syntax][NSPREDICATE], _not_ SQL or N1QL or any other query language.
+(The language used in the `where:` parameter is [Apple's predicate syntax][NSPREDICATE], _not_ SQL or N1QL or any other query language.)
+
+The `select:` parameter value is an array of the values we need from the query to display the search results. (It's more efficient to get these values directly from the CBLQueryRow than to ask each row to load and parse its CBLDocument.) We've simply given them as property name strings, but they could be more complicated expressions given as [NSExpression][NSEXPRESSION] objects.
 
 The `orderBy:` array is using the string `@"-date"` as a shortcut meaning "in descending order of `date` property". This could also have been specified as an [NSSortDescriptor][NSSORTDESC] object.
 
@@ -79,6 +83,8 @@ To create a query, we have to give a context dictionary that provides a value fo
 ## Interpreting the query results
 
 Since we asked the query builder to return four results (`@"title", @"body", @"author", @"date"`), each `CBLQueryRow`'s `value` property will be an array of four objects corresponding to those four values. (If we'd asked for only a single result, the `value` would just be the result, not wrapped in an array.)
+
+
 
 # 3. Configuring Query Builders
 
@@ -113,7 +119,7 @@ Some NSPredicate features aren't supported, either because they can't be perform
 
 The `select:` parameter is an array describing the values that you want from a query: it directly determines what each `CBLQueryRow`'s `value` property will contain.
 
-Each item in the array can be an `NSString` or an `NSExpression`.
+Each item in the array can be an `NSString` or an [`NSExpression`][NSEXPRESSION].
 
 An NSString simply represents a property name or [key path][KEYPATH], relative to the document. So `@"price"` denotes the value of the `price` property, and `@"address.city"` denotes the `city` sub-property of the JSON object in the `address` property. Key paths also support some [aggregation operators][AGGREGATION] that can be used with array-valued document properties. (This is not the same as aggregation of multiple rows, aka reducing, which is described below.)
 
@@ -148,6 +154,8 @@ Behind the scenes this creates a view with a map function that emits `doc.price`
 You can optionally specify an ordering for the query result rows. If you don't care about the order, leave the `orderBy:` parameter nil; this can make the query faster.
 
 Sorting is specified in Cocoa fashion, using an array of [NSSortDescriptor][NSSORTDESC] objects. The first one represents the primary sort order, the second one would be a secondary order, etc. As above, the key paths in the sort descriptors are interpreted relative to the document.
+
+
 
 # 4. Troubleshooting
 
@@ -198,3 +206,4 @@ Some NSPredicate features are implemented by post-processing the results from th
 [AGGREGATION]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/CollectionOperators.html
 [NSSORTDESC]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSSortDescriptor_Class/index.html
 [ISSUES]: https://github.com/couchbase/couchbase-lite-ios/labels/f:%20Query
+[N1QL]: http://docs.couchbase.com/developer/n1ql-dp3/n1ql-intro.html
