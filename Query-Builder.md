@@ -2,7 +2,7 @@ The **CBLQueryBuilder** class provides a medium-level interface for defining dat
 
 CBLQueryBuilder does not make CBLView obsolete! It doesn't support everything you can do with map/reduce, so there are cases where you'll run into its limits and need to define your own view and queries. But it does take care of most common types of queries.
 
-**Compatibility:** CBLQueryBuilder is a new class in Couchbase Lite 1.1. (An earlier version was formerly available in version 1.0.3 as an unsupported 'extra', but not built into the library.) It is iOS/Mac specific, since it's based on Cocoa classes like NSPredicate and NSSortDescriptor. Comparable functionality will be available on other platforms too, with APIs that are idiomatic for those platforms.
+>**Compatibility:** CBLQueryBuilder is a new class in Couchbase Lite 1.1. (An earlier version was formerly available in version 1.0.3 as an unsupported 'extra', but not built into the library.) It is iOS/Mac specific, since it's based on Cocoa classes like NSPredicate and NSSortDescriptor. Comparable functionality will be available on other platforms too, with APIs that are idiomatic for those platforms.
 
 # 1. Overview
 
@@ -19,7 +19,7 @@ Based on these attributes, the query builder will create a view and register its
 
 Often a query's predicate will depend on specific values that aren't known until runtime, such as a minimum or maximum property value. You can specify these as as placeholder variables; in a predicate string they're `$`-prefixed identifiers. When creating a query, you provide specific values for these variables.
 
-**The best practice is to create a query builder once, ahead of time**, keeping a reference to it in a global variable or long-lived instance variable. This reduces the overhead of parsing the attributes and creating the view. If you're creating a query builder each time you run a query, you're probably doing it wrong.
+>**IMPORTANT:** The best practice is to create a query builder once, ahead of time, keeping a reference to it in a global variable or long-lived instance variable. This reduces the overhead of parsing the attributes and creating the view. If you're creating a query builder each time you run a query, you're probably doing it wrong.
 
 
 
@@ -55,7 +55,7 @@ When the application's search controller object is initialized, it creates a que
 
 We are limiting the search to documents whose `type` property is `"post"`, since there are likely to be other types of documents (comments, authors...) Also, we don't know the specific tag to search for, so we leave it as a variable `$TAG`.
 
-(The language used in the `where:` parameter is [Apple's predicate syntax][NSPREDICATE], _not_ SQL or N1QL or any other query language.)
+>Note: The language used in the `where:` parameter is [Apple's predicate syntax][NSPREDICATE], _not_ SQL or N1QL or any other query language.
 
 The `select:` parameter value is an array of the values we need from the query to display the search results. (It's more efficient to get these values directly from the CBLQueryRow than to ask each row to load and parse its CBLDocument.) We've simply given them as property name strings, but they could be more complicated expressions given as [NSExpression][NSEXPRESSION] objects.
 
@@ -78,7 +78,7 @@ Then when a tag is given, the controller can perform a query:
 ```
 To create a query, we have to give a context dictionary that provides a value for each variable, in this case `TAG`.
 
-**Important:** The `$` prefix used in the predicate is not part of the variable name itself, and isn't used in the dictionary key. If you put it in by accident, you'll get a runtime exception complaining that the variable `TAG` doesn't have a value.
+>**Important:** The `$` prefix used in the predicate is not part of the variable name itself, and isn't used in the dictionary key. If you put it in by accident, you'll get a runtime exception complaining that the variable `TAG` doesn't have a value.
 
 ## Interpreting the query results
 
@@ -185,7 +185,7 @@ query.prefixMatchLevel = 1;
 
 From this you can tell that the view index's key consists of an array containing a tag and a date, and the corresponding value contains the title, body and author. The query will return the rows from the index that start with the requested tag.
 
-If the explanation looks incorrect, it's possible CBLQueryBuilder hasn't translated your input correctly. Please [file an issue][ISSUES] and we'll investigate.
+>Note: If the explanation looks incorrect, it's possible CBLQueryBuilder hasn't translated your input correctly. Please [file an issue][ISSUES] and we'll investigate.
 
 ## Performance
 
