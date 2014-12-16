@@ -6,7 +6,7 @@ CBLQueryBuilder does not make CBLView obsolete! It doesn't support everything yo
 
 # 1. Overview
 
-A CBLQueryBuilder defines a query or a family of related queries (since it can contain variables whose values can be substituted later.) It has four attributes:
+A CBLQueryBuilder defines a query or a family of related queries (since it can contain variables whose values are substituted later.) It has four attributes:
 
 1. The **database** to query.
 2. A "**where**" predicate (boolean-valued function) that chooses which documents match the query.
