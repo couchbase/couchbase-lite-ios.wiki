@@ -102,13 +102,12 @@ The basics of creating the predicate are pretty simple:
 
 See the [Apple documentation][NSPREDICATE] for details.
 
-### Unsupported predicate features
+### Unsupported or inefficient predicate features
 
-A number of NSPredicate features aren't supported, either because they can't be performed efficiently or because we just haven't had time to implement them yet.
+Some NSPredicate features aren't supported, either because they can't be performed efficiently or because we just haven't had time to implement them yet.
 
-* You can't combine sub-predicates using `OR` or `NOT` (only `AND`.)
-* You can't use multiple inequality tests against variables, for example `date >= $SINCE and price < $MAXPRICE`.
-* You can't use the string operators `CONTAINS`, `ENDSWITH`, `LIKE` or `MATCHES` with a variable.
+* You can't combine sub-predicates using `OR` or `NOT` (only `AND`) if they refer to variables.
+* You can't use the `CONTAINS` operator on strings; the query builder assumes you mean it as array containment and will generate the map function accordingly. (For example, `title CONTAINS $TXT` will not do what you expect since it will assume `title` is an array.)
 
 ## Values ("select")
 
@@ -182,11 +181,16 @@ If the explanation looks incorrect, it's possible CBLQueryBuilder hasn't transla
 
 ## Performance
 
-The explanation can give you some clues for performance problems:
+The `explanation` string can give you some clues for performance problems:
 
 * If the map function has no `if` test, it's going to emit a row or rows for _every document_ in the database. This is usually not what you want, unless the query genuinely applies to all documents. It's usually a side effect of specifying a predicate that can't be resolved during indexing and has to be deferred to a postFilter.
 * A `query.postFilter` predicate runs at query time; it's called on every row and can slow down the query if the result set is large.
 * Similarly, a `query.sortDescriptor` is also applied after the query completes (and after any postFilter), and can be slow if there are a lot of rows returned.
+
+Some NSPredicate features are implemented by post-processing the results from the index, which could make the query slower if a lot of results are returned and have to be checked one by one:
+
+* Multiple inequality tests against variables (e.g. `date >= $SINCE and price < $MAXPRICE`) -- only the first one will be handled by a range lookup from the index, the other(s) will be checked afterwards.
+* The string operators `ENDSWITH`, `LIKE` or `MATCHES`, where the right-hand side is a variable (e.g. `name like $PATTERN`).
 
 [KEYPATH]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/BasicPrinciples.html
 [NSEXPRESSION]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSExpression_Class/index.html
