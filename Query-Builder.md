@@ -101,12 +101,15 @@ The basics of creating the predicate are pretty simple:
 * Refer to document properties by name; for example `tags` in the predicate refers to the value of a document JSON property named `"tags"`. 
 * Standard relational operators (`<`, `==`, etc.) are available and work as you'd expect on numbers and strings.
 * You can combine multiple conditions with `AND` or `&&`.
-* String operators like `BEGINSWITH` and `CONTAINS` are available.
 * You can look for a value in an array property using `CONTAINS` (as in the example).
-* String comparisons are, by default, case and diacritic sensitive. You can modify an operator using the key characters c and d within square braces to specify case and diacritic insensitivity respectively, for example `firstName BEGINSWITH[cd] $FIRST_NAME`.
+* There are several operators for string matching. `BEGINSWITH` can be implemented efficiently as a prefix match; the others require post-filtering, including `ENDSWITH`, `LIKE` (simple pattern matching using `*` and `?`) and `MATCHES` (full ICU regex matching).
+* To check for string containment, use the `IN` operator with the property on the right and the variable substring you're looking for on the left, e.g. `$KEYWORD IN title`.
+* String comparisons and matching are, by default, case and diacritic sensitive. You can modify an operator using the key characters c and d within square braces to specify case and diacritic insensitivity respectively, for example `firstName BEGINSWITH[cd] $FIRST_NAME`.
 * You can see if a value matches multiple candidates using `IN` (for example, `dept IN $departments`, where `$departments` is an array supplied at query time.)
 
 See the [Apple documentation][NSPREDICATE] for details.
+
+>Note: The `CONTAINS` operator is a bit confusing. NSPredicate allows the left-hand side to be either a string or an array at runtime, and does a substring match or an array lookup accordingly. But CBLQueryBuilder has to plan the map function and query differently for those two cases, so it has to decide ahead of time. We chose to make `CONTAINS` imply _array_ containment, leaving the synonymous (but reversed) `IN` operator for strings. If you forget and use `CONTAINS` for string matching, you'll get a warning at runtime when the map function runs.
 
 ### Unsupported or inefficient predicate features
 
@@ -164,6 +167,10 @@ Sorting is specified in Cocoa fashion, using an array of [NSSortDescriptor][NSSO
 If the CBLQueryBuilder initializer returns nil, that means it can't support the specific query you asked for. In this case check the `localizedDescription` in the NSError returned via the final parameter; this should hopefully identify what it wasn't able to handle. (See above for some discussion of unsupported predicate features.)
 
 If you need to enhance an existing query builder but find that you've exceeded the limits of what CBLQueryBuilder can handle, you can use the `explanation` property (see below) of the existing query as a guide to re-implement it using CBLView and CBLQuery, and then make modifications to the map function or the query setup to reach your goal.
+
+## Warnings
+
+`CBLQueryBuilder: '%@ contains...' expected %@ to be an array but it's a string; remember not to use 'contains' as a string operation!` -- You'll get this warning during view indexing if you use the `CONTAINS` predicate operator to test for string containment instead of array containment. NSPredicate allows the operator to do both, but CBLQueryBuilder has to implement the two differently, so it reserves `CONTAINS` for arrays. To help make the mistake more obvious, it logs this warning if it sees that the left-hand side of `CONTAINS` is a string. **Solution:** Instead of `string CONTAINS $substr`, use `$substr IN string`.
 
 ## Wrong Results
 
