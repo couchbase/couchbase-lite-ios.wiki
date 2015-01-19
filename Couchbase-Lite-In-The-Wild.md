@@ -15,15 +15,15 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
 * **[Bluetrail Maps](https://itunes.apple.com/ca/app/bluetrail-maps/id543677941)** Outdoor/Rec navigation app and companion [web site](http://bluetrail.mapsherpa.com) demoing our [MapSherpa](http://mapsherpa.com)  SaaS by [DM Solutions Group](http://dmsolutions.ca)
 * **[Starbuckzz@SG: Starbucks Singapore Store Locator](https://itunes.apple.com/sg/app/starbuckzz-sg-starbucks-singapore/id488736800?mt=8)** by [d--buzz](http://www.d--buzz.com)
-* **[PuntaTech](https://itunes.apple.com/en/app/puntatech/id955333100?mt=8)**
-* **[MVDValley](https://itunes.apple.com/us/app/mvdvalley/id932392599?mt=8)**
+* **[PuntaTech](https://itunes.apple.com/en/app/puntatech/id955333100?mt=8)** by Martin Palatnik
+* **[MVDValley](https://itunes.apple.com/us/app/mvdvalley/id932392599?mt=8)** by Martin Palatnik
 
 ## Android
 
 Please add your Android links as well, we are sending the Android wiki here.
 
-* **[PuntaTech](https://play.google.com/store/apps/details?id=com.nearup.puntatech.android)**
-* **[MVDValley](https://play.google.com/store/apps/details?id=com.nearup.android)**
+* **[PuntaTech](https://play.google.com/store/apps/details?id=com.nearup.puntatech.android)** by Martin Palatnik
+* **[MVDValley](https://play.google.com/store/apps/details?id=com.nearup.android)** by Martin Palatnik
 
 ## Mac OS
 
