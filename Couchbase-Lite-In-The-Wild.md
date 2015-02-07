@@ -24,6 +24,7 @@ Please add your Android links as well, we are sending the Android wiki here.
 
 * **[PuntaTech](https://play.google.com/store/apps/details?id=com.nearup.puntatech.android)** by Martin Palatnik
 * **[MVDValley](https://play.google.com/store/apps/details?id=com.nearup.android)** by Martin Palatnik
+* **[SelfPay](https://play.google.com/store/apps/details?id=com.digitalretailapps.selfpay)** By [Digital Retail Apps](http://www.digitalretailapps.com/)
 
 ## Mac OS
 
