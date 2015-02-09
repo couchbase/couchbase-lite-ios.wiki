@@ -60,6 +60,16 @@ If you find bugs that only occur using ForestDB storage, please file them in the
 
 Likewise, if you have problems or want to ask questions, feel free to post to the [mailing list][LIST], but make it clear in your post that you're using ForestDB.
 
+## Possible Problems You Might Have (PPYMH)
+
+**My app crashes on launch with a message `ASSERTION FAILED: CBLManager.storageType is 'SQLite' but no CBL_SQLiteStorage class found`.**  
+The SQLite storage class is being dead-stripped by the linker. Add `-ObjC` to "Other Linker Flags" in your app target settings.
+
+**When I build my app I get a lot of linker errors about missing symbols with weird names.**  
+You probably forgot to add `libc++.dylib` to your app's linked libraries list in the target build phases.
+
+
+
 [FORESTDB]: https://github.com/couchbaselabs/forestdb
 [BUILD]: https://github.com/couchbase/couchbase-lite-ios/wiki/Building-Couchbase-Lite
 [LIST]: https://groups.google.com/forum/?fromgroups#!forum/mobile-couchbase
