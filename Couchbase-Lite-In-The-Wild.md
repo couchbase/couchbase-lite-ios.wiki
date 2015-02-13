@@ -4,26 +4,27 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 
 ## iOS
 
+* **[Bluetrail Maps](https://itunes.apple.com/ca/app/bluetrail-maps/id543677941)** Outdoor/Rec navigation app and companion [web site](http://bluetrail.mapsherpa.com) demoing our [MapSherpa](http://mapsherpa.com)  SaaS by [DM Solutions Group](http://dmsolutions.ca)
+* **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
+* **[Mango Health - Medication Manager, Pill Reminder, Drug Interactions](https://itunes.apple.com/app/id560657279)** by Mango Health
+* **[MVDValley](https://itunes.apple.com/us/app/mvdvalley/id932392599?mt=8)** by Martin Palatnik
+* **[PuntaTech](https://itunes.apple.com/en/app/puntatech/id955333100?mt=8)** by Martin Palatnik
 * **[SAMF - Spring Awakening Music Festival](http://itunes.apple.com/us/app/samf-spring-awakening-music/id532191149?mt=8)** by CLUBTIX.COM (developer @escoz)
 * **[ShoppinPal](http://itunes.apple.com/us/app/shoppinpal/id543049685?mt=8)** by Fermyon Inc.
+* **[Starbuckzz@SG: Starbucks Singapore Store Locator](https://itunes.apple.com/sg/app/starbuckzz-sg-starbucks-singapore/id488736800?mt=8)** by [d--buzz](http://www.d--buzz.com)
 * **[RESTify](http://itunes.apple.com/us/app/restify/id558087962?mt=8)** by Agilis Mobility LLC.
 * **[RESTify PRO](http://itunes.apple.com/us/app/restify-pro/id566893037?mt=8)** by Agilis Mobility LLC.
 * **[Timebox](http://timeboxapp.com/)** personal history archive by Pepper Networks LLC.
 * **[Tiberius](http://tiberiuslog.com/)** personal logging by Innoveghtive Inc.
 * **[Trigram Mobile](http://itunes.apple.com/us/app/trigram-mobile/id565019355?mt=8)** Medical app by Trigram Technology LLC
 * **[ZESA-C](http://www.zerres.com/)** Enterprise sales application by W. Zerres GmbH & Co. KG
-* **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
-* **[Bluetrail Maps](https://itunes.apple.com/ca/app/bluetrail-maps/id543677941)** Outdoor/Rec navigation app and companion [web site](http://bluetrail.mapsherpa.com) demoing our [MapSherpa](http://mapsherpa.com)  SaaS by [DM Solutions Group](http://dmsolutions.ca)
-* **[Starbuckzz@SG: Starbucks Singapore Store Locator](https://itunes.apple.com/sg/app/starbuckzz-sg-starbucks-singapore/id488736800?mt=8)** by [d--buzz](http://www.d--buzz.com)
-* **[PuntaTech](https://itunes.apple.com/en/app/puntatech/id955333100?mt=8)** by Martin Palatnik
-* **[MVDValley](https://itunes.apple.com/us/app/mvdvalley/id932392599?mt=8)** by Martin Palatnik
 
 ## Android
 
 Please add your Android links as well, we are sending the Android wiki here.
-
-* **[PuntaTech](https://play.google.com/store/apps/details?id=com.nearup.puntatech.android)** by Martin Palatnik
+* **[Mango Health](https://play.google.com/store/apps/details?id=com.mangohealth.mango)** by Mango Health
 * **[MVDValley](https://play.google.com/store/apps/details?id=com.nearup.android)** by Martin Palatnik
+* **[PuntaTech](https://play.google.com/store/apps/details?id=com.nearup.puntatech.android)** by Martin Palatnik
 * **[SelfPay](https://play.google.com/store/apps/details?id=com.digitalretailapps.selfpay)** By [Digital Retail Apps](http://www.digitalretailapps.com/)
 
 ## Mac OS
