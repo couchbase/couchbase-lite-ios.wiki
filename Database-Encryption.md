@@ -2,7 +2,7 @@
 
 You can optionally encrypt an entire database. The algorithm used is AES-256, which is highly secure. The database itself is encrypted using [SQLCipher](http://sqlcipher.net), a fork of SQLite, while attachments are individually encrypted in the filesystem.
 
->**STATUS:** 17 Feb 2015: This feature is not yet available in released versions of Couchbase Lite. It's currently only implemented for iOS and OS X. We expect it to be released in Couchbase Lite 1.1.
+>**STATUS:** 17 Feb 2015: This feature is not yet available in released versions of Couchbase Lite (we expect it in version 1.1.) It's currently only implemented for iOS and OS X. It currently only supports SQLite, not ForestDB.
 
 ### Why to use it
 
@@ -53,7 +53,7 @@ There are a couple of new error cases when opening a database:
 
 ### CBLEncryptionController
 
-We've created a utility class, CBLEncryptionController, to take care of the mundane details of password entry. It prompts the user to make up a key, asks for the key when re-opening the database, and even takes advantage of Touch ID fingerprint authentication on recent iOS devices to avoid making the user deal with a password at all. It's available in source form from the "Extras" folder in the Couchbase Lite distribution, or [from the Github repository](https://github.com/couchbase/couchbase-lite-ios/blob/master/Source/API/Extras/CBLEncryptionController.h).
+We've created a utility class, CBLEncryptionController, to take care of the mundane details of password entry. It prompts the user to make up a key, asks for the key when re-opening the database, and asks again if the key was incorrect. It even takes advantage of Touch ID fingerprint authentication on recent iOS devices to avoid making the user deal with a password at all. It's available in source form from the "Extras" folder in the Couchbase Lite distribution, or [from the Github repository](https://github.com/couchbase/couchbase-lite-ios/blob/master/Source/API/Extras/CBLEncryptionController.h).
 
 Using this, opening a database looks like:
 
@@ -67,9 +67,11 @@ Using this, opening a database looks like:
 
 As you can see, the API is asynchronous; you supply a callback block that will be invoked later when the database has been opened. This is necessary because opening the database is likely to require user intervention (entering a password, pressing their thumb to the sensor). More details are available in the comments in the class' header file.
 
+The actual password-prompt UI is pretty minimal, just using UIAlertController. You will likely want to replace that with something that fits better into your app's UX, and you can do that by subclassing CBLEncryptionController. Or if you want, you can write your own controller, just using the source code of ours as a reference.
+
 ## Passwords And Keys
 
-(This entire section is advanced material for those who aren't using `CBLEncryptionController`.)
+**(This entire section is advanced material for those who aren't using `CBLEncryptionController`.)**
 
 The database encryption key can be given either as an `NSString` object containing a password/passphrase, or as an `NSData` object containing raw key data (it must be exactly 32 bytes long, i.e. 256 bits, and any 32 bytes will work as a valid key.)
 
@@ -89,11 +91,13 @@ Some places you _cannot_ store the password:
 
 (Why is a Touch ID-protected Keychain item safe when a regular Keychain item isn't? Because it has an additional layer of encryption provided by the secure enclave in the device's CPU, which will only decrypt the item when the user's fingerprint is present on the sensor. Hacking this requires either creating a detailed fake replica of the user's fingerprint, or some nano-scale manipulation of the running CPU chip.)
 
-Did we mention CBLEncryptionController? It takes care of all these gnarly details for you.
+Did we mention CBLEncryptionController? It takes care of all these gnarly details for you. Why aren't you using it?
 
 ### Generating good keys
 
-If using a user-entered password: It needs to be hard to guess and to provide enough entropy (randomness). The principles are pretty well known, starting with obvious quality rules like a minimum character length, broad character set (not just letters!), and so on. Unfortunately, the stronger the password is, the less tolerable it is for the user to remember and type it! Many apps give up entirely and just let the user set a short numeric code, which is completely insecure.
+If using a user-entered password: 
+
+* It needs to be hard to guess and to provide enough entropy (randomness). The principles are pretty well known, starting with obvious quality rules like a minimum character length, broad character set (not just letters!), and so on. Unfortunately, the stronger the password is, the less tolerable it is for the user to remember and type it! Many apps give up entirely and just let the user set a short numeric code, which is completely insecure.
 
 If generating a random binary key (for use with Touch ID, presumably):
 
