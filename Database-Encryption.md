@@ -19,7 +19,7 @@ You can optionally encrypt an entire database. The algorithm used is AES-256, wh
 
 ## Building It
 
-1. Check out and build the `master` branch of the `couchbase-lite-ios` repo.
+1. Check out and build the `master` branch of the `couchbase-lite-ios` repo. [Here are the full instructions](https://github.com/couchbase/couchbase-lite-ios/wiki/Building-Couchbase-Lite).
 2. Change your app target to link with this framework instead of the stock CouchbaseLite.framework.
 3. Download the appropriate SQLCipher static library from our [SQLCipher release page](https://github.com/couchbasedeps/sqlcipher/releases).
 4. Add the SQLCipher library to your Xcode project.
