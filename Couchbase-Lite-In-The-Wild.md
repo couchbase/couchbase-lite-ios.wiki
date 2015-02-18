@@ -8,6 +8,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
 * **[Mango Health - Medication Manager, Pill Reminder, Drug Interactions](https://itunes.apple.com/app/id560657279)** by Mango Health
 * **[MVDValley](https://itunes.apple.com/us/app/mvdvalley/id932392599?mt=8)** by Martin Palatnik
+* **[openmoney](https://github.com/deefactorial/openmoney-mobile)
 * **[PuntaTech](https://itunes.apple.com/en/app/puntatech/id955333100?mt=8)** by Martin Palatnik
 * **[SAMF - Spring Awakening Music Festival](http://itunes.apple.com/us/app/samf-spring-awakening-music/id532191149?mt=8)** by CLUBTIX.COM (developer @escoz)
 * **[ShoppinPal](http://itunes.apple.com/us/app/shoppinpal/id543049685?mt=8)** by Fermyon Inc.
@@ -24,6 +25,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 Please add your Android links as well, we are sending the Android wiki here.
 * **[Mango Health](https://play.google.com/store/apps/details?id=com.mangohealth.mango)** by Mango Health
 * **[MVDValley](https://play.google.com/store/apps/details?id=com.nearup.android)** by Martin Palatnik
+* **[openmoney](https://github.com/deefactorial/openmoney-mobile)
 * **[PuntaTech](https://play.google.com/store/apps/details?id=com.nearup.puntatech.android)** by Martin Palatnik
 * **[SelfPay](https://play.google.com/store/apps/details?id=com.digitalretailapps.selfpay)** By [Digital Retail Apps](http://www.digitalretailapps.com/)
 
