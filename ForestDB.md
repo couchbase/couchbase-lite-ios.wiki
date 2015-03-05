@@ -51,7 +51,7 @@ Just run it. It should behave the same way as before, except for the known issue
 
 ### Known issues
 
-* Full-text search support is limited: no "snippets" are available, and it's slower than the old implementation.
+* Full-text search support is limited: the `fullTextRanking` and `snippets` properties aren't available, and it's slower than the old implementation.
 * Geo-queries are very limited, only supporting point containment.
 
 ### Feedback
