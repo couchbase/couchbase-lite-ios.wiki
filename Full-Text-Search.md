@@ -21,6 +21,8 @@ Any view can index text instead of the regular JSON keys. To do so, you make its
 
 The most important one is `fullTextQuery`, an NSString containing the search term(s). Setting this to a non-nil value changes the query to full-text.
 
+>**NOTE:** Always set `fullTextQuery` when querying full-text views, and never set it when querying other types of views. Otherwise you'll get undefined (i.e. bogus) results.
+
 The query language is defined by the SQLite Full-Text Search (FTS) extension, and is documented on the [SQLite website](http://sqlite.org/fts3.html#section_3). The gist of it is:
 
 * Search terms are either individual words, or phrases delimited by double-quotes.
