@@ -1,6 +1,6 @@
 `CBLView.documentType` is a new property that can be used to optimize view indexing. Depending on the specifics of the database and the view, it can speed up indexing by 2x to 4x.
 
->**Availability:** `documentType` was added to couchbase-lite-ios in commit aa0375f on 11 March 2015. It will be in the 1.1 release. It will make its way to the other platforms too.
+>**Availability:** `documentType` was added to couchbase-lite-ios in commit aa0375f on 11 March 2015 (see issue [#590](https://github.com/couchbase/couchbase-lite-ios/issues/590).) It will be in the 1.1 release. It will make its way to the other platforms too.
 
 ## What's it for?
 
