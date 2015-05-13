@@ -2,7 +2,7 @@
 
 You can optionally encrypt an entire database. The algorithm used is AES-256, which is highly secure. The database itself is encrypted using [SQLCipher](http://sqlcipher.net), a fork of SQLite, while attachments are individually encrypted in the filesystem.
 
->**STATUS:** 17 Feb 2015: This feature is not yet available in released versions of Couchbase Lite (we expect it in version 1.1.) It's currently only implemented for iOS and OS X. It currently only supports SQLite, not ForestDB.
+>**STATUS:** May 2015: This feature is available in Couchbase Lite 1.1. It's currently only implemented for iOS and OS X. It currently only supports SQLite, not ForestDB.
 
 ### Why to use it
 
@@ -68,6 +68,8 @@ Using this, opening a database looks like:
 As you can see, the API is asynchronous; you supply a callback block that will be invoked later when the database has been opened. This is necessary because opening the database is likely to require user intervention (entering a password, pressing their thumb to the sensor). More details are available in the comments in the class' header file.
 
 The actual password-prompt UI is pretty minimal, just using UIAlertController. You will likely want to replace that with something that fits better into your app's UX, and you can do that by subclassing CBLEncryptionController. Or if you want, you can write your own controller, just using the source code of ours as a reference.
+
+**Example of use:** If you want to look at a real app that uses CBLEncryptionController, go get the [`encryption` branch of Grocery Sync](https://github.com/couchbaselabs/Grocery-Sync-iOS/tree/encryption).
 
 ## Passwords And Keys
 
