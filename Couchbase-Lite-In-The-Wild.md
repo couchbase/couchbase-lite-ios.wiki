@@ -3,7 +3,7 @@
 If you own an app that has shipped (or reached a beta-like milestone, if it's open source) and isn't in this list, please add it! Include links to its home page and app store URL, as applicable.
 
 ## iOS
-* **[Lician Horse](https://itunes.apple.com/us/app/id816234435?mt=8)** by Lician(http://lician.com)Lician
+* **[Lician Horse](https://itunes.apple.com/us/app/id816234435?mt=8)** by [Lician](http://lician.com)
 * **[Bluetrail Maps](https://itunes.apple.com/ca/app/bluetrail-maps/id543677941)** Outdoor/Rec navigation app and companion [web site](http://bluetrail.mapsherpa.com) demoing our [MapSherpa](http://mapsherpa.com)  SaaS by [DM Solutions Group](http://dmsolutions.ca)
 * **[Lingster - German](https://itunes.apple.com/us/app/lingster-german/id555966178)** by Katrin Apel
 * **[Mango Health - Medication Manager, Pill Reminder, Drug Interactions](https://itunes.apple.com/app/id560657279)** by Mango Health
