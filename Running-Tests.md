@@ -1,55 +1,48 @@
-Couchbase Lite uses my own oddball unit-test framework, whose API you can find in [`vendor/MYUtilities/Test.h`](https://github.com/snej/MYUtilities/blob/master/Test.h). It isn't fully integrated with Xcode 4's nice test support, so you can't just choose the Product > Test menu command to run the tests.
+Couchbase Lite now uses the standard XCTest framework that's integrated into Xcode. We'll assume you already know how to run tests in Xcode; if not, please see the Xcode user documentation.
 
-## How To Run The Tests ##
+However, the replication tests require that a Sync Gateway instance be running, and serving some specific databases, so there's a bit of setup to do before you press Cmd-U...
 
-Tests run when an executable target launches; they're not a separate target the way Xcode's regular tests are. So you'll need to select a scheme that builds something runnable, like the existing "Mac Demo" or "iOS Demo".
+## Starting The Server For Replication Tests
 
-Tests are enabled by command-line arguments whose names start with `Test_`. (If you don't know how to configure the argument list, see below.)
+(If you're not going to be running any of the replicator or change-tracker tests, you can skip this.)
 
- * If a test case is implemented in the source code as `TestCase(Foo) {...}`, you enable it with argument `Test_Foo`. You can add any number of such arguments.
- * As a shortcut, you can enable all tests via the argument `Test_All`.
- * By default, the app will launch normally after the unit tests pass. To disable this you can add `Test_Only`.
+1. Install [the latest release of Sync Gateway](http://www.couchbase.com/nosql-databases/downloads) (you don't need the source code.)
+2. In a shell, go to the Unit-Tests/Server directory in the CBL source tree (`cd Unit-Tests/Server`)
+3. `sync_gateway cbl_unit_tests.json`
+4. Open another shell and go to Unit-Tests/Server
+5. `sync_gateway cbl_unit_tests_ssl.json`
 
-Then run the target. Test output appears in the debugger console, of course. If an assertion fails, the test will log a message, raise an exception and exit. Subsequent tests will still run, though. At the end of the run you'll get a list of which tests failed.
+## Running Tests
 
-*Pro tip:* As a shortcut to enable multiple tests, you can create an aggregate test that uses the `RequireTest()` macro (see below) to invoke the tests you want to run. Then you just have to enable the aggregate test.
+* To test the Mac OS build, select the "CBL Mac" scheme
+* To test the iOS build in the simulator, select the "CBL iOS Test App" scheme and a simulator device
 
-### Configuring The Server For Replication Tests
+Then choose the Product > Test menu command (or press Cmd-U).
 
-Some of the tests will replicate with a remote database. By default they look for a CouchDB server on localhost, which of course won't work when testing on an iOS device. You can override this and specify a custom server by setting the following environment variables at runtime:
+Basic logging (equivalent to the `-Log YES` option) is always enabled while testing. If you want to add extra [[Logging]] options, use Xcode's args-configuration UI (see below.)
+
+### Testing on real iOS devices
+
+Testing on a device is more complicated because the replication tests will need to know the IP address or hostname of your Mac, to connect to the Sync Gateway. You configure this by setting the following environment variables at runtime:
 
         CBL_TEST_SERVER :    The base URL of the server (defaults to http://127.0.0.1:5984/)
-        CBL_TEST_USERNAME :  The user name to authenticate as [optional]
-        CBL_TEST_PASSWORD :  The password [required if username is given]
-        CBL_TEST_REALM :     The server's "Realm" string [required if username is given]
+        CBL_SSL_TEST_SERVER : The base URL of the server that's running SSL (defaults to https://127.0.0.1:4994/)
 
-If you're just using your development Mac as a server and it doesn't have a static hostname or IP address, you can use its Bonjour hostname, like `snej.local.` (See the Sharing system pref pane to find or configure this.)
+If you're just using your development Mac as a server and it doesn't have a static hostname or IP address, you can use its Bonjour hostname, like `jens.local.` (See the Sharing system pref pane to find or configure this.)
+
+Unfortunately the tests that connect to the SSL server will fail due to a hostname mismatch, since the server cert is made out to `localhost`, not `jens.local` or whatever. You can just ignore this. Actually making them work will require creating a new server cert with the correct hostname, and installing it in the `Unit-Tests/Server` directory (replacing `cert.pem` and `privkey.pem`.)
 
 ### How To Configure Command-Line Arguments and Environment Variables
 
- 1. Press Cmd-Option-R, which is an optional form of the Run command that brings up the scheme's settings.
+ 1. Press Cmd-Option-U, which is an optional form of the Test command that brings up the scheme's test settings.
  2. In the sheet, click the "Arguments" tab.
  3. Click the "+" button below the "Arguments" list to add an argument (or multiple args separated by spaces, e.g. `-Log YES`).
  4. Click the "+" button below the "Environment Variables" list to add a variable.
 
-*Pro tip:* You can temporarily disable these by unchecking them, so it's very easy to toggle tests on and off.
+*Pro tip:* You can temporarily disable these by unchecking them.
 
 ## How To Write New Tests ##
 
-Unit tests are basically functions, declared with special syntax:
+The unit tests are located in the top-level "Unit Tests" folder/group in the project window. Pick the appropriate test class and add a new test-case method.
 
-```
-    #import "Test.h"
-    
-    TestCase(Arithmetic) {
-        CAssertEq(2 + 2, 4);
-    }
-````
-
-This means you can put them anywhere; they don't have to go into separate files. I find it convenient to put small unit tests at the end of the source file that implements the feature being tested. That means I don't have to jump between files so much while testing, and the tests can call static functions and internal methods without having to jump through hoops. But for larger test suites it's cleaner to make a separate source file (I've got several of these, named like "XXX_Tests.m".)
-
-Tests use a custom set of assertion macros. This isn't strictly necessary -- you can use NSAssert if you want -- but I like mine better. Their names start with `Assert…` -- There's `Assert`, `AssertEq` (for scalars), `AssertEqual` (for objects), etc. You can see them all in the header `Testing.h`.
-
-By the way, you can use these assertion macros anywhere in the code, not just in unit tests. I sprinkle in plenty of them.
-
-A test can require another test as a precondition. That way it can assume that the things already tested work and doesn't have to add assertions for them. To do this, begin a test with one or more `RequireTest(Foo)` calls, where `Foo` is the name of the test to require. (Don't put the name in quotes.)
+Note that most of these classes inherit from `CBLTestCase` or `CBLTestCaseWithDB`, which are subclasses of `XCTestCase` that add extra behavior and utilities.
