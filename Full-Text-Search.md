@@ -74,6 +74,9 @@ If you specified the `?snippets` option, each row will also have a `snippet` pro
 
 ## Limitations
 
+### No JavaScript indexing
+JavaScript map functions don't have an equivalent of the `CBLTextKey()` function that they can call, so they can't create a view with a full-text index. (Although they can query such a view, if the index exists.)
+
 ### Poor support for Asian text
 Full-text search relies heavily on _tokenizing_ -- breaking text into words -- and the [tokenizer we're using](https://github.com/illarionov/sqlite3-unicodesn) only supports languages that use space characters between words; that means it can't find word breaks in Asian languages, which typically aren't written with spaces. The result is that indexing won't work, unless spaces are explicitly inserted into the text to be indexed.
 
