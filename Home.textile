@@ -19,10 +19,11 @@ h2. New Features In Version 1.1
 * The [[Query Builder]]
 * [[Database Encryption]]
 * [[CBLView.documentType]] optimization
+* [[Inverse Relationships]] for CBLModel
 
 h2. Community and Contributing
 
-* [[Couchbase Lite In The Wild]] — a list of shipping apps
+* [[Couchbase Lite In The Wild]] — a (very incomplete and out of date!) list of shipping apps
 * "Mailing list":https://groups.google.com/forum/#!forum/mobile-couchbase for getting started and feedback on your first patch
 * "Diagnosing exceptions":http://docs.couchbase.com/couchbase-lite/cbl-ios/#diagnosing-exceptions to make your bug reports more useful
 * [[Sign the Contributor License Agreement]]
