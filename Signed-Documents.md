@@ -13,6 +13,7 @@ Thus a signature serves as a form of authentication. Why do we need this when se
 * 2009: Initial draft of an [earlier spec](http://wiki.apache.org/couchdb/SignedDocuments), heavily influenced by [SDSI](http://groups.csail.mit.edu/cis/sdsi.html), an experimental public-key infrastructure that used S-expressions as its universal data representation.
 * Feb/March 2014: Significant evolution/rewrite of the old spec. First appearance in the Couchbase Lite wiki.
 * August 2014: Simplified the data format by removing the use of nested arrays tagged with algorithm IDs. Added support for Curve25519 algorithm.
+* July 2015: Replaced references to Curve25519 with Ed25519, since the latter is what's actually used for signatures (Curve25519 itself only does encryption.)
 
 ## Usage
 
@@ -40,11 +41,11 @@ Specifically:
 
 * `SHA`: A SHA-family digest (SHA-1, SHA-256, etc.)
 * `RSA`: An RSA public key, encoded in ASN.1 BSAFE format
-* `25519`: A [Curve25519](http://cr.yp.to/ecdh.html) public key
+* `25519`: An [Ed25519](http://ed25519.cr.yp.to/) public key
 
 Some algorithms have multiple key or output sizes; the size doesn't need to be specified in the algorithm name because it can easily be inferred from the size of the associated data.
 
-Note: Curve25519 isn't directly useable for digital signatures. Instead, the key is converted into an [ED25519](http://ed25519.cr.yp.to) key (as shown [here](https://github.com/trevp/ref10_extract/blob/master/ed25519/additions/curve_sigs.c)) for signing/verification. Since the signature algorithm cannot process more than 256 bytes, the input data is first converted to a SHA-256 digest.
+Note: Ed25519 signatures are generated according to the algorithm used by the `crypto_sign_detached` function of [libSodium](https://github.com/jedisct1/libsodium).
 
 ### Signature Object
 
