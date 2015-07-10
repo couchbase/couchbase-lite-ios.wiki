@@ -24,7 +24,11 @@ That's it. Your listener is now serving SSL using an automatically generated ide
 
 ### Client side
 
-When you try to replicate with a peer that's got SSL set up as above, the replication will initially fail because the certificate isn't trusted. (Which it isn't, because the peer just made it up out of thin air.) The client can get a copy of the server cert from the `CBLReplication`, then tell the replicator to trust the cert by calling the `setAnchorCerts` method, and then start the replication again.
+When you try to replicate with a peer that's got SSL set up as above, the replication will initially fail because the certificate isn't trusted. (Which it isn't, because the peer just made it up out of thin air.)
+
+>**Note:** In versions after 1.1, this problem won't occur as long as the hostname of the replication URL ends with `.local` (which is used by Bonjour for devices on the local network.) So if you're using Bonjour to discover peers, you won't have SSL trust issues.
+
+To get around this, the client can get a copy of the server cert from the `CBLReplication`, then tell the replicator to trust the cert by calling the `setAnchorCerts` method, and then start the replication again.
 
 ## Wait, Is This Secure?
 
