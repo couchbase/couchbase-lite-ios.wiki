@@ -56,7 +56,9 @@ The string `"me"` doesn't really mean anything, and it won't be visible to the s
 
 ### Server side
 
-To check client certs on the server side (i.e. the app that's running the listener), add a delegate to the CBLListener and implement `-[authenticateConnectionFromAddress:withTrust:]`. This is passed a `SecTrustRef` object from which you can get the client cert. Here's an example:
+To check client certs on the server side (i.e. the app that's running the listener), add a delegate to the CBLListener and implement `-[authenticateConnectionFromAddress:withTrust:]`. This is passed a `SecTrustRef` object from which you can get the client cert.
+
+Here's an example that assumes there's a single client cert, `allowedClientCert`, that you'll accept.
 
 ```objc
 - (NSString*) authenticateConnectionFromAddress: (NSData*)address
@@ -64,6 +66,11 @@ To check client certs on the server side (i.e. the app that's running the listen
 {
     SecCertificateRef clientCert = SecTrustGetCertificateAtIndex(trust, 0);
     if (CFEqual(clientCert, self.allowedClientCert) {
-        return @"ok
+        return @"user"; // allow connection; exact string doesn't matter
+    } else {
+        return nil;  // deny connection
+    }
 }
 ```
+
+The method returns a string; for now it's only significant whether the value is nil (meaning deny) or non-nil (meaning allow.) In the future we may extend the API in ways that will let you use this string to identify the user in later callbacks.
