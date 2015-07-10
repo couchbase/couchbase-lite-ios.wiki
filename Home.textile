@@ -11,6 +11,7 @@ h2. Tech Notes
 * [[Geo-Querying]]
 * Other [[Query Enhancements]]
 * "Enabling Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
+* [[SSL]] support, including P2P
 * [[LiteServ With SSL]]
 
 h2. New Features In Version 1.1
