@@ -10,6 +10,8 @@ But fortunately, for most purposes we don't need to go through that rigamarole. 
 
 ## How To Do It
 
+### "Server" side
+
 We assume you've already instantiated a CBLListener object. Before calling its `-start` method, configure its SSL identity like so:
 
 ```objc
@@ -20,14 +22,15 @@ if (![listener setAnonymousSSLIdentityWithLabel: @"MyApp SSL" error: &error])
 
 That's it. Your listener is now serving SSL using an automatically generated identity. (The label string is unimportant; it's just used as an identifier to store and look up the certificate in the app's Keychain.)
 
+### Client side
+
+When you try to replicate with a peer that's got SSL set up as above, the replication will initially fail because the certificate isn't trusted. (Which it isn't, because the peer just made it up out of thin air.) The client can get a copy of the server cert from the `CBLReplication`, then tell the replicator to trust the cert by calling the `setAnchorCerts` method, and then start the replication again.
+
 ## Wait, Is This Secure?
 
-Yes and no. It encrypts the connection, which is unquestionably much better than not using SSL. But unlike the usual SSL-in-a-browser approach you're used to, it doesn't _identify_ you to the peer that's connecting to you. The client can regain some of the benefits of identification, though, by using cert pinning:
+Yes and no. It encrypts the connection, which is unquestionably much better than not using SSL. But unlike the usual SSL-in-a-browser approach you're used to, it doesn't _identify_ the server/listener to the client. The client has to take the cert on faith the first time it connects.
 
-1. The first time the client connects to this listener, it gets the `serverCertificate` from the `Replication` instance and saves it, associated with whatever name or identifier it uses for that peer.
-2. On subsequent connections, it first looks up that cert and calls the `Replication`'s `setAnchorCerts` method to tell it to _only_ accept that cert.
-
-This way, assuming the first connection is valid, all the subsequent connections will be too.
+However, the client can save the certificate persistently, and reuse it the next time it syncs with that peer. (This is called "cert pinning".) So from then on, it can be sure that it's always syncing with the same peer as the first time. Often that's good enough.
 
 There are ways to validate even the initial connection by using a "pairing" process where the peers first exchange information through a trusted channel. For example, the device running the listener can generate and display a QR code that contains its IP address and a SHA-1 digest of its SSL certificate; the other peer can scan that code using its camera. Then when the second peer connects it can verify that the `serverCertificate` has the expected digest.
 
