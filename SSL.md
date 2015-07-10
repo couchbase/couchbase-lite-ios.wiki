@@ -35,7 +35,7 @@ There are ways to validate even the initial connection by using a "pairing" proc
 
 Usually it's only the SSL server that uses a certificate to identify itself. But SSL also supports client certificates, which work in reverse, allowing the client to present a certificate that identifies itself to the server.
 
-As of 9 July 2015 (commit e849878) Couchbase Lite for iOS supports client certificates. Here's how it works. (Caveat: the API used here is provisional and may change.)
+>**Note:** This feature was added in early July 2015 (commit e849878), after version 1.1. The API shown below is provisional and may change before appearing in a release.
 
 ### Client side
 
