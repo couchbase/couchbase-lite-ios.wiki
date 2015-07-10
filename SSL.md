@@ -54,7 +54,7 @@ pullRepl.authenticator = pushRepl.authenticator = auth;
 
 The string `"me"` doesn't really mean anything, and it won't be visible to the server. It's just a way of labeling different identities in the Keychain, should you need to use more than one.
 
-### Server side
+### "Server" side
 
 To check client certs on the server side (i.e. the app that's running the listener), add a delegate to the CBLListener and implement `-[authenticateConnectionFromAddress:withTrust:]`. This is passed a `SecTrustRef` object from which you can get the client cert.
 
