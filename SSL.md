@@ -81,3 +81,23 @@ Here's an example that assumes there's a single client cert, `allowedClientCert`
 ```
 
 The method returns a string; for now it's only significant whether the value is nil (meaning deny) or non-nil (meaning allow.) In the future we may extend the API in ways that will let you use this string to identify the user in later callbacks.
+
+## App Transport Security (iOS 9, OS X 10.11)
+
+Apple's new [App Transport Security](https://developer.apple.com/library/prerelease/mac/technotes/App-Transport-Security-Technote/) feature requires that applications open only SSL connections, _and_ that those connections follow current best practices. We've had to make a few changes since Couchbase Lite 1.1 to align our SSL support with those best practices, as described in issues [#815](https://github.com/couchbase/couchbase-lite-ios/issues/815) and [#816](https://github.com/couchbase/couchbase-lite-ios/issues/816). The compatibility problems had to do with accepting self-signed server certs, and with the SSL support in the CBLListener.
+
+If you're using CBL 1.1 or earlier and need to accept a self-signed server cert, or to use P2P, your best bet is to add the necessary exceptions to App Transport Security, as described in [Apple's technote](https://developer.apple.com/library/prerelease/mac/technotes/App-Transport-Security-Technote/).
+
+If you can update CBL to a compatible version (at this point that requires checking out and building from the master branch), you'll be fine _unless_ your app tries to connect to a peer running iOS 8 or OS X 10.10. If it does, your app will need to add an ATS exception to its Info.plist to turn off the requirement for forward secrecy in the SSL cipher. This is because the older OS's don't support the necessary ciphers. The property add to the Info.plist looks like:
+
+```
+NSAppTransportSecurity = {
+    NSExceptionDomains = {
+        local = {
+            NSIncludesSubdomains = YES,
+            NSExceptionRequiresForwardSecrecy = NO
+        }
+    }
+}
+```
+(The domain `local` corresponds to Bonjour local-network services.)
