@@ -44,6 +44,7 @@ Just run it. It should behave the same way as before, except for the known issue
 
 * Full-text search support is limited: the `fullTextRanking` and `snippets` properties aren't available, and it's slower than the old implementation.
 * Geo-queries are _very_ limited, only supporting point containment.
+* Database encryption isn't supported.
 
 ### Feedback
 
