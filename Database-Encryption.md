@@ -2,7 +2,7 @@
 
 You can optionally encrypt an entire database. The algorithm used is AES-256, which is highly secure. The database itself is encrypted using [SQLCipher](http://sqlcipher.net), a fork of SQLite, while attachments are individually encrypted in the filesystem.
 
->**STATUS:** May 2015: This feature is available in Couchbase Lite 1.1. It's currently only implemented for iOS and OS X. It currently only supports SQLite, not ForestDB.
+>**STATUS:** July 2015: This feature is available in Couchbase Lite 1.1 for iOS and OS X. It currently only supports SQLite, not ForestDB. As of July 29, the (unstable) master branch also supports ForestDB; this should become available in release 1.2.
 
 ### Why to use it
 
@@ -15,9 +15,11 @@ You can optionally encrypt an entire database. The algorithm used is AES-256, wh
 * iOS's default filesystem encryption is good enough for most use cases: all app files are already encrypted with a key that's unavailable when the app isn't running, _provided_ the user has set up a device passphrase. (OS X doesn't have this by default, though a user can opt into full-disk FileVault encryption.)
 * Key management can be annoying -- on the latest iOS devices you can use Touch ID, but on earlier ones you'll have to prompt the user for a passphrase on launch, since if you don't trust the built-in security that means you don't trust the Keychain to hold the key.
 * Slight drop in performance -- SQLCipher claims about 5-15% overhead in database I/O.
-* Larger application size -- you have to embed a copy of SQLCipher instead of using the system's built-in SQLite library.
+* Larger application size, if using SQLite -- you have to embed a copy of SQLCipher instead of using the system's built-in SQLite library.
 
-## Building It
+## Building It (For SQLite)
+
+>**Note:** These instructions are for SQLite-based databases. If you're using encryption only with ForestDB databases you don't need to change your build process at all.
 
 1. Download the appropriate SQLCipher static library from our [SQLCipher release page](https://github.com/couchbasedeps/sqlcipher/releases).
 2. Add the SQLCipher library to your Xcode project.
