@@ -42,13 +42,15 @@ If you need the content of an attachment, you request it from the pull replicati
 
 (Note: The `CBLReplication` doesn't have to be the exact same instance that was used to pull the document containing the attachment. Any pull replication with the same remote database URL will work.)
 
+If you want to undo a download, or if for whatever reason you don't want the contents of an attachment anymore, call the new method `-[CBLAttachment purge]`.
+
 ## Issues & Limitations
 
 Some of these may be addressed before this feature appears in a release.
 
 * There's not currently any way to pull some attachments automatically but not others. It's all or nothing.
 * Multiple calls to download the same attachment will issue redundant downloads, wasting network bandwidth. (Only one copy will be saved to disk, though.)
-* Attachment downloading isn't as fault-tolerant as regular replication: if there's no network connectivity or the server isn't reachable, the request will immediately fail. If the request fails, it won't be retried automatically.
+* Attachment downloading isn't as fault-tolerant as regular replication: if there's no network connectivity or the server isn't reachable, the request will immediately fail.
 * If you retry an interrupted download, it starts over from the beginning instead of where it left off.
 * There's no way yet to cancel or pause a download.
-* There's no way to "un-download" an attachment, i.e. purge an attachment from local storage.
+* ~~There's no way to "un-download" an attachment, i.e. purge an attachment from local storage.~~
