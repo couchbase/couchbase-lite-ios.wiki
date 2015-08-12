@@ -25,24 +25,58 @@ self.imageView.image = bigImage ? bigImage : kPlaceholderImage;
 
 ## Deferred Downloading
 
-If you need the content of an attachment, you request it from the pull replication by calling its `-downloadAttachment:onProgress:` method. The second parameter is an (optional) callback block that will inform you how much has been downloaded, when the download is complete, or whether it's failed.
+If you need the content of an attachment, you request it from the pull replication by calling its `-downloadAttachment:` method. The return value is an `[NSProgress](https://developer.apple.com/library/ios/documentation/Foundation/Reference/NSProgress_Class/)` object that can report progress and notify you when the attachment completes (or if it fails), and can be told to cancel the download.
 
+### Starting a download
 ```objc
-[pull downloadAttachment: att 
-              onProgress: ^(uint64_t bytesRead, uint64_t contentLength, NSError* error) {
-    if (error) {
-        [self downloadFailed: att];
-    } else if (bytesRead < contentLength) {
-        progressView.progress = bytesRead / (float)contentLength;
-    } else {
-        [self downloadFinished: att];
-    }
-}];
+self.progress = [pullReplication downloadAttachment: att];
+[progress addObserver: self forKeyPath: @"fractionCompleted" options: 0 context: NULL];
 ```
 
 (Note: The `CBLReplication` doesn't have to be the exact same instance that was used to pull the document containing the attachment. Any pull replication with the same remote database URL will work.)
 
-If you want to undo a download, or if for whatever reason you don't want the contents of an attachment anymore, call the new method `-[CBLAttachment purge]`.
+### Observing progress
+```objc
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object
+                        change:(NSDictionary *)change context:(void *)context
+{
+    NSProgress* progress = self.progress;
+    if (object == progress) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            NSError* error = progress.userInfo[kCBLProgressErrorKey];
+            if (error != nil || progress.completedUnitCount == progress.totalUnitCount) {
+                [progress removeObserver: self forKeyPath: @"fractionCompleted"];
+                self.progress = nil;
+                if (error != nil) {
+                    [self downloadFailedWithError: error];  // your own method
+                } else {
+                    [self downloadComplete];  // your own method
+                }
+            } else {
+                [self updateDownloadProgress: progress.fractionCompleted];
+            }
+        });
+    }
+}
+```
+
+Note: You don't _have_ to use key-value observing; it's just the idiomatic Cocoa way to do it. Instead you could just start an NSTimer, with an interval of about a second, and examine the state of the NSProgress object each time the timer fires.
+
+### Canceling a download
+```objc
+[self.progress removeObserver: self forKeyPath: @"fractionCompleted"];
+[self.progress cancel];
+self.progress = nil;
+```
+
+### Removing a downloaded attachment
+
+If you want to later undo a download, or if for whatever reason you don't want the contents of an attachment anymore, call the new method `-[CBLAttachment purge]`.
+
+```objc
+CBLAttachment *att = [doc.currentRevision attachmentNamed: @"bigImage"];
+[att purge];
+```
 
 ## Issues & Limitations
 
@@ -50,7 +84,7 @@ Some of these may be addressed before this feature appears in a release.
 
 * There's not currently any way to pull some attachments automatically but not others. It's all or nothing.
 * Multiple calls to download the same attachment will issue redundant downloads, wasting network bandwidth. (Only one copy will be saved to disk, though.)
-* Attachment downloading isn't as fault-tolerant as regular replication: if there's no network connectivity or the server isn't reachable, the request will immediately fail.
+* Attachment downloading isn't as fault-tolerant as regular replication: if there's no network connectivity or the server isn't reachable, the request will retry a few times but eventually fail after about 30 seconds.
 * If you retry an interrupted download, it starts over from the beginning instead of where it left off.
-* There's no way yet to cancel or pause a download.
+* ~~There's no way yet to cancel or pause a download.~~
 * ~~There's no way to "un-download" an attachment, i.e. purge an attachment from local storage.~~
