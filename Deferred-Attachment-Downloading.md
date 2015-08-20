@@ -1,6 +1,6 @@
 Since document attachments can be arbitrarily large, you may want to skip downloading them during a pull replication, both to speed up the replication and to save bandwidth. Then of course you need a way to download those attachment(s) later if they're needed locally.
 
->**NOTE:** Aug 2015: This feature isn't yet available in a release. It's likely to appear in version 1.2 but we're not guaranteeing it. The API is preliminary and subject to change. The implementation is not yet merged to the master branch; it's on a branch named `feature/lazy_attachments`. Work is being tracked as issue [#79](https://github.com/couchbase/couchbase-lite-ios/issues/79).
+>**NOTE:** Aug 2015: This feature isn't yet available in a release. It's likely to appear in version 1.2 but we're not guaranteeing it. The API is preliminary and subject to change.
 
 ## Skipping Attachments
 
