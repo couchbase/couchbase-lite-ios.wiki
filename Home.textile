@@ -7,20 +7,24 @@ h2. Get Started
 
 h2. Tech Notes
 
+* [[Full list of API changes in version 1.1|v1.1-API-Changes]]
 * [[Full Text Search]]
 * [[Geo-Querying]]
 * Other [[Query Enhancements]]
 * "Enabling Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
 * [[SSL]] support, including P2P
 * [[LiteServ With SSL]]
-
-h2. New Features In Version 1.1
-* [[Full list of API changes|v1.1-API-Changes]]
 * [[ForestDB]]
 * The [[Query Builder]]
 * [[Database Encryption]]
 * [[CBLView.documentType]] optimization
 * [[Inverse Relationships]] for CBLModel
+
+h2. Bleeding-Edge Features
+
+These should become available in the next major release (currently 1.2) but we can't make promises. Right now you'll need to check out and build the code yourself.
+
+* [[Deferred Attachment Downloading]]
 
 h2. Community and Contributing
 
