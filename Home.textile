@@ -7,18 +7,20 @@ h2. Get Started
 
 h2. Tech Notes
 
-* [[Full list of API changes in version 1.1|v1.1-API-Changes]]
+These are informal documents describing features that aren't yet part of the standard cross-platform API. (They're supported features, just not available on other platforms yet.)
+
+* [[All API changes in version 1.1|v1.1-API-Changes]]
+* [[CBLView.documentType]] optimization
+* [[Database Encryption]]
+* [[ForestDB]]
 * [[Full Text Search]]
 * [[Geo-Querying]]
-* Other [[Query Enhancements]]
-* "Enabling Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
-* [[SSL]] support, including P2P
-* [[LiteServ With SSL]]
-* [[ForestDB]]
-* The [[Query Builder]]
-* [[Database Encryption]]
-* [[CBLView.documentType]] optimization
 * [[Inverse Relationships]] for CBLModel
+* Enabling "Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
+* [[LiteServ With SSL]]
+* The [[Query Builder]]
+* [[Query Enhancements]] for filtering and sorting
+* [[SSL]] support, including P2P
 
 h2. Bleeding-Edge Features
 
