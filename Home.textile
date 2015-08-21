@@ -16,8 +16,9 @@ These are informal documents describing features that aren't yet part of the sta
 * [[Full Text Search]]
 * [[Geo-Querying]]
 * [[Inverse Relationships]] for CBLModel
-* Enabling "Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
 * [[LiteServ With SSL]]
+* Enabling "Logging":http://developer.couchbase.com/mobile/develop/guides/couchbase-lite/native-api/manager/index.html#Global%20logging%20settings
+* [[Replication Custom Properties]]
 * The [[Query Builder]]
 * [[Query Enhancements]] for filtering and sorting
 * [[SSL]] support, including P2P
