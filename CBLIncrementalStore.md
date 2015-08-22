@@ -2,7 +2,7 @@
 
 ## 1. What is CBLIncrementalStore
 
-`NSIncrementalStore` was introduced in iOS5 as an abstract subclass of `NSPersistentStore` to allow us to create a persistent store for [Core Data](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreData/cdProgrammingGuide.html) to incrementally load & save data and query data. 
+[NSIncrementalStore](https://developer.apple.com/library/prerelease/ios/documentation/CoreData/Reference/NSIncrementalStore_Class/index.html) was introduced in iOS5 as an abstract subclass of `NSPersistentStore` to allow us to create a persistent store for [Core Data](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreData/cdProgrammingGuide.html) to incrementally load & save data and query data. 
 
 `CBLIncrementalStore` is a subclass of the `NSIncrementalStore` to allow Core Data to use Couchbase Lite database as its persistent storage instead of the default SQLite database. The main benefit of opting-in to use Couchbase Lite is to get Core Data Synced with the remote Couchbase Server database.
 
