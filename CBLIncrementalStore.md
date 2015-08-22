@@ -31,7 +31,7 @@ and put the `CBLIncrementalStore.h` and `CBLIncrementalStore.m` directly into yo
 ```
 You could also setup the CBLIncrementalStore and create the `NSManagedObjectContext` object by yourself. The only requirement is that the `-updateManangedObjectModel:` needs to be called to add the `revision` property into each entity defined by the given Core Data model. You could follow the code inside those two helper methods as a general guideline as well.
 
-### How to access CBLIncrementalStore and CBLDatabase object for replication?
+### How to access CBLIncrementalStore and CBLDatabase object for setting up a replication?
 
 If you create CBLIncrementalStore by yourself, you would have a direct access to it. However, if you use the helper method to set thing up, you can access the store object from the `NSManagedObjectContext` that you create as follows:
 
