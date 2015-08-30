@@ -45,7 +45,7 @@ Just run it. It should behave the same way as before, except for the known issue
 * Full-text search support is limited: the `fullTextRanking` and `snippets` properties aren't available. (**NOTE:** These have been implemented as of 22 July 2015, and will appear in the 1.2 release.)
 * Full-text search is slower than the old implementation.
 * Geo-queries are _very_ limited, only supporting point containment.
-* Database encryption isn't supported.
+* Database encryption isn't currently supported, but has been implemented in `master` and is scheduled for the 1.2 release.
 
 ### Feedback
 
