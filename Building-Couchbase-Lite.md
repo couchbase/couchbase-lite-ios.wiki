@@ -23,7 +23,7 @@ In the future, you can update to the latest sources by running "`git pull`" in t
 ### Building
 
  3. Open CouchbaseLite.xcodeproj.
- 4. Select the "Continuous iOS" or "CBL Mac" scheme, depending on which platform you want to build.
+ 4. Select the "Continuous iOS", "CBL Mac", or "CBL tvOS" (AppleTV) scheme, depending on which platform you want to build.
  5. The next step depends on whether you want an optimized or a debug build:
     * For an optimized build:
       1. Choose "Archive" from the "Product" menu.
@@ -47,7 +47,7 @@ In the future, you can update to the latest sources by running "`git pull`" in t
         `$ ln -s ~/dev/couchbase-lite-ios/DerivedData/CouchbaseLite/Build/Products/Debug-ios-universal/CouchbaseLite.framework CouchbaseLite.framework`
      3. Then do the drag & drop of the `CouchbaseLite.framework` symlink from the Finder window into your Xcode project window's Framework group and follow rest of the instructions below as usual. The `Copy items into destination group's folder (if needed)` and `Create groups for any added folders` can/should stay selected and it will work properly. NO it will NOT follow the reference of the symlink to make a copy ... that won't happen, so relax.
  2. In the window that appears, make sure the checkbox next to your app's target is checked.
- 3. For an iOS target:
+ 3. For an iOS or tvOS target:
    1. Go to the "Build Settings" tab of your app target's settings.
    2. Find the "Other Linker Flags" row in the "Linker" section, and add the flag `-ObjC`. (Note the capitalization.)
    3. Go to the "Build Phases" tab of the app target's settings.
