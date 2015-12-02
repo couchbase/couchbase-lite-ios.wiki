@@ -76,4 +76,4 @@ These are the CouchDB REST API calls that Couchbase Lite makes to the remote dat
 * `POST /`_db_ `/_changes?style=all_docs&feed=`_feed_ `&since=`_since_ `&limit=`_limit_ `&heartbeat=`_heartbeat_ — To find changes since the last pull (_feed_ will be `normal`, `longpoll`, or `websocket`)
 * `GET /`_db_ `/`_docid_ `?rev=`_revid_ `&revs=true&attachments=true&atts_since=`_lastrev_ — To download a single doc with attachments
 * `POST /`_db_ `/_all_docs?include_docs=true` — To download first-generation revisions in bulk
-* `POST /`_db_ `/_bulk_docs?revs=true&attachments=true` — To download documents in bulk (nonstandard; implemented by Sync Gateway)
+* `POST /`_db_ `/_bulk_get?revs=true&attachments=true` — To download documents in bulk (nonstandard; implemented by Sync Gateway)
