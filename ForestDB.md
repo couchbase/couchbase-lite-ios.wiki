@@ -23,9 +23,12 @@ It's also possible to enable ForestDB by setting the user-default `CBLStorageTyp
 
 ## Building
 
-1. Add the library `libCBLForestDBStorage.a` to the project and add it to your iOS app target's "Link Binary With Libaries" build phase. (Note: Mac OS apps don't need to do this, only iOS apps.)
-2. Also link the system library `libc++.dylib`. To do that, in the target's Build Phases editor, press the "+" button below the "Link Binary With Libraries" list, then type "libc+" in the filter field of the sheet, then select `libc++.dylib` from the list. (Note: Mac OS apps don't need to do this either.)
-3. Build!
+In addition to the normal steps to build Couchbase Lite and use it in your project, you will also need to do the following:
+
+1. In your Couchbase Lite XCode project, choose the `CBL ForestDB Storage` target and build it.  In the Report Navigator section of XCode click the latest build result for the `CBL ForestDB Storage` target and find the full path to the built `libCBLForestDBStorage.a` library.
+1. Add the library `libCBLForestDBStorage.a` to the project and add it to your iOS app target's "Link Binary With Libaries" build phase. (Note: Mac OS apps don't need to do this, only iOS apps.)  Y
+1. Also link the system library `libc++.dylib`. To do that, in the target's Build Phases editor, press the "+" button below the "Link Binary With Libraries" list, then type "libc+" in the filter field of the sheet, then select `libc++.dylib` from the list. (Note: Mac OS apps don't need to do this either.)
+1. Build!
 
 ### Running Your App
 
