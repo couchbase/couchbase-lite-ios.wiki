@@ -33,7 +33,7 @@ The query language is defined by the SQLite Full-Text Search (FTS) extension, an
 * The word `NEAR` (in all caps) between terms is like `AND` but also requires that the matches be near each other.
 * Multiple terms or expressions can be wrapped in parentheses for grouping.
 
->**NOTE:** The upcoming ForestDB-based version of Couchbase Lite implements full-text search itself, instead of using SQLite, and doesn't support the fancy search syntax. Instead, the search terms are individual words, with implicit "AND" conjunctions.
+>**NOTE:** When using ForestDB storage, Couchbase Lite implements full-text search itself instead of using SQLite, and doesn't support the fancy search syntax. Instead, the search terms are individual words, with implicit "AND" conjunctions.
 
 ### Example:
 
@@ -53,8 +53,6 @@ A full-text `CBLQuery` returns its results as instances of `CBLFullTextQueryRow`
 
 By default, query rows are returned in descending order of relevance (by a fairly simple/naïve definition of "relevance".) If you don't care about this ranking, you can make the search a bit faster by setting the query's `fullTextRanking` property to `NO`.
 
->**NOTE:** The ForestDB version doesn't support snippets or relevance.
-
 ### Example
 
     for (CBLFullTextQueryRow* row in [query rows]) {
@@ -73,6 +71,9 @@ The rows in the response will not have a `key` property but will have a `matches
 If you specified the `?snippets` option, each row will also have a `snippet` property containing a snippet of the full text containing the match(es).
 
 ## Limitations
+
+### No boolean operations with ForestDB
+SQLite's full-text search engine (FTS4) supports a simple query language using `AND`, `OR` and `NOT` keywords. But when Couchbase Lite is using ForestDB for storage it has to implement full-text search itself, and those keywords haven't been implemented yet. Instead there is an implicit `AND` conjunction between every word in the search string.
 
 ### No JavaScript indexing
 JavaScript map functions don't have an equivalent of the `CBLTextKey()` function that they can call, so they can't create a view with a full-text index. (Although they can query such a view, if the index exists.)
