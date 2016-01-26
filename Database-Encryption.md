@@ -2,7 +2,7 @@
 
 You can optionally encrypt an entire database. The algorithm used is AES-256, which is highly secure. The database itself is encrypted using [SQLCipher](http://sqlcipher.net), a fork of SQLite, while attachments are individually encrypted in the filesystem.
 
->**STATUS:** July 2015: This feature is available in Couchbase Lite 1.1 for iOS and OS X. It currently only supports SQLite, not ForestDB. As of July 29, the (unstable) master branch also supports ForestDB; this should become available in release 1.2.
+>**STATUS:** Couchbase Lite 1.1 supports encryption of SQLite databases on iOS. Version 1.2 supports ForestDB and Mac OS as well.
 
 ### Why to use it
 
@@ -17,9 +17,9 @@ You can optionally encrypt an entire database. The algorithm used is AES-256, wh
 * Slight drop in performance -- SQLCipher claims about 5-15% overhead in database I/O.
 * Larger application size, if using SQLite -- you have to embed a copy of SQLCipher instead of using the system's built-in SQLite library.
 
-## Building It (For SQLite)
+## Building It (For iOS, with SQLite)
 
->**Note:** These instructions are for SQLite-based databases. If you're using encryption only with ForestDB databases you don't need to change your build process at all.
+>**Note:** These instructions are for SQLite-based databases in iOS apps. If you're using encryption only with ForestDB databases, or on Mac OS X, you don't need to change your build process at all.
 
 1. Download the appropriate SQLCipher static library from our [SQLCipher release page](https://github.com/couchbasedeps/sqlcipher/releases).
 2. Add the SQLCipher library to your Xcode project.
