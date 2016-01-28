@@ -9,7 +9,7 @@ ForestDB will only be used at all if you enable it at runtime (see below). Even 
 
 ## Building (iOS, tvOS only)
 
-Couchbase Lite still defaults to using SQLite; in fact, the ForestDB engine isn't even built into the iOS or tvOS frameworks, to save space. To use ForestDB on those platforms you'll need to link an extra storage library into your app.
+The ForestDB engine isn't built into the iOS or tvOS frameworks, to save space. To use ForestDB on those platforms you'll need to link it into your app as an extra static library.
 
 1. Add the library `libCBLForestDBStorage.a` to your project -- it's found in the release archive along with the framework -- and add it to your iOS app target's "Link Binary With Libaries" build phase.
 1. Link the system library `libc++.dylib`. To do that, in the target's Build Phases editor, press the "+" button below the "Link Binary With Libraries" list, then type "libc+" in the filter field of the sheet, then select `libc++.dylib` from the list.
