@@ -29,7 +29,7 @@ manager.storageType = kCBLForestDBStorage;
 
 This setting applies only to _new_ databases. _Existing_ local database files will always open with the same storage engine that created them.
 
->**Note:** It's also possible to set the `storageType` by setting the user-default `CBLStorageType` to `ForestDB`. (Typically you'd do this in the Xcode scheme editor by adding the arguments `-CBLStorageType ForestDB`.) This isn't useful for a shipping app, but it can be handy during development; for testing if you want to compare performance, for example.
+>**Note:** It's also possible to set the `storageType` by setting the user-default `CBLStorageType` to `ForestDB`. (Typically you'd do this in the Xcode scheme editor by adding the arguments `-CBLStorageType ForestDB`.) This isn't useful for a shipping app, but it can be handy during development, e.g. for performance comparisons.
 
 ### Upgrading databases to ForestDB
 
@@ -40,7 +40,7 @@ To do this, you use an alternate method to open your database, one that allows y
 ```objc
 CBLDatabaseOptions *options = [[CBLDatabaseOptions alloc] init];
 options.create = YES;
-options.storageType = kCBLForestDBStorage;
+options.storageType = kCBLForestDBStorage;  // Forces upgrade to ForestDB
 CBLDatabase* db = [manager openDatabaseNamed:@"my-database"
                                  withOptions:options
                                        error:&error];
