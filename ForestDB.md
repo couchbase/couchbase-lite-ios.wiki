@@ -8,31 +8,46 @@ Existing database files are not converted, so your SQLite-backed databases will 
 
 Note: The file format has absolutely no effect on replication. There are no compatibility issues _replicating_ between clients with different storage engines.
 
+## Building (iOS, tvOS only)
+
+Couchbase Lite still defaults to using SQLite; in fact, the ForestDB engine isn't even built into the iOS or tvOS frameworks, to save space. To use ForestDB on those platforms you'll need to link an extra storage library into your app.
+
+1. Add the library `libCBLForestDBStorage.a` to your project -- it's found in the release archive along with the framework -- and add it to your iOS app target's "Link Binary With Libaries" build phase.
+1. Link the system library `libc++.dylib`. To do that, in the target's Build Phases editor, press the "+" button below the "Link Binary With Libraries" list, then type "libc+" in the filter field of the sheet, then select `libc++.dylib` from the list.
+
+(These steps aren't necessary for Mac OS because that version of the Couchbase Lite framework already has ForestDB built into it.)
+
 ## Choosing a storage engine
 
-Couchbase Lite still defaults to using SQLite; in fact, the ForestDB engine isn't even built into the iOS framework, to save space. To use ForestDB you'll need to link an extra storage library into your iOS app (see below.) After that, you can set the CBLManager property `storageType` to `ForestDB`: this indicates that new databases should use ForestDB storage.
+### For new databases
+
+Just adding the storage engine won't affect the behavior of your app. At runtime, you need to tell the CBLManager you want to use ForestDB, by setting its `storageType` to `"ForestDB"`:
 
 ```objc
 CBLManager* manager = [CBLManager sharedInstance];
-manager.storageType = @"ForestDB";
+manager.storageType = kCBLForestDBStorage;
 ```
 
-Regardless of this setting, _existing_ databases will always open with the same storage engine that created them. In other words, you only get to choose the format of a database when creating it.
+This setting applies only to _new_ databases. _Existing_ local database files will always open with the same storage engine that created them.
 
-It's also possible to enable ForestDB by setting the user-default `CBLStorageType` to `ForestDB`. (Typically you'd do this in the Xcode scheme editor by adding the arguments `-CBLStorageType ForestDB`.) This can be handy for testing if you want to compare performance, for example.
+>**Note:** It's also possible to set the `storageType` by setting the user-default `CBLStorageType` to `ForestDB`. (Typically you'd do this in the Xcode scheme editor by adding the arguments `-CBLStorageType ForestDB`.) This isn't useful for a shipping app, but it can be handy during development; for testing if you want to compare performance, for example.
 
-## Building
+### Upgrading databases to ForestDB
 
-In addition to the normal steps to build Couchbase Lite and use it in your project, you will also need to do the following:
+It's possible to upgrade an existing local database file from SQLite format to ForestDB. You can use this option if you have an already-shipping app and want your existing installs to use ForestDB as well as new installs.
 
-1. In your Couchbase Lite XCode project, choose the `CBL ForestDB Storage` target and build it.  In the Report Navigator section of XCode click the latest build result for the `CBL ForestDB Storage` target and find the full path to the built `libCBLForestDBStorage.a` library.
-1. Add the library `libCBLForestDBStorage.a` to the project and add it to your iOS app target's "Link Binary With Libaries" build phase. (Note: Mac OS apps don't need to do this, only iOS apps.)  Y
-1. Also link the system library `libc++.dylib`. To do that, in the target's Build Phases editor, press the "+" button below the "Link Binary With Libraries" list, then type "libc+" in the filter field of the sheet, then select `libc++.dylib` from the list. (Note: Mac OS apps don't need to do this either.)
-1. Build!
+To do this, you use an alternate method to open your database, one that allows you to specify a set of options.
 
-### Running Your App
+```objc
+CBLDatabaseOptions *options = [[CBLDatabaseOptions alloc] init];
+options.create = YES;
+options.storageType = kCBLForestDBStorage;
+CBLDatabase* db = [manager openDatabaseNamed:@"my-database"
+                                 withOptions:options
+                                       error:&error];
+```
 
-Just run it. It should behave the same way as before, except for the known issues listed below.
+Setting the options' `storageType` property forces the database to ForestDB format. If it's currently in SQLite format, it will be converted in place before being opened. (The next time, it will just open normally, since it's already ForestDB.)
 
 ## ForestDB Specific Stuff
 
@@ -45,10 +60,9 @@ Just run it. It should behave the same way as before, except for the known issue
 
 ### Known issues
 
-* Full-text search support is limited: the `fullTextRanking` and `snippets` properties aren't available. (**NOTE:** These have been implemented as of 22 July 2015, and will appear in the 1.2 release.)
+* Full-text search support is limited compared to SQLite's: it doesn't recognize boolean operators like `OR`, and it doesn't support prefix matching via a `*` suffix. It simply extracts the words out of the query string, removes noise words like "the" and suffixes like "-ing", and finds index rows that contain all those words.
 * Full-text search is slower than the old implementation.
 * Geo-queries are _very_ limited, only supporting point containment.
-* Database encryption isn't currently supported, but has been implemented in `master` and is scheduled for the 1.2 release.
 
 ### Feedback
 
@@ -58,12 +72,14 @@ Likewise, if you have problems or want to ask questions, feel free to post to th
 
 ## Possible Problems You Might Have (PPYMH)
 
-**My app crashes on launch with a message `ASSERTION FAILED: CBLManager.storageType is 'SQLite' but no CBL_SQLiteStorage class found`.**  
-The SQLite storage class is being dead-stripped by the linker. Add `-ObjC` to "Other Linker Flags" in your app target settings.
-
 **When I build my app I get a lot of linker errors about missing symbols with weird names.**  
 You probably forgot to add `libc++.dylib` to your app's linked libraries list in the target build phases.
 
+**My app crashes on launch with a message `ASSERTION FAILED: CBLManager.storageType is 'SQLite' but no CBL_SQLiteStorage class found`.**  
+The SQLite storage class is being dead-stripped by the linker. Add `-ObjC` to "Other Linker Flags" in your app target settings.
+
+**My app crashes on launch with a message `ASSERTION FAILED: CBLManager.storageType is 'ForestDB' but no CBL_ForestDBStorage class found`.**  
+You either didn't add `libCBLForestDBStorage.a` to your project, or it's not added to your app target's set of linked libraries, or the storage class is being dead-stripped by the linker (see previous answer.)
 
 
 [FORESTDB]: https://github.com/couchbaselabs/forestdb
