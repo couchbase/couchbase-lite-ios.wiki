@@ -1,12 +1,11 @@
-Couchbase Lite 1.1 for iOS and Mac OS now supports Couchbase's new [ForestDB][FORESTDB] storage engine, in addition to SQLite. It still defaults to SQLite, and SQLite will remain the preferred and supported storage engine for a while, until ForestDB has matured.
+Couchbase Lite supports Couchbase's [ForestDB][FORESTDB] storage engine, in addition to SQLite. It still defaults to SQLite, and SQLite will remain the preferred and supported storage engine for a while, until ForestDB has matured. But if you opt in to ForestDB, you'll gain significant performance.
 
 ## Compatibility
 
-ForestDB is of course an entirely different file format from SQLite. Earlier versions of Couchbase Lite cannot read ForestDB database files, nor can current versions of Couchbase Lite for other platforms (until those platforms add ForestDB support.)
+ForestDB is of course an entirely different file format from SQLite. Versions of Couchbase Lite prior to 1.1 (Mac, iOS) or 1.2 (other platforms) cannot read ForestDB database files.
 
-Existing database files are not converted, so your SQLite-backed databases will keep using SQLite. Only new local databases will use ForestDB and only if you enable it (see below.)
-
-Note: The file format has absolutely no effect on replication. There are no compatibility issues _replicating_ between clients with different storage engines.
+ForestDB will only be used at all if you enable it at runtime (see below). Even then, by default it's only used for new databases. But you can force existing SQLite-based databases to be converted using a new API call. (This is all documented below.)
+>**Note:** The file format has absolutely no effect on replication! There are no compatibility issues _replicating_ between clients with different storage engines.
 
 ## Building (iOS, tvOS only)
 
