@@ -33,3 +33,5 @@ Most of Couchbase Lite's logging goes to specific channels. Here are some useful
  * **View** -- View indexing.
  * **Query** -- View queries.
  * **CBLRouter** -- If using the REST API, this logs info about the URL requests being handled.
+ * **CBLDatabase** -- CRUD operations, etc.
+ * **Upgrade** -- Logged during the process of upgrading a database upon open (e.g. from SQLite to ForestDB.)
