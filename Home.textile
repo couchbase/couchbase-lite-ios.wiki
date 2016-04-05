@@ -48,7 +48,7 @@ h2. Working On Couchbase Lite
 
 h2. Demo Apps
 
- * The "official demo starts here.":http://docs.couchbase.com/couchbase-lite/cbl-ios/#getting-started-in-5-minutes
+ * The "official demo starts here.":http://developer.couchbase.com/documentation/mobile/current/develop/training/build-first-ios-app/index.html
 
 Other demos:
 
