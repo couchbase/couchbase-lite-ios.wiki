@@ -26,10 +26,9 @@ If you want external clients to be able to connect to the REST API, to enable pe
     #import <CouchbaseLiteListener/CBLListener.h>
 
     CBLManager* manager = [CBLManager sharedInstance];
-    _listener = [CBLListener alloc];
-    [_listener initWithManager: manager port: 0];
+    _listener = [[CBLListener alloc] initWithManager: manager port: 0];
     _listener.readOnly = YES;  // Do this to prevent writes to your databases
-    _listener.passwords = @{@"naomi": @"letmein"};
+    _listener.passwords = @{@"naomi": @"letmein"};  // key is username, value is password
     NSError* error;
     if ([_listener start:&error])
     {
