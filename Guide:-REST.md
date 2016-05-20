@@ -23,6 +23,7 @@ You don't need to know the details of the hostname, and shouldn't hardcode it as
 
 If you want external clients to be able to connect to the REST API, to enable peer-to-peer replication, you'll need to instantiate a CBLListener object.
 
+```objc
     #import <CouchbaseLiteListener/CBLListener.h>
 
     CBLManager* manager = [CBLManager sharedInstance];
@@ -30,24 +31,21 @@ If you want external clients to be able to connect to the REST API, to enable pe
     _listener.readOnly = YES;  // Do this to prevent writes to your databases
     _listener.passwords = @{@"naomi": @"letmein"};  // key is username, value is password
     NSError* error;
-    if ([_listener start:&error])
-    {
-        if (error) {
-            NSLog(@"%@", error.localizedDescription);
-            return;
-        }
-        NSLog(@"%@", manager.internalURL);
-        UInt16 actualPort = _listener.port;  // the actual TCP port it's listening on
+    if ([_listener start:&error]) {
+        NSLog(@"Listener available at <%@>", manager.internalURL);
+    } else {
+        NSLog(@"Couldn't start listener: %@", error.localizedDescription);
     }
-
+```
 Congratulations, you're now running a real live HTTP server. Other devices can connect to it and replicate with your databases. You will definitely want to lock this down to prevent anything malicious from reading or changing your app's data! Note how the above snippet makes the listener read-only, so remote clients can only pull from, not push to, your databases; it then sets a username and password, which implicitly disables anonymous access.
 
 ### Being a client
 
 For another instance of your app to be able to connect to your listener and replicate with your databases, first it has to be able to _find_ it. The easiest way to enable that is to turn on the Bonjour service on the listener:
 
-    [_listener setBonjourName: @"John Smith" type: @"_myshoppinglist._http._tcp"];
-
+```objc
+[_listener setBonjourName: @"John Smith" type: @"_myshoppinglist._http._tcp"];
+```
 On the client side, you can now use an `NSNetServiceBrowser` to browse for services of type `_myshoppinglist._http._tcp`, and registered listeners will show up. Typically you display them in a table view in the UI and let the user pick the right one by name.
 
 To connect, you resolve the chosen service's IP address and port, construct an HTTP URL from them, append the database name, and then use that as the remote URL of a CBLReplication. Don't forget to add credentials, since the listener is probably password-protected; you'll probably have to prompt the user to enter them the first time.
