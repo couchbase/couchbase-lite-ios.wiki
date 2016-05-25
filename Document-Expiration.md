@@ -1,6 +1,6 @@
 Document expiration is a new feature of Couchbase Lite 1.3. It will be available on all platforms, but this document describes the Objective-C/Swift API.
 
->**Note:** As of **28 April 2016** the Mac/iOS implementation is available only on the `feature/ttl` branch on Github. (If this branch no longer exists, it means it's been merged to the `dev` branch.) It currently supports only SQLite-based databases; ForestDB support will be added within a week.
+>**Note:** As of **25 May 2016** the Mac/iOS implementation is available on the `dev` branch on Github. It should be merged to the `master` branch within a week.
 
 ## Functionality
 
