@@ -27,11 +27,12 @@ Enabling "channels" works the same way. Add another argument item whose value is
 Most of Couchbase Lite's logging goes to specific channels. Here are some useful ones to turn on:
 
  * **Sync** -- High-level status of sync/replication.
- * **SyncVerbose** -- More detailed info about sync/replication.
  * **RemoteRequest** -- The individual HTTP requests the replicator sends to the remote server.
  * **ChangeTracker** -- The pull replicator's `_changes` feed listener.
  * **View** -- View indexing.
  * **Query** -- View queries.
- * **CBLRouter** -- If using the REST API, this logs info about the URL requests being handled.
- * **CBLDatabase** -- CRUD operations, etc.
+ * **Router** -- If using the REST API, this logs info about the URL requests being handled. (NOTE: Was **CBLRouter** prior to 1.3)
+ * **Database** -- CRUD operations, etc. (NOTE: Was **CBLDatabase** prior to 1.3)
  * **Upgrade** -- Logged during the process of upgrading a database upon open (e.g. from SQLite to ForestDB.)
+
+>NOTE: You can append `Verbose` to the name of a channel to enable more verbose messages, e.g. `SyncVerbose`.
