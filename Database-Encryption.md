@@ -1,1 +1,3 @@
 **This information is now available in the [official Couchbase Lite docs](http://developer.couchbase.com/documentation/mobile/current/develop/guides/couchbase-lite/native-api/database/index.html#database-encryption) -- please continue to there.**
+
+(If that link ever breaks, you can find the previous contents of this wiki page [here](https://github.com/couchbase/couchbase-lite-ios/wiki/Database-Encryption/7c7e11050662300e438ef40ef9d275516b5108b1).)
