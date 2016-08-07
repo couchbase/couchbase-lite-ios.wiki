@@ -20,6 +20,7 @@ If you own an app that has shipped (or reached a beta-like milestone, if it's op
 * **[Trigram Mobile](http://itunes.apple.com/us/app/trigram-mobile/id565019355?mt=8)** Medical app by Trigram Technology LLC
 * **[ZESA-C](http://www.zerres.com/)** Enterprise sales application by W. Zerres GmbH & Co. KG
 * **[CrowdComfort](http://www.crowdcomfort.com/)** Comfort crowdsourcing application for the office by CrowdComfort
+* **[TapForms 5](https://www.tapforms.com)** Personal Database application for iOS and macOS
 
 ## Android
 
