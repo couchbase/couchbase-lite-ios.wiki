@@ -3,15 +3,17 @@ This document exists to be the authoritative document on retrying requests over 
 The flow of the replication retry follows:
 
 1. Replication attempts to run
-2. A connection error occurs
-    * 2a The connection error is transient, go to 3
-    * 2b The connection error is permanent, go to 4
-3. Retry according to the applied retry strategy (not customizable on all platforms)
-    * 3a The retry strategy fails, go to 4
-    * 3b The retry strategy succeeds, go to 1
-4. At this point the error is considered a permanent one
-    * 4a The replication is continuous.  Switch to idle, set last error, enter long delay (~60 sec) and go to 1
-    * 4b The replication is non-continuous.  Set last error, give up and stop the replication
+2. The database endpoint is unreachable, go to 6
+3. A connection error occurs
+    * 3a The connection error is transient, go to 4
+    * 3b The connection error is permanent, go to 5
+4. Retry according to the applied retry strategy (not customizable on all platforms)
+    * 4a The retry strategy fails, go to 5
+    * 4b The retry strategy succeeds, go to 1
+5. At this point the error is considered a permanent one
+    * 5a The replication is continuous.  Switch to idle, set last error, enter long delay (~60 sec) and go to 1
+    * 5b The replication is non-continuous.  Set last error, give up and stop the replication
+6. Switch to offline, set last error, enter long delay (~60 sec) and go to 1
 
 Examples:
 Start non-continuous replication<br>
