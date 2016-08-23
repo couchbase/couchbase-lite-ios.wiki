@@ -13,7 +13,9 @@ The flow of the replication retry follows:
 5. At this point the error is considered a permanent one
     * 5a The replication is continuous.  Switch to idle, set last error, enter long delay (~60 sec) and go to 1
     * 5b The replication is non-continuous.  Set last error, give up and stop the replication
-6. Switch to offline, set last error, enter long delay (~60 sec) and go to 1
+6. The initial request is not reachable
+    * 6a The device has no network connection.  Switch to offline, set last error, and wait for network connection change.
+    * 6b The device has a network connection.  Switch to offline, set last error, enter long delay (~60 sec) and go to 1
 
 Examples:
 Start non-continuous replication<br>
