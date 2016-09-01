@@ -1,8 +1,8 @@
-This is the place to discuss development and contribution to Couchbase Lite for iOS. You'll find pages about coding style and running the tests. There are also pages about experimental features (either things that are still in the design phase, or things that are checked in on a branch.) As the features become adopted into the product, their content will move to "official documentation":http://developer.couchbase.com/mobile.
+This is the place to discuss development and contribution to Couchbase Lite for iOS. You'll find pages about coding style and running the tests. There are also pages about experimental features (either things that are still in the design phase, or things that are checked in on a branch.) As the features become adopted into the product, their content will move to "official documentation":http://developer.couchbase.com/documentation/mobile/current/guides/index.html.
 
 h2. Get Started
 
-* The best resource for getting started is "the Couchbase mobile portal, with examples, code, etc.":http://developer.couchbase.com/mobile
+* The best resource for getting started is "the Couchbase mobile portal, with examples, code, etc.":http://developer.couchbase.com/documentation/mobile/current/guides/index.html
 
 h2. Tech Notes
 
