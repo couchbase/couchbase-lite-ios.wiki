@@ -71,3 +71,62 @@ void HandleErrorEndgame(Exception e)
     }
 }
 ```
+
+### Error Judgement
+
+Determining whether an error is connectivity related, permanent, or transient is a big task.  This section will accumulate the rules used so far (using .NET for reference).
+
+#### Exceptions
+
+- `IOException`, `TimeoutException`, `TaskCanceledException` (this is thrown by the library during async timeouts on HTTP requests) are all considered transient and not analyzed further.
+- `SocketException` will analyze the socket error code
+  - AccessDenied = 10013 = Permanent,
+  - AddressAlreadyInUse = 10048 = Permanent,
+  - AddressFamilyNotSupported = 10047 = Permanent,
+  - AddressNotAvailable = 10049 = Permanent,
+  - AlreadyInProgress = 10037 = Transient,
+  - ConnectionAborted = 10053 = Transient,
+  - ConnectionRefused = 10061 = Connectivity,
+  - ConnectionReset = 10054 = Transient,
+  - DestinationAddressRequired = 10039 = Permanent,
+  - Disconnecting = 10101 = Permanent,
+  - Fault = 10014 = Permanent,
+  - HostDown = 10064 = Connectivity,
+  - HostNotFound = 11001 = Permanent,
+  - HostUnreachable = 10065 = Permanent,
+  - InProgress = 10036 = Transient,
+  - Interrupted = 10004 = Transient,
+  - InvalidArgument = 10022 = Permanent,
+  - IOPending = 997 = Transient,
+  - IsConnected = 10056 = Transient,
+  - MessageSize = 10040 = Permanent,
+  - NetworkDown = 10050 = Connectivity,
+  - NetworkReset = 10052 = Transient,
+  - NetworkUnreachable = 10051 = Permanent,
+  - NoBufferSpaceAvailable = 10055 = Permanent,
+  - NoData = 11004 = Permanent,
+  - NoRecovery = 11003 = Permanent,
+  - NotConnected = 10057 = Connectivity,
+  - NotInitialized = 10093 = Permanent,
+  - NotSocket = 10038 = Permanent,
+  - OperationAborted = 995 = Transient,
+  - OperationNotSupported = 10045 = Permanent,
+  - ProcessLimit = 10067 = Transient,
+  - ProtocolFamilyNotSupported = 10046 = Permanent,
+  - ProtocolNotSupported = 10043 = Permanent,
+  - ProtocolOption = 10042 = Permanent,
+  - ProtocolType = 10041 = Permanent,
+  - Shutdown = 10058 = Transient,
+  - SocketError = -1 = Permanent,
+  - SocketNotSupported = 10044 = Permanent,
+  - SystemNotReady = 10091 = Transient,
+  - TimedOut = 10060 = Transient,
+  - TooManyOpenSockets = 10024 = Transient,
+  - TryAgain = 11002 = Transient,
+  - TypeNotFound = 10109 = Permanent,
+  - VersionNotSupported = 10092 = Permanent,
+  - WouldBlock = 10035 = Transient
+- `WebException` will analyze the type of failure first
+  - `ConnectFailure`, `Timeout`, `ConnectionClosed`, and `RequestCanceled` are transient
+  - Others are considered permanent unless they have an HTTP status code
+    - Transient errors are HTTP 408, 500, 502, 503, 504
