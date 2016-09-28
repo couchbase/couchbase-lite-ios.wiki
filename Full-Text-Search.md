@@ -1,4 +1,4 @@
-Couchbase Lite (beta 2 or later) has some fairly simple but useful support for full-text search, i.e. the kind of search you do in Spotlight or Google.
+Couchbase Lite has some fairly simple but useful support for full-text search, i.e. the kind of search you do in Spotlight or Google.
 
 ## Indexing Text
 
@@ -72,8 +72,8 @@ If you specified the `?snippets` option, each row will also have a `snippet` pro
 
 ## Limitations
 
-### No boolean operations with ForestDB
-SQLite's full-text search engine (FTS4) supports a simple query language using `AND`, `OR` and `NOT` keywords. But when Couchbase Lite is using ForestDB for storage it has to implement full-text search itself, and those keywords haven't been implemented yet. Instead there is an implicit `AND` conjunction between every word in the search string.
+### No prefix matching or boolean operations with ForestDB
+SQLite's full-text search engine (FTS4) supports a simple query language using `AND`, `OR` and `NOT` keywords, and prefix matching by appending `*` to a word. But when Couchbase Lite is using ForestDB for storage it has to implement full-text search itself, and those features haven't been implemented yet. Instead there is an implicit `AND` conjunction between every word in the search string.
 
 ### No JavaScript indexing
 JavaScript map functions don't have an equivalent of the `CBLTextKey()` function that they can call, so they can't create a view with a full-text index. (Although they can query such a view, if the index exists.)
