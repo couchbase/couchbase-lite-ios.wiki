@@ -8,7 +8,7 @@
 
 There is a good write-up about the NSIncrementStore [here](http://nshipster.com/nsincrementalstore/) if you are interested in.
 
-##2. How to use CBLIncrementalStore?
+## 2. How to use CBLIncrementalStore?
 
 ### Where is CBLIncremetalStore?
 
@@ -53,6 +53,6 @@ By default, the CBLIncrementalStore will use the main thread to perform database
 ```
 Please note that the method to setup the CBLManager object should be called before you create the CBLIncrementalStore object.
 
-##4. Resources :
+## 4. Resources :
 * [Syncing with Core Data](http://blog.couchbase.com/syncing-with-core-data)
 * [Couchbase Lite Core Data Sample App](https://github.com/couchbaselabs/cblite-coredata-sample-ios)
