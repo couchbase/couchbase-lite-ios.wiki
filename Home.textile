@@ -11,7 +11,6 @@ These are informal documents describing features that aren't yet part of the sta
 * [[All API changes in version 1.1|v1.1-API-Changes]]
 * [[CBLView.documentType]] optimization
 * [[Database Encryption]]
-* [[ForestDB]]
 * [[Full Text Search]]
 * [[Geo-Querying]]
 * [[Inverse Relationships]] for CBLModel
