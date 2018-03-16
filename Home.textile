@@ -43,7 +43,7 @@ h2. Working On Couchbase Lite
  * [[Replication Algorithm]]
  * [[Coding Style]]
  * [[How To Run (And Write) Unit Tests|Running-Tests]]
- * [[How to debug into Couchbase Lite iOS / LiteCore from a Swift project]]
+ * [[How to embed Couchbase Lite iOS into an existing Swift project]]
 
 h2. Demo Apps
 
