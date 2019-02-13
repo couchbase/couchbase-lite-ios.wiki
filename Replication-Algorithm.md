@@ -1,8 +1,10 @@
 by Jens Alfke
 
+**This is a historical document that applies to version 1 of Couchbase Lite. Version 2 uses a different protocol (based on WebSockets) that's a lot more efficient, but the high level algorithm is still the same.**
+
 ## Introduction
 
-Couchbase Lite's replication protocol is compatible with Apache CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
+Couchbase Lite 1.x's replication protocol is compatible with Apache CouchDB. This interoperability is an important feature, but implementing it was challenging because much of CouchDB's replication protocol is undocumented. In the future I would like to see an explicit spec for replication, to ensure that different products remain compatible. For now I'll document it here, *as I understand it*.
 
 > Note: If you want to follow along, this algorithm is implemented in Couchbase Lite's `Replicator` class and its subclasses `Pusher` and `Puller` (plus a number of helper classes.)
 
