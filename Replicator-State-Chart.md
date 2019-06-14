@@ -1,4 +1,4 @@
-Vertical to Horizontal state transition
+Vertical to Horizontal transition of the internal replicator's state.
 
 States          |Stopped|Stopping|Suspended|Suspending|SuspendingCancel|Offline|Starting|Running
 ----------------|:-----:|:------:|:-------:|:--------:|:--------------:|:-----:|:------:|:------:
