@@ -9,5 +9,5 @@ Suspending      |       |:x:     |:x:      |          |:x:             |       |
 SuspendingCancel|       |:x:     |:x:      |:x:       |                |       |       |
 Offline         |       |:x:     |         |:x:       |                |       |       |:x:
 Running         |       |:x:     |         |:x:       |                |:x:    |       |
-Starting        |       |:x:     |         |:x:       |                |:x:    |:x     |
+Starting        |       |:x:     |         |:x:       |                |:x:    |:x:    |
 
