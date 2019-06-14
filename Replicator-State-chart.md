@@ -1,6 +1,6 @@
 Vertical to Horizontal state transition
 
-States       |Stopped|Stopping|Suspended|Suspending|Unsuspending|Started|Starting
+States       |Stopd|Stoping|Suspndd|Suspnding|Unsuspnding|Startd|Starting
 -------------|-------|--------|---------|----------|------------|-------|--------
 Stopped      |0      |0       |0        |0         |0           |0      |1
 Stopping     |1      |0       |0        |0         |0           |0      |0
