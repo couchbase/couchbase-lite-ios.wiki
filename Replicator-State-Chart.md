@@ -10,3 +10,18 @@ Offline         |       |:x:     |         |:x:       |       |       |:x:
 Running         |       |:x:     |         |:x:       |:x:    |       |
 Starting        |       |:x:     |         |:x:       |:x:    |:x:    |
 
+## Sample Flows
+### Basic 
+Stopped -> Starting -> Running -> Stopping -> Stopped
+### Start -> Offline 
+Stopped -> Starting -> Offline
+### Online <-> Offline
+Stopped -> Starting -> Running -> Offline -> Starting -> Running
+### Offline -> Stop       
+ Stopped -> Starting -> Running -> Offline -> Stopping -> Stopped
+### Suspend -> Resume
+ Stopped -> Starting -> Running -> Suspending -> Suspended -> Starting -> Running
+### Suspend -> Stop
+ Stopped -> Starting -> Running -> Suspending -> Suspended -> Stopping -> Stopped
+### Suspending -> Stop
+ Stopped -> Starting -> Running -> Suspending -> Stopping -> Stopped
