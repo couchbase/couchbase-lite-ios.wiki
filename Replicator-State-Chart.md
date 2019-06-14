@@ -19,7 +19,7 @@ Stopped -> Starting -> Offline
 Stopped -> Starting -> Running -> Offline -> Starting -> Running
 ### Offline -> Stop       
  Stopped -> Starting -> Running -> Offline -> Stopping -> Stopped
-### Suspend -> Resume
+### Suspend -> Unsuspend
  Stopped -> Starting -> Running -> Suspending -> Suspended -> Starting -> Running
 ### Suspend -> Stop
  Stopped -> Starting -> Running -> Suspending -> Suspended -> Stopping -> Stopped
