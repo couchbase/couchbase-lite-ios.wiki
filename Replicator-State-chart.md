@@ -6,7 +6,7 @@ Stopped         |       |        |         |          |                |       |
 Stopping        |:x:    |        |         |          |                |       |        |
 Suspended       |       |:x:     |         |          |                |       |:x:     |
 Suspending      |       |:x:     |:x:      |          |:x:             |       |        |
-SuspendingCancel|       |:x:     |         |:x:       |                |       |:x:     |
+SuspendingCancel|       |:x:     |:x:      |:x:       |                |       |        |
 Offline         |       |:x:     |         |:x:       |                |       |:x:     |
 Starting        |       |:x:     |         |:x:       |                |:x:    |        |:x:
 Running         |       |:x:     |         |:x:       |                |:x:    |        |
