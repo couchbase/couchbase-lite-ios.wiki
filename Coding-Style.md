@@ -10,6 +10,7 @@ If you're going to add or modify source code in Couchbase Lite, please read and 
 ### Preferred:
 
 * Try to limit lines to 100 characters wide.
+* 1 line between each functions and separate sections. 
 * Try to keep source files short. Under 500 lines is best; don't go over 1000 if you can help it. If a class gets bigger, consider breaking it up into topical categories, as was done with `CBLDatabase`.
 
 ## General Style
