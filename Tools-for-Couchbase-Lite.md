@@ -16,7 +16,7 @@
 * [httpie](https://github.com/jkbr/httpie) is a command-line tool for sending HTTP requests. It makes it ridiculously easy to add query parameters to the URL and to send JSON bodies. Once you try it, you'll never go back to `curl`.
 
 ## INSPECTING DATABASES
-* [Couchbase Lite Viewer](https://github.com/couchbaselabs/TouchDBViewer) — "Official" GUI app for viewing Couchbase Lite databases. Runs on Mac OS. Can view local database files (including ones in the iOS Simulator) or remote ones given their URL (useful if you enable the listener in your iOS app.)
+* ~[Couchbase Lite Viewer](https://github.com/couchbaselabs/TouchDBViewer) — "Official" GUI app for viewing Couchbase Lite databases. Runs on Mac OS. Can view local database files (including ones in the iOS Simulator) or remote ones given their URL (useful if you enable the listener in your iOS app.)~
 
 * PhoneDisk + SQLite Manager
 
